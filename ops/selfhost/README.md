@@ -17,7 +17,7 @@ Trong M1:
    Cụm Docker `kai-db` (OrbStack): kai-db, kai-db-rest, kai-db-storage, kai-db-gw — trần RAM tổng ~1,3 GB
 ```
 
-Vẫn dùng dịch vụ ngoài như cũ: Sanity (blog), Clerk (đăng nhập), Resend (email), PayOS, fal.ai/Anthropic/FPT (AI video).
+Nội dung blog/khoá học nằm trong Postgres (không còn Sanity). Dịch vụ ngoài: Clerk (đăng nhập), Resend (email), PayOS, fal.ai/Anthropic/FPT (AI video).
 
 ## Thư mục trên M1
 

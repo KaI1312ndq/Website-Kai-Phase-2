@@ -9,7 +9,7 @@ Trả lời Kai bằng **tiếng Việt**, nêu rõ cái gì đã kiểm, cái g
 | Lớp | Ở đâu |
 |---|---|
 | App | Next.js 15.5 App Router, React 19, Tailwind. Code ở `src/` (`src/app`, `src/components`, `src/lib`), middleware `src/middleware.ts` |
-| Blog / nội dung CMS | Sanity v3 (`sanity/`, studio nhúng `/studio`), truy vấn ở `src/lib/queries.ts`. Seed bài bằng route `/api/seed-blog-*?secret=<SEED_SECRET>` |
+| Blog / nội dung | Postgres (bảng `posts`, `case_studies`, `products`... migration `0009`), soạn ở `/account/admin/*` bằng `RichEditor` TipTap (`src/components/editor`), truy vấn ở `src/lib/queries.ts`. Ảnh ở bucket `media`. Sanity đã gỡ từ 12/2026 |
 | DB | Postgres 17 tự host (Supabase stack rút gọn: PostgREST + Storage) trên M1, client ở `src/lib/supabase/{admin,client,server}.ts`. Migration ở `supabase/migrations/NNNN_*.sql` |
 | Đăng nhập | Clerk (instance dev; crawler bỏ qua Clerk ở trang công khai, xem comment đầu `src/middleware.ts`) |
 | Email · thanh toán · AI | Resend · PayOS/VietQR · fal.ai/Anthropic/FPT (video), worker render ở `worker/` |
@@ -35,9 +35,9 @@ Repo chưa có bộ test tự động và `next lint` chưa cấu hình: cổng 
 1. **Ship thẳng main, một lần push**: `git push origin <branch>:main` (không merge nhánh, không mở PR trừ khi Kai bảo) rồi `npm run deploy:m1`. Push mà không deploy thì prod KHÔNG đổi. Sau deploy kiểm `npm run m1:status` (health 200, đúng sha); chưa thấy thì nói "chưa chứng minh". Kai không xem preview => phải tự soát UX/UI kỹ trước khi push.
 2. **Không bao giờ in secret**: không `cat`/`echo` `.env*`, `~/kai-web/app/shared/.env.production`, `~/kai-web/db/.env`, `.mcp.json`, output `db.sh app-env`. Hỏi "đã có khoá X chưa" thì kiểm bằng `grep -c '^X=' <file>`, không in giá trị. `.env*` không commit.
 3. **Chữ trên site**: KHÔNG dùng "—" (em-dash) và "→" (mũi tên Unicode); dùng "-" và "->". Áp cho mọi chữ người dùng thấy: UI, blog, quiz, metadata, OG, email.
-4. **Icon chỉ SVG** qua `<Icon name="..." />` (`src/components/icons/Icon.tsx`; thiếu icon thì thêm vào đó). KHÔNG emoji trong UI người dùng (Studio admin được phép).
+4. **Icon chỉ SVG** qua `<Icon name="..." />` (`src/components/icons/Icon.tsx`; thiếu icon thì thêm vào đó). KHÔNG emoji trong UI người dùng.
 5. **Migration idempotent** (`if not exists`, `on conflict do nothing`), file mới = số lớn nhất + 1 ở `supabase/migrations/`. Code deploy trước, SQL áp sau => code phải chịu được lúc bảng/cột chưa có. File đã áp thì không sửa. `DROP`/`DELETE`/`UPDATE` không `WHERE` phải hỏi Kai. Chi tiết: `.claude/rules/db-migrations.md`.
-6. **Quyền kiểm ở server**: route ghi dữ liệu / admin phải `auth()` của Clerk + kiểm admin (`src/lib/admin.ts`) ở server; ẩn UI không phải bảo mật. Route cron chỉ tin Bearer `CRON_SECRET` (header `x-vercel-cron` ai cũng giả được khi tự host). Seed route chỉ tin `SEED_SECRET`.
+6. **Quyền kiểm ở server**: route ghi dữ liệu / admin phải `auth()` của Clerk + kiểm admin (`src/lib/admin.ts`) ở server; ẩn UI không phải bảo mật. Route cron chỉ tin Bearer `CRON_SECRET` (header `x-vercel-cron` ai cũng giả được khi tự host).
 7. **Trang công khai giữ tĩnh/ISR**: không thêm `cookies()`/`headers()`/`force-dynamic` vào trang công khai vô cớ (M1 là máy nhà, RAM chung với Media Omni). SEO: `.claude/rules/seo.md`.
 8. **UI tiếng Việt, code/identifier tiếng Anh.** Commit `type(scope): mô tả tiếng Việt`, kết bằng dòng `Co-Authored-By` của model đang chạy.
 

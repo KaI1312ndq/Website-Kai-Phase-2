@@ -4,6 +4,7 @@ import { QUIZZES, QUIZ_CATEGORIES, getQuizArchetypes, getQuizzesByCategory } fro
 import { PILLARS } from "@/lib/pillars/config";
 import { isPillarSlug } from "@/lib/blog/metadata";
 import { getAllSalaryRoles } from "@/lib/salary-data";
+import { listPublishedCourses } from "@/lib/courses/db";
 
 // Force ISR with hourly refresh - keeps sitemap fast and reliable for crawlers
 export const revalidate = 3600;
@@ -26,6 +27,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await safeFetch(() => getPosts(500), [] as any[]);
   const caseStudies = await safeFetch(() => getCaseStudies(), [] as any[]);
   const salaryRoles = getAllSalaryRoles();
+  const courses = await safeFetch(() => listPublishedCourses(), [] as Awaited<ReturnType<typeof listPublishedCourses>>);
+  // Khoá có landing_path riêng (vd /ecom-foundation) đã có URL ở dưới, không đưa trang redirect vào sitemap.
+  const courseUrls = courses
+    .filter((c) => !(typeof c.meta?.landing_path === "string" && c.meta.landing_path && c.meta.landing_path !== `/courses/${c.slug}`))
+    .map((c) => ({
+      url: `${baseUrl}/courses/${c.slug}`,
+      lastModified: new Date(c.updated_at || Date.now()),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }));
 
   const postUrls = (posts || []).map((p: any) => {
     const slug = p.slug.current as string;
@@ -101,6 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.72,
     })),
+    ...courseUrls,
     ...caseStudyUrls,
     ...postUrls,
   ];

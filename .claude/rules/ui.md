@@ -8,7 +8,7 @@ paths:
 
 # Giao diện
 
-- **Icon chỉ SVG** qua `<Icon name="..." />` từ `src/components/icons/Icon.tsx`. Thiếu icon thì thêm path SVG + tên vào union `IconName` ở đó, không dùng emoji, không thêm thư viện icon mới. Studio Sanity (`/studio`) được dùng emoji.
+- **Icon chỉ SVG** qua `<Icon name="..." />` từ `src/components/icons/Icon.tsx`. Thiếu icon thì thêm path SVG + tên vào union `IconName` ở đó, không dùng emoji, không thêm thư viện icon mới.
 - **Không "—" (em-dash), không "→" (mũi tên Unicode)** trong mọi chữ người dùng thấy; dùng "-" và "->". Sửa hàng loạt bằng regex xong phải kiểm nút/nhãn không bị rỗng.
 - UI text tiếng Việt có dấu; code/identifier tiếng Anh.
 - Palette tối (README mục Design System): CSS vars trong `src/app/globals.css`; điểm nhấn `#5fffaa` xanh lá, `#ff5a72` đỏ, `#ffd479` vàng, `#7da9ff` xanh dương, `#a78bff` tím. Thẻ dùng class `glass`, nút `btn btn-primary`, nhãn mục `section-tag`. Không tự đặt màu lạc palette.
