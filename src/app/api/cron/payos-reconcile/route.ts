@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
-import { getPaymentInfo } from "@/lib/video/payos";
+import { getPaymentInfo, isPayOSConfigured } from "@/lib/payos";
+import { expireStaleBankPayments, syncPaymentWithPayOS } from "@/lib/courses/payments";
+import type { Payment } from "@/lib/courses/types";
 
 export const runtime = "nodejs";
 
@@ -8,7 +10,7 @@ export const runtime = "nodejs";
  * Vercel Cron: every 1 minute.
  * Safety net for PayOS webhook failures.
  *
- * Scans pending video_payments older than 30s, queries PayOS API per row,
+ * Scans pending video_payments + payments (khoá học) older than 30s, queries PayOS API per row,
  * credits tokens if PayOS reports PAID, marks expired/cancelled accordingly.
  *
  * Idempotent: credit_tokens_from_payment guards against double-credit.
@@ -31,6 +33,44 @@ export async function GET(req: NextRequest) {
   const sb = getSupabaseAdmin();
   const cutoff = new Date(Date.now() - 30_000).toISOString();
 
+  // ── Đơn khoá học (bảng payments) ──
+  const course: { expiredBank: number; checked: number; results: Array<{ order_code: number; status: string; detail?: string }> } = {
+    expiredBank: 0,
+    checked: 0,
+    results: [],
+  };
+  try {
+    course.expiredBank = await expireStaleBankPayments();
+    if (isPayOSConfigured()) {
+      const { data: pendingCourse } = await sb
+        .from("payments")
+        .select("id, kind, ref_id, user_id, email, name, amount, method, status, order_code, payos_payment_link_id, payos_checkout_url, bank_memo, paid_at, expires_at, confirmed_by, created_at")
+        .eq("status", "pending")
+        .eq("method", "payos")
+        .lt("created_at", cutoff)
+        .limit(50);
+      for (const row of (pendingCourse || []) as Payment[]) {
+        course.checked++;
+        try {
+          const p = { ...row, amount: Number(row.amount), order_code: Number(row.order_code) };
+          if (p.expires_at && new Date(p.expires_at) < new Date()) {
+            // Hỏi PayOS lần cuối trước khi đóng (tiền có thể về sát giờ).
+            const st = await syncPaymentWithPayOS(p, "cron");
+            if (st === "pending") await sb.from("payments").update({ status: "expired" }).eq("id", p.id).eq("status", "pending");
+            course.results.push({ order_code: p.order_code, status: st === "pending" ? "expired" : st });
+            continue;
+          }
+          const st = await syncPaymentWithPayOS(p, "cron");
+          course.results.push({ order_code: p.order_code, status: st });
+        } catch (e) {
+          course.results.push({ order_code: Number(row.order_code), status: "error", detail: String(e) });
+        }
+      }
+    }
+  } catch (e) {
+    course.results.push({ order_code: 0, status: "error", detail: String(e) });
+  }
+
   const { data: pending, error } = await sb
     .from("video_payments")
     .select("id, payos_order_code, amount_vnd, expires_at, created_at")
@@ -41,11 +81,11 @@ export async function GET(req: NextRequest) {
     .limit(50);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: error.message, course }, { status: 500 });
   }
 
-  if (!pending || pending.length === 0) {
-    return NextResponse.json({ ok: true, checked: 0 });
+  if (!pending || pending.length === 0 || !isPayOSConfigured()) {
+    return NextResponse.json({ ok: true, checked: 0, course });
   }
 
   const results: Array<{ id: string; action: string; detail?: string }> = [];
@@ -83,5 +123,5 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  return NextResponse.json({ ok: true, checked: pending.length, results });
+  return NextResponse.json({ ok: true, checked: pending.length, results, course });
 }

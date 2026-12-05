@@ -11,53 +11,27 @@ import ThemeToggleButton from "@/components/theme/ThemeToggleButton";
 type Submenu = { label: string; desc?: string; href: string; badge?: string; section?: string };
 type NavLink = { label: string; href: string; submenu?: Submenu[]; submenuIcon?: IconName; viewAllText?: string };
 
+const COURSE_MENU_LABEL = "Khoá học";
+const DEFAULT_COURSE_SUBMENU: Submenu[] = [
+  {
+    section: "Lớp offline",
+    label: "Foundation Ecommerce",
+    desc: "12 buổi · 6 tuần · offline Hà Nội",
+    href: "/ecom-foundation",
+    badge: "Đang mở",
+  },
+];
+
 const links: NavLink[] = [
   { label: "Về tôi", href: "/ve-toi" },
   { label: "Case Study", href: "/#casestudies" },
   {
-    label: "Khoá học",
+    label: COURSE_MENU_LABEL,
     href: "/courses",
     submenuIcon: "graduation-cap",
     viewAllText: "Xem tất cả khoá học",
-    submenu: [
-      // Offline / Hybrid - flagship cohort
-      {
-        section: "Offline · Hybrid",
-        label: "Khoá Ecom Foundation",
-        desc: "Cohort 8 tuần · live + recording · Slack community · final project",
-        href: "/ecom-foundation",
-        badge: "Đang mở",
-      },
-      // Online self-paced mini courses
-      {
-        section: "Online · Self-paced",
-        label: "TikTok Ads từ AZ",
-        desc: "15 video · ~5h · 499k · cho fresher + chủ shop tự chạy ads",
-        href: "/courses#online",
-        badge: "Sắp ra",
-      },
-      {
-        section: "Online · Self-paced",
-        label: "Shopee Performance 14 ngày",
-        desc: "12 video · ~4h · 399k · setup gian hàng + Ads + voucher",
-        href: "/courses#online",
-        badge: "Sắp ra",
-      },
-      {
-        section: "Online · Self-paced",
-        label: "P&L gian hàng cho người mới",
-        desc: "8 video · ~2h · 299k · đọc + làm P&L từ 0",
-        href: "/courses#online",
-        badge: "Sắp ra",
-      },
-      {
-        section: "Online · Self-paced",
-        label: "MBTI x Career Marketing",
-        desc: "10 video · ~3h · 299k · cho sinh viên năm 3-4",
-        href: "/courses#online",
-        badge: "Sắp ra",
-      },
-    ],
+    // Dữ liệu thật lấy từ DB qua /api/courses/menu (khoá published). Đây chỉ là giá trị ban đầu.
+    submenu: DEFAULT_COURSE_SUBMENU,
   },
   {
     label: "Tài liệu",
@@ -173,9 +147,29 @@ const links: NavLink[] = [
   { label: "Shop", href: "/shop" },
 ];
 
+// Cache submenu khoá học trong phiên (Navbar mount lại ở mỗi trang).
+let courseMenuCache: Submenu[] | null = null;
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [courseMenu, setCourseMenu] = useState<Submenu[] | null>(courseMenuCache);
+
+  useEffect(() => {
+    if (courseMenuCache) return;
+    let alive = true;
+    fetch("/api/courses/menu")
+      .then((r) => r.json())
+      .then((d) => {
+        if (!alive || !Array.isArray(d?.items) || d.items.length === 0) return;
+        courseMenuCache = d.items as Submenu[];
+        setCourseMenu(courseMenuCache);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const navLinks = courseMenu ? links.map((l) => (l.label === COURSE_MENU_LABEL ? { ...l, submenu: courseMenu } : l)) : links;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -221,7 +215,7 @@ export default function Navbar() {
 
             {/* Right-aligned links */}
             <ul className="hidden md:flex items-center gap-0.5 list-none px-1.5 py-1.5 rounded-full ml-auto" style={{ background: "var(--st-04)", border: "1px solid var(--st-08)", boxShadow: "0 2px 12px rgba(0,0,0,0.2)" }}>
-              {links.map((l) => (
+              {navLinks.map((l) => (
                 <li key={l.label} className="relative group">
                   <Link
                     href={l.href}
@@ -392,7 +386,7 @@ export default function Navbar() {
 
               {/* Nav links */}
               <ul className="flex flex-col gap-2 list-none">
-                {links.map((l, i) => (
+                {navLinks.map((l, i) => (
                   <motion.li
                     key={l.label}
                     initial={{ opacity: 0, y: 8 }}

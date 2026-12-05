@@ -26,6 +26,7 @@ export default async function AccountPage() {
   const displayName = username || fullName || email?.split("@")[0] || "bạn";
 
   const cards = [
+    { href: "/account/courses", icon: "graduation-cap" as const, title: "Khoá học của tôi", desc: "Vào học các khoá đã mua, xem tiến độ từng khoá" },
     { href: "/account/orders", icon: "shopping-cart" as const, title: "Đơn hàng của tôi", desc: "Xem lịch sử đơn + tải lại file đã mua" },
     { href: "/account/profile", icon: "user" as const, title: "Hồ sơ cá nhân", desc: "Đổi tên, ảnh đại diện, email, SĐT, mật khẩu" },
     { href: "/shop", icon: "shopping-cart" as const, title: "Tiếp tục mua sắm", desc: "Xem các template, bundle mới nhất tại Shop" },
@@ -74,7 +75,7 @@ export default async function AccountPage() {
               Đây là khu vực cá nhân của bạn. Quản lý đơn hàng, tải lại file đã mua và xem lại lịch sử quiz.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {cards.map((c) => (
                 <Link
                   key={c.href}

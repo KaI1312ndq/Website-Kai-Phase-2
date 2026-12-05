@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.kaiweb.video-worker</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/Kaiii/kai-web/app/current/ops/selfhost/run-with-env.sh</string>
+    <string>node</string>
+    <string>ops/selfhost/video-worker/worker.mjs</string>
+  </array>
+  <!-- cwd = bản deploy hiện tại để worker dùng node_modules của app (@supabase/supabase-js, @aws-sdk/client-s3) -->
+  <key>WorkingDirectory</key><string>/Users/Kaiii/kai-web/app/current</string>
+  <key>EnvironmentVariables</key><dict><key>NODE_OPTIONS</key><string>--max-old-space-size=512 --dns-result-order=ipv4first</string></dict>
+  <!-- ffmpeg nặng CPU: hạ ưu tiên để web không bị ảnh hưởng -->
+  <key>Nice</key><integer>10</integer>
+  <key>LowPriorityIO</key><true/>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>StandardOutPath</key><string>/Users/Kaiii/kai-web/logs/video-worker.log</string>
+  <key>StandardErrorPath</key><string>/Users/Kaiii/kai-web/logs/video-worker.err.log</string>
+</dict>
+</plist>

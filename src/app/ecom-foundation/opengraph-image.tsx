@@ -76,10 +76,10 @@ export default async function OG() {
         {/* Bottom - pricing + format */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "40px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ fontSize: "16px", color: "rgba(255,255,255,0.5)", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600 }}>Khoá 1 · giới hạn 7 học viên</div>
+            <div style={{ fontSize: "16px", color: "rgba(255,255,255,0.5)", letterSpacing: "0.16em", textTransform: "uppercase", fontWeight: 600 }}>Khoá 1 · lớp 5-7 học viên</div>
             <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
               <div style={{ fontSize: "72px", fontWeight: 800, letterSpacing: "-0.03em", background: "linear-gradient(120deg, #4ad6ff 0%, #146ef5 50%, #7a3dff 100%)", backgroundClip: "text", color: "transparent" }}>
-                999.000đ
+                4.000.000đ
               </div>
             </div>
           </div>
