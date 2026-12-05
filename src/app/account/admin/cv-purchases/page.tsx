@@ -53,14 +53,14 @@ export default async function AdminCVPurchasesPage({ searchParams }: { searchPar
   const filters = [
     { label: "Pending (cần confirm)", value: "pending" },
     { label: "Paid", value: "paid" },
-    { label: "Cancelled", value: "cancelled" },
+    { label: "Đã huỷ", value: "cancelled" },
     { label: "Tất cả", value: "all" },
   ];
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="t-h2 text-white mb-1">CV Pro Purchases</h1>
+        <h1 className="t-h2 text-white mb-1">Mua CV Pro</h1>
         <p className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>
           {proCount} user đang là Pro · Doanh thu paid: {totalRevenue.toLocaleString("vi-VN")}đ
         </p>
@@ -94,13 +94,13 @@ export default async function AdminCVPurchasesPage({ searchParams }: { searchPar
         <table className="w-full text-[0.85rem]">
           <thead style={{ background: "var(--st-06)" }}>
             <tr>
-              <Th>User</Th>
-              <Th>Amount</Th>
-              <Th>Payment Ref</Th>
-              <Th>Status</Th>
-              <Th>Created</Th>
-              <Th>Paid</Th>
-              <Th>Actions</Th>
+              <Th>Người dùng</Th>
+              <Th>Số tiền</Th>
+              <Th>Mã giao dịch</Th>
+              <Th>Trạng thái</Th>
+              <Th>Tạo lúc</Th>
+              <Th>Thanh toán lúc</Th>
+              <Th>Thao tác</Th>
             </tr>
           </thead>
           <tbody>
@@ -147,7 +147,7 @@ function StatusBadge({ status }: { status: string }) {
   const map: Record<string, { label: string; color: string }> = {
     pending: { label: "Pending", color: "#ffd479" },
     paid: { label: "Paid", color: "#5fffaa" },
-    cancelled: { label: "Cancelled", color: "#ff5a72" },
+    cancelled: { label: "Đã huỷ", color: "#ff5a72" },
     refunded: { label: "Refunded", color: "#ff5a72" },
   };
   const cfg = map[status] || { label: status, color: "#7da9ff" };

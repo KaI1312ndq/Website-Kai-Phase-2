@@ -81,7 +81,7 @@ export function SmallBtn({ children, onClick, disabled, tone, title, type = "but
       aria-label={title}
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[0.76rem] font-semibold transition disabled:opacity-40"
+      className="inline-flex items-center justify-center gap-1 min-h-[32px] min-w-[32px] px-2 py-1 rounded-md text-[0.76rem] font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
       style={{ background: "var(--st-04)", border: "1px solid var(--st-08)", color }}
     >
       {children}

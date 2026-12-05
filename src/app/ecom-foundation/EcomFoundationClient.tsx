@@ -808,7 +808,7 @@ function ApplySection({ data }: { data: Data }) {
     <section id="apply" className="relative overflow-hidden border-t" style={{ borderColor: "var(--line)" }}>
       <div className="blob blob-blue blob-anim" style={{ width: 600, height: 600, top: "-20%", left: "-10%" }} />
       <div className="blob blob-purple blob-anim" style={{ width: 500, height: 500, bottom: "-15%", right: "-10%", animationDelay: "2s" }} />
-      <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 py-28 md:py-40">
+      <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 py-28 md:py-40">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="lg:pt-4">
             <Reveal><div className="section-tag">Đăng ký{run ? ` ${run.name}` : ""}</div></Reveal>

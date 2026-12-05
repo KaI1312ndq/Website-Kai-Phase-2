@@ -108,7 +108,7 @@ export default function ApplyForm({
       <div className="flex flex-col gap-5">
         {runs.length > 1 && (
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-2 text-white">Chọn lớp</label>
+            <p className="block text-[0.8rem] font-semibold mb-2 text-white">Chọn lớp</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {runs.map((r) => {
                 const a = form.classRunId === r.id;
@@ -130,26 +130,26 @@ export default function ApplyForm({
         )}
         <input type="text" tabIndex={-1} autoComplete="off" value={form.botcheck} onChange={(e) => handle("botcheck", e.target.value)} className="hidden" aria-hidden="true" />
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Họ và tên <span className="grad-text">*</span></label>
-          <input value={form.name} onChange={(e) => handle("name", e.target.value)} placeholder="Nguyễn Văn A" className={inputClass} style={inputStyle} />
+          <label htmlFor="af-name" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Họ và tên <span className="grad-text">*</span></label>
+          <input id="af-name" autoComplete="name" required value={form.name} onChange={(e) => handle("name", e.target.value)} placeholder="Nguyễn Văn A" className={inputClass} style={inputStyle} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Email <span className="grad-text">*</span></label>
-            <input type="email" value={form.email} onChange={(e) => handle("email", e.target.value)} placeholder="email@gmail.com" className={inputClass} style={inputStyle} />
+            <label htmlFor="af-email" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Email <span className="grad-text">*</span></label>
+            <input id="af-email" type="email" autoComplete="email" required value={form.email} onChange={(e) => handle("email", e.target.value)} placeholder="email@gmail.com" className={inputClass} style={inputStyle} />
           </div>
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Zalo / SĐT <span className="grad-text">*</span></label>
-            <input value={form.phone} onChange={(e) => handle("phone", e.target.value)} placeholder="0912 345 678" className={inputClass} style={inputStyle} />
+            <label htmlFor="af-phone" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Zalo / SĐT <span className="grad-text">*</span></label>
+            <input id="af-phone" type="tel" inputMode="tel" autoComplete="tel" required value={form.phone} onChange={(e) => handle("phone", e.target.value)} placeholder="0912 345 678" className={inputClass} style={inputStyle} />
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn đang ở giai đoạn nào?</label>
+          <p className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn đang ở giai đoạn nào?</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {stages.map((s) => {
               const active = form.stage === s.val;
               return (
-                <button key={s.val} onClick={() => handle("stage", s.val)}
+                <button key={s.val} type="button" aria-pressed={form.stage === s.val} onClick={() => handle("stage", s.val)}
                   className="inline-flex items-center gap-2 py-3 px-3 rounded-lg text-[0.82rem] font-medium text-left transition-all border"
                   style={{
                     borderColor: active ? "#146ef5" : "var(--st-10)",
@@ -163,17 +163,17 @@ export default function ApplyForm({
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Mục tiêu sau khoá là gì?</label>
-          <textarea value={form.goal} onChange={(e) => handle("goal", e.target.value)} placeholder="Vd: Vào được team Ecom của 1 brand cụ thể, hoặc tự vận hành gian hàng riêng..." rows={3} className={inputClass} style={{ ...inputStyle, resize: "none" }} />
+          <label htmlFor="af-goal" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Mục tiêu sau khoá là gì?</label>
+          <textarea id="af-goal" value={form.goal} onChange={(e) => handle("goal", e.target.value)} placeholder="Vd: Vào được team Ecom của 1 brand cụ thể, hoặc tự vận hành gian hàng riêng..." rows={3} className={inputClass} style={{ ...inputStyle, resize: "none" }} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-2 text-white">Có laptop + biết Excel cơ bản?</label>
+            <p className="block text-[0.8rem] font-semibold mb-2 text-white">Có laptop + biết Excel cơ bản?</p>
             <div className="grid grid-cols-2 gap-2">
               {[{ v: "yes", l: "Có" }, { v: "no", l: "Chưa" }].map((o) => {
                 const a = form.hasLaptop === o.v;
                 return (
-                  <button key={o.v} onClick={() => handle("hasLaptop", o.v)}
+                  <button key={o.v} type="button" aria-pressed={form.hasLaptop === o.v} onClick={() => handle("hasLaptop", o.v)}
                     className="py-2.5 rounded-lg text-[0.85rem] font-medium transition-all border"
                     style={{
                       borderColor: a ? "#146ef5" : "var(--st-10)",
@@ -185,12 +185,12 @@ export default function ApplyForm({
             </div>
           </div>
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-2 text-white">Cam kết tham dự đầy đủ {sessionsCount} buổi?</label>
+            <p className="block text-[0.8rem] font-semibold mb-2 text-white">Cam kết tham dự đầy đủ {sessionsCount} buổi?</p>
             <div className="grid grid-cols-3 gap-2">
               {[{ v: "yes", l: "Có" }, { v: "try", l: "Sẽ cố" }, { v: "no", l: "Chưa" }].map((o) => {
                 const a = form.commit === o.v;
                 return (
-                  <button key={o.v} onClick={() => handle("commit", o.v)}
+                  <button key={o.v} type="button" aria-pressed={form.commit === o.v} onClick={() => handle("commit", o.v)}
                     className="py-2.5 rounded-lg text-[0.85rem] font-medium transition-all border"
                     style={{
                       borderColor: a ? "#146ef5" : "var(--st-10)",
@@ -203,12 +203,12 @@ export default function ApplyForm({
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-2 text-white">Slot quick meet 15 phút phù hợp</label>
+          <p className="block text-[0.8rem] font-semibold mb-2 text-white">Slot quick meet 15 phút phù hợp</p>
           <div className="grid grid-cols-3 gap-2">
             {slots.map((s) => {
               const a = form.slot === s.val;
               return (
-                <button key={s.val} onClick={() => handle("slot", s.val)}
+                <button key={s.val} type="button" aria-pressed={form.slot === s.val} onClick={() => handle("slot", s.val)}
                   className="py-3 rounded-lg text-[0.82rem] font-medium transition-all border whitespace-pre-line leading-snug text-center"
                   style={{
                     borderColor: a ? "#146ef5" : "var(--st-10)",
@@ -219,12 +219,12 @@ export default function ApplyForm({
             })}
           </div>
         </div>
-        <button onClick={submit} disabled={state === "loading" || !form.name || !form.email || !form.phone}
+        <button type="button" onClick={submit} disabled={state === "loading" || !form.name || !form.email || !form.phone}
           className="btn btn-primary w-full justify-center py-3.5 text-[0.95rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
           {state === "loading" ? "Đang gửi..." : <>Gửi đăng ký</>}
         </button>
         {state === "error" && (
-          <p className="text-center text-[0.82rem]" style={{ color: "#ff5a72" }}>
+          <p role="alert" className="text-center text-[0.82rem]" style={{ color: "#ff5a72" }}>
             {errorMsg || "Có lỗi."} Nếu vẫn lỗi, nhắn Zalo <a href="https://zalo.me/0868464658" target="_blank" rel="noreferrer" className="underline">0868 464 658</a>.
           </p>
         )}

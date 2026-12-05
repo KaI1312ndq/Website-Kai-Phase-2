@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 
 export default function Pagination({
   currentPage,
@@ -36,10 +37,10 @@ export default function Pagination({
       {currentPage > 1 && (
         <Link
           href={urlForPage(currentPage - 1)}
-          className="px-3.5 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
           style={{ background: "var(--st-04)", border: "1px solid var(--st-08)", color: "var(--st-85)" }}
         >
-          ← Trước
+          <Icon name="arrow-left" size={14} /> Trước
         </Link>
       )}
 
@@ -50,7 +51,7 @@ export default function Pagination({
           <Link
             key={p}
             href={urlForPage(p)}
-            className="min-w-[40px] h-10 flex items-center justify-center rounded-lg text-[0.88rem] font-semibold transition-all"
+            className="min-w-[44px] h-11 flex items-center justify-center rounded-lg text-[0.88rem] font-semibold transition-all"
             style={{
               background: p === currentPage ? "rgba(20,110,245,0.20)" : "var(--st-04)",
               border: `1px solid ${p === currentPage ? "rgba(20,110,245,0.5)" : "var(--st-08)"}`,
@@ -65,10 +66,10 @@ export default function Pagination({
       {currentPage < totalPages && (
         <Link
           href={urlForPage(currentPage + 1)}
-          className="px-3.5 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
           style={{ background: "var(--st-04)", border: "1px solid var(--st-08)", color: "var(--st-85)" }}
         >
-          Sau 
+          Sau <Icon name="arrow-right" size={14} />
         </Link>
       )}
     </nav>

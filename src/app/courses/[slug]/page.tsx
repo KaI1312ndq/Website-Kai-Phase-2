@@ -133,7 +133,7 @@ export default async function CourseLandingPage({ params }: { params: Promise<Pa
             { variant: "blue", size: 480, top: "-15%", right: "-5%" },
             { variant: "purple", size: 420, bottom: "-30%", left: "-5%", delay: "2s" },
           ]} />
-          <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
+          <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
             <nav className="flex items-center gap-1.5 text-[0.8rem] mb-5" style={{ color: "var(--ink-mute)" }} aria-label="Breadcrumb">
               <Link href="/" className="hover:underline">Trang chủ</Link>
               <Icon name="chevron-right" size={12} />
@@ -151,10 +151,20 @@ export default async function CourseLandingPage({ params }: { params: Promise<Pa
               {course.meta?.duration_text && <Chip icon="clock">{String(course.meta.duration_text)}</Chip>}
               {firstRun && <Chip icon="calendar">{classRunStartText(firstRun)}</Chip>}
             </div>
+            {/* Mobile: giá + CTA ngay đầu trang (hộp mua nằm cuối trang trên điện thoại) */}
+            <div className="lg:hidden mt-6 flex items-center justify-between gap-4 rounded-xl p-4" style={{ background: "var(--st-04)", border: "1px solid var(--st-08)" }}>
+              <div className="min-w-0">
+                {discounted && <div className="text-[0.8rem] line-through" style={{ color: "var(--ink-mute)" }}>{formatVnd(course.price)}</div>}
+                <div className="text-[1.35rem] font-bold leading-tight grad-text">{price > 0 ? formatVnd(price) : "Miễn phí"}</div>
+              </div>
+              <a href={course.kind === "online" ? "#mua" : "#apply"} className="btn btn-primary flex-shrink-0">
+                {course.kind === "online" ? (price > 0 ? "Mua khoá" : "Đăng ký học") : "Đăng ký giữ chỗ"}
+              </a>
+            </div>
           </div>
         </section>
 
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-12">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 lg:gap-12">
           <div className="min-w-0 space-y-14">
             {course.cover_url && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -190,6 +200,11 @@ export default async function CourseLandingPage({ params }: { params: Promise<Pa
                     {outline.length} chương · {lessons.length} bài{total > 0 ? ` · ${formatTotalDuration(total)}` : ""}
                   </div>
                 </div>
+                {course.kind === "online" && price > 0 && lessons.some((l) => !l.is_preview) && (
+                  <p className="flex items-center gap-2 text-[0.82rem] mb-4" style={{ color: "var(--ink-mute)" }}>
+                    <Icon name="lock" size={13} /> Bài có biểu tượng khoá mở sau khi mua khoá.{lessons.some((l) => l.is_preview) ? " Bài đánh dấu Xem thử học miễn phí." : ""}
+                  </p>
+                )}
                 <div className="flex flex-col gap-3">
                   {outline.map((s, i) => (
                     <details key={s.id} open={i === 0} className="group rounded-xl overflow-hidden" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
@@ -203,8 +218,8 @@ export default async function CourseLandingPage({ params }: { params: Promise<Pa
                       <ul className="border-t" style={{ borderColor: "var(--line)" }}>
                         {s.lessons.map((l) => (
                           <li key={l.id} className="flex items-center gap-3 px-5 py-3 border-b last:border-b-0" style={{ borderColor: "var(--st-06)" }}>
-                            <span className="flex-shrink-0" style={{ color: l.is_preview ? "#5fffaa" : "var(--st-45)" }}>
-                              <Icon name={l.type === "video" ? (l.is_preview ? "play" : "lock") : "file-text"} size={15} />
+                            <span className="flex-shrink-0" style={{ color: l.is_preview ? "#5fffaa" : "var(--st-45)" }} aria-label={l.is_preview || course.kind !== "online" ? undefined : "Mở sau khi mua"}>
+                              <Icon name={course.kind === "online" && !l.is_preview ? "lock" : l.type === "video" ? "play" : "file-text"} size={15} />
                             </span>
                             <span className="flex-1 min-w-0 text-[0.9rem] truncate" style={{ color: "var(--ink-soft)" }}>{l.title}</span>
                             {l.is_preview && l.type === "video" && l.video_asset_id && course.kind === "online" && (

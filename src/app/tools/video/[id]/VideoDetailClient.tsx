@@ -489,7 +489,7 @@ function SceneEditModal({ videoId, scene, tier, onClose, onUpdated }: {
           <h3 className="t-h3 text-white">
             Cảnh {scene.scene_idx + 1}: {scene.label}
           </h3>
-          <button type="button" onClick={onClose} className="text-2xl leading-none" style={{ color: "var(--ink-soft)" }}>×</button>
+          <button type="button" onClick={onClose} aria-label="Đóng" className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2" style={{ color: "var(--ink-soft)" }}><Icon name="x" size={20} /></button>
         </div>
 
         <div className="space-y-4">

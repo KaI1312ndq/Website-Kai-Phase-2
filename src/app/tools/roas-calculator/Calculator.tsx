@@ -53,6 +53,7 @@ function PercentInput({ value, onChange }: { value: number; onChange: (v: number
     <div className="relative">
       <input
         type="number"
+        inputMode="decimal"
         value={value}
         onChange={(e) => {
           const v = parseFloat(e.target.value);

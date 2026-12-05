@@ -41,6 +41,7 @@ export default function ProductDetailClient({
   return (
     <div className="flex flex-col gap-3">
       <button
+        type="button"
         onClick={handleBuyNow}
         className="w-full inline-flex items-center justify-center gap-2 text-white font-bold text-[1rem] px-6 py-3.5 rounded-xl transition-all hover:scale-[1.02]"
         style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.35)" }}
@@ -48,6 +49,7 @@ export default function ProductDetailClient({
         Mua ngay - {price.toLocaleString("vi-VN")}đ
       </button>
       <button
+        type="button"
         onClick={handleAddToCart}
         className="w-full inline-flex items-center justify-center gap-2 font-bold text-[0.95rem] px-6 py-3.5 rounded-xl transition-all"
         style={{

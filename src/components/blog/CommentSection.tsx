@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icon from "@/components/icons/Icon";
 
 type Comment = {
   _id: string;
@@ -133,7 +134,7 @@ export default function CommentSection({
         </h3>
         {replyTo && (
           <button onClick={() => setReplyTo(null)} className="text-[0.78rem] mb-3" style={{ color: "#7da9ff" }}>
-            Huỷ trả lời, viết bình luận mới ↓
+            Huỷ trả lời, viết bình luận mới <Icon name="chevron-down" size={12} className="inline-block align-[-2px]" />
           </button>
         )}
         <p className="text-[0.78rem] mb-5" style={{ color: "var(--ink-mute)" }}>
@@ -247,7 +248,7 @@ function CommentCard({
             className="mt-2 text-[0.78rem] font-semibold transition-colors"
             style={{ color: "#7da9ff" }}
           >
-            ↶ Trả lời
+            <Icon name="message-square" size={12} className="inline-block align-[-2px] mr-1" />Trả lời
           </button>
         )}
       </div>

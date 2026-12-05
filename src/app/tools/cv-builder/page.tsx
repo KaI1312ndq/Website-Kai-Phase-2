@@ -29,7 +29,7 @@ export default function CVBuilderLanding() {
         { variant: "purple", size: 380, bottom: "20%", left: "-8%", delay: "2s" },
       ]} />
 
-      <main className="relative max-w-[1100px] mx-auto px-6 md:px-10 pt-28 pb-16 md:pt-32 md:pb-24">
+      <main className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-28 pb-16 md:pt-32 md:pb-24">
         {/* Hero */}
         <header className="text-center mb-14">
           <div className="section-tag mb-3">CV Builder · Miễn phí · ATS-friendly</div>

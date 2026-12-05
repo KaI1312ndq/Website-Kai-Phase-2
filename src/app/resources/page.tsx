@@ -103,6 +103,8 @@ const FREE_TOOLS = [
   { title: "Tính phí sàn TikTok & Shopee", href: "/tools/tinh-phi-san", icon: "tool" as IconName, color: "#146ef5" },
   { title: "ROAS Calculator", href: "/tools/roas-calculator", icon: "trending-up" as IconName, color: "#7a3dff" },
   { title: "Mẫu P&L Ecom", href: "/tools/pnl-ecom", icon: "clipboard-list" as IconName, color: "#5fffaa" },
+  { title: "Tính thuế TNCN 2026", href: "/tools/tinh-thue-tncn", icon: "coins" as IconName, color: "#ffd479" },
+  { title: "Tách nền ảnh AI", href: "/tools/tach-nen-anh", icon: "image" as IconName, color: "#7da9ff" },
 ];
 
 // Quizzes
@@ -112,6 +114,12 @@ const QUIZZES = [
   { title: "Test Hướng Nghiệp Marketing", href: "/quiz/huong-nghiep-marketing", subtitle: "5 archetype · 12 câu · 5 phút" },
   { title: "Test Chỉ Số Quảng Cáo", href: "/quiz/chi-so-quang-cao", subtitle: "30 câu kiến thức · timer 30s/câu" },
   { title: "Test Content Frameworks", href: "/quiz/content-frameworks", subtitle: "30 câu kiến thức · timer 30s/câu" },
+  { title: "Test Big Five (OCEAN)", href: "/quiz/test-big-five", subtitle: "5 chiều · 50 câu · 12 phút" },
+  { title: "Test Enneagram 9 kiểu", href: "/quiz/test-enneagram", subtitle: "9 kiểu + wing · 45 câu · 10 phút" },
+  { title: "Test EQ - Trí tuệ cảm xúc", href: "/quiz/test-eq", subtitle: "5 chiều Goleman · 35 câu · 10 phút" },
+  { title: "Test DISC", href: "/quiz/test-disc", subtitle: "D/I/S/C · 24 câu · 6 phút" },
+  { title: "Test Dark Triad", href: "/quiz/test-dark-triad", subtitle: "3 trait · 27 câu · 5 phút" },
+  { title: "Test IQ", href: "/quiz/test-iq", subtitle: "30 câu · 25 phút · nên dùng máy tính" },
 ];
 
 export default function ResourcesPage() {
@@ -147,10 +155,10 @@ export default function ResourcesPage() {
               Salary Benchmark, Career Roadmap, CV Template, P&L Excel, Cheatsheet copywriting - cộng với <strong className="text-white">5 tool + 11 quiz</strong> dùng trực tiếp trên site. Quảng làm cho sinh viên + junior marketer thật sự cần.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#downloads" className="px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white" style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.35)" }}>
-                Xem tài liệu tải về 
+              <a href="#downloads" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white" style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.35)" }}>
+                Xem tài liệu tải về <Icon name="arrow-right" size={14} />
               </a>
-              <a href="#tools" className="px-6 py-3 rounded-xl text-[0.95rem] font-bold" style={{ background: "var(--st-04)", border: "1px solid var(--line)", color: "var(--ink)" }}>
+              <a href="#tools" className="inline-flex items-center px-6 py-3 rounded-xl text-[0.95rem] font-bold" style={{ background: "var(--st-04)", border: "1px solid var(--line)", color: "var(--ink)" }}>
                 Tools + Quizzes
               </a>
             </div>
@@ -165,7 +173,7 @@ export default function ResourcesPage() {
                 <div className="section-tag">Tải về</div>
                 <h2 className="t-h2 text-white">{MAGNETS.length} tài liệu - nhập email để nhận</h2>
                 <p className="text-[0.92rem] mt-2 max-w-[600px]" style={{ color: "var(--ink-mute)" }}>
-                  Tài liệu &quot;Sắp ra mắt&quot; bạn vẫn nhập email được - Quảng sẽ gửi ngay khi file ready (1-2 tuần).
+                  Tài liệu &quot;Sắp ra mắt&quot; bạn vẫn nhập email được - Quảng sẽ gửi qua email ngay khi file sẵn sàng.
                 </p>
               </div>
             </Reveal>
@@ -209,7 +217,7 @@ export default function ResourcesPage() {
                       <ResourceLeadGate
                         resourceId={m.id}
                         resourceTitle={m.title}
-                        buttonLabel={isAvailable ? "Tải miễn phí " : "Đăng ký nhận sớm "}
+                        buttonLabel={isAvailable ? "Tải miễn phí" : "Đăng ký nhận sớm"}
                         buttonColor={m.color}
                         downloadUrl={m.downloadUrl}
                       />
@@ -297,7 +305,7 @@ export default function ResourcesPage() {
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-[1rem] font-bold text-white"
                 style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.4)" }}
               >
-                Làm test hướng nghiệp + nhận newsletter 
+                Làm test hướng nghiệp + nhận newsletter <Icon name="arrow-right" size={14} />
               </Link>
               <p className="text-[0.78rem] mt-3" style={{ color: "var(--ink-mute)" }}>
                 Hiện newsletter gom qua quiz lead. Email signup riêng sẽ launch khi audience đủ lớn.

@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import { getCaseStudy, getCaseStudies } from "@/lib/queries";
 import RichContent from "@/components/content/RichContent";
 import { notFound } from "next/navigation";
@@ -76,7 +77,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
           <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-16 md:pb-24">
             <Link href="/#casestudies" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium mb-8 transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-              ← Quay lại Case Studies
+              <Icon name="arrow-left" size={14} /> Quay lại Case Studies
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 mb-5">
@@ -102,7 +103,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
             {/* Headline metric */}
             {cs.headline && (
-              <div className="inline-flex items-baseline gap-3 mt-2">
+              <div className="inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-2">
                 <div className="text-[clamp(3rem,7vw,5rem)] font-bold tracking-tight leading-none grad-text">
                   {cs.headline}
                 </div>
@@ -151,15 +152,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         {/* BODY */}
         <section className="relative">
           <div className="max-w-[760px] mx-auto px-6 md:px-10 py-8 md:py-12">
-            <div className="prose-ndq">
-              {cs.contentHtml ? (
+            {cs.contentHtml && (
+              <div className="prose-ndq">
                 <RichContent html={cs.contentHtml} />
-              ) : (
-                <p style={{ color: "var(--ink-mute)" }}>
-                  Nội dung chi tiết đang được cập nhật. Trong lúc đó, xem thêm các case studies khác bên dưới.
-                </p>
-              )}
-            </div>
+              </div>
+            )}
 
             {tags.length > 0 && (
               <div className="mt-10 pt-6 border-t" style={{ borderColor: "var(--line)" }}>
@@ -173,8 +170,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
             )}
 
             <div className="mt-12 pt-8 border-t flex items-center justify-between flex-wrap gap-4" style={{ borderColor: "var(--line)" }}>
-              <Link href="/#casestudies" className="text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
-                ← Tất cả case studies
+              <Link href="/#casestudies" className="inline-flex items-center gap-1.5 min-h-[44px] text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
+                <Icon name="arrow-left" size={14} /> Tất cả case studies
               </Link>
               <Link href="/#contact" className="btn btn-primary">
                 Làm việc cùng tôi
@@ -208,7 +205,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
                         {r.description}
                       </div>
                     )}
-                    <div className="text-[0.82rem] font-semibold grad-text mt-2">Đọc tiếp </div>
+                    <div className="text-[0.82rem] font-semibold grad-text mt-2">Đọc tiếp -&gt;</div>
                   </Link>
                 ))}
               </div>

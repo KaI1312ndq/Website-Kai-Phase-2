@@ -60,6 +60,7 @@ function PercentInput({ value, onChange, max = 100 }: { value: number; onChange:
     <div className="relative">
       <input
         type="number"
+        inputMode="decimal"
         value={value}
         onChange={(e) => {
           const v = parseFloat(e.target.value);
@@ -427,7 +428,7 @@ export default function Calculator() {
                       style={{ background: `linear-gradient(to right, #EE4D2D 0%, #EE4D2D ${(spDuyTriRate-1)/49*100}%, rgba(255,255,255,0.1) ${(spDuyTriRate-1)/49*100}%, rgba(255,255,255,0.1) 100%)`, accentColor: "#EE4D2D" }}
                     />
                     <input
-                      type="number" min={1} max={50}
+                      type="number" inputMode="numeric" min={1} max={50}
                       value={spDuyTriRate}
                       onChange={e => {
                         const v = parseInt(e.target.value) || 1;
@@ -519,7 +520,7 @@ export default function Calculator() {
                         }}
                       />
                       <input
-                        type="number" min={SFR_MIN} max={SFR_MAX} step={100}
+                        type="number" inputMode="numeric" min={SFR_MIN} max={SFR_MAX} step={100}
                         value={ttSfrAmount}
                         onChange={e => {
                           const v = parseInt(e.target.value) || SFR_MIN;

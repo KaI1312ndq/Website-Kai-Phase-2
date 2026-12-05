@@ -18,6 +18,17 @@ type Info = {
 };
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")}đ`;
+const ZALO_URL = "https://zalo.me/0868464658";
+
+function HelpLine({ orderCode }: { orderCode: number | string }) {
+  return (
+    <p className="mt-4 text-[0.82rem] leading-[1.65]" style={{ color: "var(--ink-mute)" }}>
+      Cần hỗ trợ? Nhắn Zalo{" "}
+      <a href={ZALO_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: "#7da9ff" }}>0868 464 658</a>
+      {" "}kèm mã đơn <strong className="text-white">#{orderCode}</strong> và ảnh giao dịch.
+    </p>
+  );
+}
 
 function CopyRow({ label, value, display }: { label: string; value: string; display?: string }) {
   const [copied, setCopied] = useState(false);
@@ -29,7 +40,7 @@ function CopyRow({ label, value, display }: { label: string; value: string; disp
         <button
           type="button"
           onClick={() => { navigator.clipboard?.writeText(value).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }).catch(() => undefined); }}
-          className="text-[0.72rem] px-2 py-0.5 rounded flex-shrink-0"
+          className="text-[0.72rem] px-2.5 min-h-[30px] rounded flex-shrink-0"
           style={{ background: "var(--st-04)", border: "1px solid var(--st-08)", color: copied ? "#5fffaa" : "var(--st-70)" }}
         >
           {copied ? "Đã chép" : "Chép"}
@@ -132,13 +143,19 @@ export default function PaymentWait({ slug, orderCode, returnStatus }: { slug: s
           <Link href={`/courses/${slug}#mua`} className="btn btn-primary">Tạo đơn mới</Link>
           <Link href="/courses" className="btn btn-ghost">Xem khoá học khác</Link>
         </div>
+        <HelpLine orderCode={info.orderCode} />
       </Box>
     );
   }
 
   return (
     <Box>
-      <div className="text-[0.72rem] uppercase tracking-[0.16em] font-bold mb-1" style={{ color: "#7da9ff" }}>Đơn #{info.orderCode}</div>
+      <div className="flex items-center gap-2 flex-wrap mb-2">
+        <span className="text-[0.72rem] uppercase tracking-[0.16em] font-bold" style={{ color: "#7da9ff" }}>Đơn #{info.orderCode}</span>
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[0.7rem] font-bold" style={{ background: "rgba(255,212,121,0.12)", color: "#ffd479", border: "1px solid rgba(255,212,121,0.35)" }}>
+          <Icon name="clock" size={12} /> Chờ thanh toán
+        </span>
+      </div>
       <h1 className="t-h3 text-white mb-1.5">Thanh toán khoá {title}</h1>
       <p className="t-body mb-6" style={{ color: "var(--ink-mute)" }}>
         Số tiền <strong className="text-white">{vnd(info.amount)}</strong>.{" "}
@@ -146,8 +163,20 @@ export default function PaymentWait({ slug, orderCode, returnStatus }: { slug: s
       </p>
 
       {returnStatus === "cancelled" && (
-        <div className="rounded-lg px-4 py-3 mb-5 text-[0.86rem]" style={{ background: "rgba(255,184,77,0.08)", border: "1px solid rgba(255,184,77,0.3)", color: "#ffcf87" }}>
+        <div className="rounded-lg px-4 py-3 mb-5 text-[0.86rem]" style={{ background: "rgba(255,212,121,0.08)", border: "1px solid rgba(255,212,121,0.3)", color: "#ffd479" }}>
           Bạn vừa đóng trang thanh toán. Đơn vẫn còn hiệu lực, có thể thanh toán lại bên dưới.
+        </div>
+      )}
+
+      {error === "network" && (
+        <div className="rounded-lg px-4 py-3 mb-5 text-[0.86rem]" role="status" style={{ background: "rgba(255,90,114,0.08)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff8a9b" }}>
+          Mất kết nối, đang thử cập nhật lại. Nếu đã chuyển khoản, cứ giữ trang này hoặc quay lại sau.
+        </div>
+      )}
+
+      {((info.method === "bank" && !info.bank) || (info.method === "payos" && !info.checkoutUrl)) && (
+        <div className="rounded-lg px-4 py-3 mb-5 text-[0.86rem]" role="alert" style={{ background: "rgba(255,90,114,0.08)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff8a9b" }}>
+          Chưa hiển thị được thông tin thanh toán. Tải lại trang; nếu vẫn lỗi, bấm "Tạo đơn mới" ở trang khoá học hoặc nhắn mình.
         </div>
       )}
 
@@ -166,7 +195,10 @@ export default function PaymentWait({ slug, orderCode, returnStatus }: { slug: s
             <CopyRow label="Số tài khoản" value={info.bank.accountNumber} />
             <CopyRow label="Chủ tài khoản" value={info.bank.accountName} />
             <CopyRow label="Số tiền" value={String(info.bank.amount)} display={vnd(info.bank.amount)} />
-            <CopyRow label="Nội dung" value={info.bank.memo} />
+            <CopyRow label="Nội dung CK" value={info.bank.memo} />
+            <p className="py-2.5 text-[0.76rem] leading-[1.55]" style={{ color: "#ffd479" }}>
+              Ghi đúng nội dung <strong>{info.bank.memo}</strong> để hệ thống nhận ra đơn của bạn.
+            </p>
           </div>
         </div>
       )}
@@ -179,6 +211,7 @@ export default function PaymentWait({ slug, orderCode, returnStatus }: { slug: s
           {info.expiresAt && <span className="block mt-1" style={{ color: "var(--ink-mute)" }}>Đơn hiệu lực đến {new Date(info.expiresAt).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })}.</span>}
         </div>
       </div>
+      <HelpLine orderCode={info.orderCode} />
     </Box>
   );
 }

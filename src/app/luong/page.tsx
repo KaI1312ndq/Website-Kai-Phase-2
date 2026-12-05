@@ -43,7 +43,7 @@ export default function SalaryIndexPage() {
         { variant: "blue", size: 360, bottom: "-30%", right: "10%", delay: "4s" },
       ]} />
 
-      <main className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-28 pb-16 md:pt-32 md:pb-24">
+      <main className="relative max-w-[1300px] mx-auto px-6 md:px-10 pt-28 pb-16 md:pt-32 md:pb-24">
         {/* Hero */}
         <header className="mb-14">
           <div className="section-tag mb-3">Salary Benchmark · 2026</div>

@@ -111,7 +111,7 @@ const links: NavLink[] = [
       },
       {
         label: "Mẫu P&L Ecom",
-        desc: "Báo cáo lãi lỗ gian hàng - Net Revenue  EBITDA, in PDF",
+        desc: "Báo cáo lãi lỗ gian hàng - Net Revenue -> EBITDA, in PDF",
         href: "/tools/pnl-ecom",
         badge: "Mới",
       },
@@ -121,7 +121,7 @@ const links: NavLink[] = [
     label: "Test",
     href: "/quiz",
     submenuIcon: "test-tube",
-    viewAllText: "Xem tất cả 10 test",
+    viewAllText: "Xem tất cả bài test",
     submenu: [
       // === Test bản thân (5 bài) ===
       { section: "Test bản thân", label: "MBTI - 16 kiểu tính cách", desc: "70 câu · 16 type · ~15 phút", href: "/quiz/mbti", badge: "Hot" },
@@ -233,7 +233,7 @@ export default function Navbar() {
                   </Link>
                   {l.submenu && (
                     // Dropdown panel - shows on hover. pt-3 below trigger creates a hoverable bridge so the panel doesn't disappear when cursor moves down.
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200">
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-200">
                       <div className="rounded-xl p-2 min-w-[340px]" style={{
                         background: "var(--db-95)",
                         border: "1px solid var(--st-10)",
@@ -273,7 +273,7 @@ export default function Navbar() {
                             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "var(--st-60)"; }}
                           >
                             <span>{l.viewAllText || `Xem tất cả ${l.label.toLowerCase()}`}</span>
-                            <span></span>
+                            <Icon name="arrow-right" size={14} />
                           </Link>
                         </div>
                       </div>
@@ -320,8 +320,9 @@ export default function Navbar() {
             </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex flex-col gap-[5px] p-2 bg-transparent border-none cursor-pointer"
-              aria-label="Toggle menu"
+              className="md:hidden flex flex-col items-center justify-center gap-[5px] w-11 h-11 -mr-2 bg-transparent border-none cursor-pointer"
+              aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={mobileOpen}
             >
               <span className={`block w-[22px] h-[2px] bg-white rounded transition-transform duration-300 ${mobileOpen ? "translate-y-[7px] rotate-45" : ""}`} />
               <span className={`block w-[22px] h-[2px] bg-white rounded transition-opacity duration-300 ${mobileOpen ? "opacity-0" : ""}`} />
@@ -372,9 +373,9 @@ export default function Navbar() {
                   <Link
                     href="/account"
                     onClick={() => setMobileOpen(false)}
-                    className="text-[0.9rem] font-semibold text-white pl-2"
+                    className="inline-flex items-center gap-2 min-h-[44px] text-[0.9rem] font-semibold text-white pl-2"
                   >
-                    Tài khoản của tôi 
+                    Tài khoản của tôi <Icon name="arrow-right" size={14} />
                   </Link>
                   <UserButton
                     appearance={{ elements: { avatarBox: "w-10 h-10 ring-2 ring-white/15" } }}

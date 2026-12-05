@@ -303,7 +303,7 @@ function IntroScreen({
       >
         <Icon name={config.iconName as IconName} size={40} strokeWidth={1.8} />
       </div>
-      <h1 className="t-h2 leading-tight text-white mb-4">{config.name}</h1>
+      <h2 className="t-h2 leading-tight text-white mb-4">{config.name}</h2>
       <p className="text-[1rem] leading-[1.7] max-w-[680px] mx-auto mb-7" style={{ color: "var(--ink-soft)" }}>
         {config.longDescription}
       </p>

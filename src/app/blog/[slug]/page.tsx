@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import type { Metadata } from "next";
 import { getPost, getPosts, getRelatedPosts, getCommentsForPost, getMostReadPosts } from "@/lib/queries";
 import { getRelevantLinks } from "@/lib/blog/internal-links";
@@ -135,7 +136,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <div className="relative max-w-[1300px] mx-auto px-6 md:px-10 pt-32 pb-12 md:pt-36 md:pb-16">
             <div className="mb-5">
               <Link href="/blog" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← Quay lại Blog
+                <Icon name="arrow-left" size={14} /> Quay lại Blog
               </Link>
             </div>
             <div className="flex items-center gap-2 flex-wrap mb-5">
@@ -273,11 +274,11 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
                 {/* Nav */}
                 <div className="mt-8 flex items-center justify-between flex-wrap gap-4">
-                  <Link href="/blog" className="text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
-                    ← Tất cả bài viết
+                  <Link href="/blog" className="inline-flex items-center gap-1.5 min-h-[44px] text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
+                    <Icon name="arrow-left" size={14} /> Tất cả bài viết
                   </Link>
-                  <Link href="/#contact" className="text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
-                    Liên hệ Quảng 
+                  <Link href="/#contact" className="inline-flex items-center gap-1.5 min-h-[44px] text-[0.88rem] font-semibold transition-colors hover:text-white" style={{ color: "var(--ink-soft)" }}>
+                    Liên hệ Quảng <Icon name="arrow-right" size={14} />
                   </Link>
                 </div>
 

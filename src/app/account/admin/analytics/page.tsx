@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { getGA4Summary } from "@/lib/ga4";
 
@@ -91,7 +92,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
     <div className="space-y-8">
       <header className="flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="t-h2 text-white mb-1">Analytics</h1>
+          <h1 className="t-h2 text-white mb-1">Phân tích truy cập</h1>
           <p className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>
             First-party tracking lưu trong Supabase. Bổ sung Vercel + GA4 ở cuối.
           </p>
@@ -182,7 +183,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
             </div>
 
             <div className="rounded-xl border p-5 mb-5" style={{ background: "var(--db-55)", borderColor: "var(--st-08)" }}>
-              <div className="text-[0.78rem] uppercase tracking-wider font-semibold mb-3" style={{ color: "var(--ink-mute)" }}>Daily (GA4)</div>
+              <div className="text-[0.78rem] uppercase tracking-wider font-semibold mb-3" style={{ color: "var(--ink-mute)" }}>Theo ngày (GA4)</div>
               {ga4.daily.length === 0 ? (
                 <div className="py-6 text-center text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>Chưa có data GA4.</div>
               ) : (
@@ -221,13 +222,13 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
               <li>Tạo JSON key cho service account -&gt; download file</li>
               <li>Vào GA4 Property -&gt; Admin -&gt; Property Access Management -&gt; Add user = email service account, role <strong className="text-white">Viewer</strong></li>
               <li>Lấy <strong className="text-white">Property ID</strong> (numeric, vd 350123456) ở Admin -&gt; Property Settings</li>
-              <li>Add 2 env vars trong Vercel (Production):
+              <li>Thêm 2 biến env trên M1 bằng <code className="font-mono text-[0.78rem]" style={{ color: "#7da9ff" }}>ops/selfhost/setenv.sh</code>:
                 <ul className="list-disc list-inside ml-4 mt-1">
                   <li><code className="font-mono text-[0.78rem]" style={{ color: "#7da9ff" }}>GA4_PROPERTY_ID</code> = numeric ID</li>
                   <li><code className="font-mono text-[0.78rem]" style={{ color: "#7da9ff" }}>GA4_SERVICE_ACCOUNT</code> = paste toàn bộ nội dung JSON file (1 dòng)</li>
                 </ul>
               </li>
-              <li>Redeploy Vercel</li>
+              <li>Deploy lại (npm run deploy:m1)</li>
             </ol>
           </div>
         )}
@@ -304,7 +305,7 @@ function ExtLink({ title, desc, href }: { title: string; desc: string; href: str
   return (
     <a href={href} target="_blank" rel="noopener" className="block p-4 rounded-xl border transition hover:bg-white/5"
       style={{ background: "var(--db-55)", borderColor: "var(--st-08)" }}>
-      <div className="text-[0.95rem] font-bold text-white mb-1">{title} <span className="text-[0.72rem] opacity-50">↗</span></div>
+      <div className="text-[0.95rem] font-bold text-white mb-1"><span className="inline-flex items-center gap-1.5">{title} <Icon name="external-link" size={13} className="opacity-50" /></span></div>
       <div className="text-[0.78rem]" style={{ color: "var(--ink-mute)" }}>{desc}</div>
     </a>
   );

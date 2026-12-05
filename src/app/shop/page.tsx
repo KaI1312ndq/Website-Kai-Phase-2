@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
@@ -85,10 +86,14 @@ export default async function ShopPage() {
           <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-12 md:py-16">
             {products.length === 0 ? (
               <div className="rounded-2xl p-10 text-center" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
-                <h2 className="text-[1.2rem] font-bold text-white mb-2">Sản phẩm đang được chuẩn bị</h2>
-                <p className="text-[0.92rem]" style={{ color: "var(--ink-mute)" }}>
-                  Quay lại sớm - Quảng đang upload templates lên.
+                <h2 className="text-[1.2rem] font-bold text-white mb-2">Chưa có sản phẩm đang bán</h2>
+                <p className="text-[0.92rem] mb-5" style={{ color: "var(--ink-mute)" }}>
+                  Trong lúc chờ, bạn có thể tải tài liệu miễn phí hoặc dùng các công cụ tính trên site.
                 </p>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link href="/resources" className="btn btn-primary">Tài liệu miễn phí</Link>
+                  <Link href="/tools" className="btn btn-ghost">Xem tools</Link>
+                </div>
               </div>
             ) : (
               <Suspense fallback={null}>

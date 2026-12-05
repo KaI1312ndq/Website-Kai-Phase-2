@@ -259,13 +259,13 @@ export default function CourseEditor({ id }: { id: string }) {
 
           <Card title="SEO và hiển thị">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Field label="SEO title" hint="Để trống dùng tên khoá">
+              <Field label="Tiêu đề SEO" hint={`Để trống dùng tên khoá · ${form.seo_title.length}/60 ký tự`}>
                 <input className="input-dark w-full" value={form.seo_title} onChange={(e) => set("seo_title", e.target.value)} maxLength={70} />
               </Field>
               <Field label="Màu nhấn" hint="Mã hex, ví dụ #146ef5">
                 <input className="input-dark w-full" value={form.accent} onChange={(e) => set("accent", e.target.value)} placeholder="#146ef5" />
               </Field>
-              <Field label="SEO description" className="md:col-span-2" hint={`${form.seo_description.length}/160 ký tự`}>
+              <Field label="Mô tả SEO" className="md:col-span-2" hint={`${form.seo_description.length}/160 ký tự`}>
                 <textarea className="input-dark w-full" rows={2} value={form.seo_description} onChange={(e) => set("seo_description", e.target.value)} maxLength={300} />
               </Field>
               <Field label="Trang landing riêng" className="md:col-span-2" hint="Chỉ điền khi khoá có trang thiết kế riêng, ví dụ /ecom-foundation. Để trống dùng /courses/slug.">
@@ -275,11 +275,16 @@ export default function CourseEditor({ id }: { id: string }) {
           </Card>
 
           <div className="flex items-center justify-between gap-3 flex-wrap sticky bottom-4 z-10 rounded-xl p-3" style={{ background: "var(--bg-elev-1)", border: "1px solid var(--line)" }}>
-            <button type="button" onClick={remove} className="text-[0.8rem] font-semibold inline-flex items-center gap-1" style={{ color: "#ff8a9b" }} disabled={c.status !== "draft"} title={c.status !== "draft" ? "Chuyển về nháp trước khi xoá" : undefined}>
+            <button type="button" onClick={remove} className="text-[0.8rem] font-semibold inline-flex items-center gap-1 min-h-[36px] disabled:opacity-40 disabled:cursor-not-allowed" style={{ color: "#ff8a9b" }} disabled={c.status !== "draft"} title={c.status !== "draft" ? "Chuyển về nháp trước khi xoá" : undefined}>
               <Icon name="trash" size={14} /> Xoá khoá
             </button>
-            <div className="flex gap-2">
-              <button type="button" className="btn btn-ghost text-[0.85rem]" onClick={() => setForm(toForm(c))}>Huỷ thay đổi</button>
+            <div className="flex items-center gap-2 flex-wrap">
+              {msg && !saving && (
+                <span className="text-[0.8rem]" role="status" style={{ color: msg.kind === "ok" ? "#5fffaa" : "#ff8a9b" }}>
+                  {msg.kind === "ok" ? "Đã lưu" : "Chưa lưu được, xem thông báo phía trên"}
+                </span>
+              )}
+              <button type="button" className="btn btn-ghost text-[0.85rem]" disabled={saving} onClick={() => { setForm(toForm(c)); setMsg(null); }}>Huỷ thay đổi</button>
               <button type="submit" disabled={saving} className="btn btn-primary text-[0.85rem] disabled:opacity-60">{saving ? "Đang lưu..." : "Lưu thông tin"}</button>
             </div>
           </div>

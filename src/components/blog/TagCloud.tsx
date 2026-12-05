@@ -1,6 +1,7 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
+import Icon from "@/components/icons/Icon";
 
 type Tag = { tag: string; count: number };
 
@@ -47,7 +48,7 @@ export default function TagCloud({
             className="text-[0.78rem] font-medium px-2.5 py-1 rounded-md transition-all hover:bg-white/10"
             style={{ background: "rgba(20,110,245,0.18)", border: "1px solid rgba(20,110,245,0.45)", color: "var(--ink)" }}
           >
-            #{currentTag} <span style={{ opacity: 0.6, marginLeft: 4 }}>×</span>
+            #{currentTag} <Icon name="x" size={12} className="inline-block align-[-2px] ml-1 opacity-60" />
           </button>
         )}
         {visible.map((t) => {

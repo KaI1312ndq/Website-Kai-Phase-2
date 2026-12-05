@@ -22,6 +22,8 @@ function CarouselRow({ items, reverse = false }: { items: DisplayBrand[]; revers
   useEffect(() => {
     const el = track.current;
     if (!el) return;
+    // Tôn trọng người dùng tắt chuyển động
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let pos = reverse ? -el.scrollWidth / 2 : 0;
     const speed = reverse ? 0.4 : -0.4;
@@ -46,6 +48,7 @@ function CarouselRow({ items, reverse = false }: { items: DisplayBrand[]; revers
         {doubled.map((brand, i) => (
           <div
             key={i}
+            aria-hidden={i >= items.length ? true : undefined}
             className="flex items-center justify-center px-6 py-3 rounded-xl flex-shrink-0"
             style={{
               background: "var(--st-04)",

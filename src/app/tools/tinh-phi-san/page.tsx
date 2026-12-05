@@ -448,7 +448,7 @@ export default function Page() {
               <Link href="/tools" className="group glass p-6 block">
                 <div className="text-[0.62rem] font-bold uppercase tracking-[0.16em] mb-2" style={{ color: "#7da9ff" }}>Tools</div>
                 <h3 className="text-[1.05rem] font-semibold text-white mb-2 tracking-tight group-hover:grad-text transition-all">Tất cả tools</h3>
-                <p className="text-[0.88rem] leading-[1.6]" style={{ color: "var(--ink-mute)" }}>Bộ công cụ free cho seller - fee calc, ROAS calc, P&L template (sắp có).</p>
+                <p className="text-[0.88rem] leading-[1.6]" style={{ color: "var(--ink-mute)" }}>Bộ công cụ free cho seller - tính phí sàn, ROAS, mẫu P&L, thuế TNCN và tách nền ảnh.</p>
                 <div className="mt-3 text-[0.82rem] font-semibold grad-text">Xem danh sách </div>
               </Link>
               <Link href="/ecom-foundation" className="group glass p-6 block">

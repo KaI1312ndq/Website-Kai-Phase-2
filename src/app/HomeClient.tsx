@@ -11,6 +11,7 @@ import ContactForm from "@/components/ContactForm";
 import BrandsCarousel from "@/components/BrandsCarousel";
 import PersonalCard from "@/components/PersonalCard";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import { motion } from "framer-motion";
 
 /* ─────────────── ICONS ─────────────── */
@@ -83,14 +84,14 @@ const pillars = [
 
 const expertise = [
   { icon: <IconTrend />, title: "Ecommerce Performance Marketing", desc: "Triển khai chiến lược full-funnel trên TikTok, Shopee, Meta, Google với mục tiêu ROAS và tăng trưởng doanh thu.", tags: ["TikTok Ads", "Shopee Ads", "Meta Ads", "Google Ads"] },
-  { icon: <IconTeam />, title: "Team Building & Leadership", desc: "Xây dựng team từ 01, thiết lập quy trình, đào tạo, quản trị hiệu suất và văn hóa hướng đến kết quả.", tags: ["Recruitment", "Training", "OKR/KPI", "Operation"] },
+  { icon: <IconTeam />, title: "Team Building & Leadership", desc: "Xây dựng team từ con số 0, thiết lập quy trình, đào tạo, quản trị hiệu suất và văn hóa hướng đến kết quả.", tags: ["Recruitment", "Training", "OKR/KPI", "Operation"] },
   { icon: <IconNav />, title: "Ecommerce Strategy & Consulting", desc: "Tư vấn mô hình, định vị sản phẩm, chiến lược kênh, chiến lược giá và kế hoạch tăng trưởng dài hạn.", tags: ["Strategy", "Brand Positioning", "Growth Plan"] },
 ];
 
 const caseStudies = [
   { platform: "TikTok Shop · Fashion", metric: "11B", unit: "", label: "Doanh thu 3 ngày Super Brand Day", detail: "Top 1 TikTok Shop Fashion", role: "Lead Media + Content Strategy", award: "Best Commerce Campaign Gold - TikTok Awards 2024", tags: ["TikTok Shop", "Media", "KOC/KOL"] },
   { platform: "Multi-platform · Health & Beauty", metric: "60", unit: "+", label: "Dự án triển khai đồng thời", detail: "TikTok · Shopee · Meta · Google", role: "Digital Marketing Manager", award: "Ngân sách 8-10 tỷ/tháng, tăng trưởng 5-20%/tháng", tags: ["Performance", "Multi-platform", "ROAS"] },
-  { platform: "Multi-platform · Health & Beauty 2", metric: "5-20", unit: "%", label: "Tăng trưởng tháng-on-tháng", detail: "Quản lý team Performance", role: "Team Lead", award: "", tags: ["Performance", "Growth"] },
+  { platform: "Multi-platform · Health & Beauty", metric: "5-20", unit: "%", label: "Tăng trưởng tháng-on-tháng", detail: "Quản lý team Performance", role: "Team Lead", award: "", tags: ["Performance", "Growth"] },
 ];
 
 const timeline = [
@@ -104,13 +105,13 @@ const timeline = [
 const faqs = [
   { q: "Khoá Foundation Ecommerce dành cho ai?", a: "Sinh viên muốn vào ngành TMĐT, người mới đi làm chuyển sang Ecom, marketer trẻ đang làm sàn nhưng muốn nâng tư duy. Không phù hợp nếu bạn đã hơn 3 năm Ecom expert - sẽ quá cơ bản." },
   { q: "Lộ trình 12 buổi gồm những gì?", a: "5 module: Tư duy thị trường (2 buổi) · Chiến lược SP (1 buổi) · Vận hành sàn (2 buổi) · Performance Ads (4 buổi) · Data & Plan + Capstone (3 buổi). Mỗi buổi 2-3h, có quiz cuối buổi và bài thu hoạch Sheet. Chi tiết từng buổi xem ở trang Khoá học." },
-  { q: "Học phí bao nhiêu?", a: "Khoá 1 mở bán testing chỉ 999.000đ - giới hạn 7 học viên. Early-bird các khoá sau 2.999.000đ. Giá chuẩn 4.999.000đ. Đăng ký nhóm 2+ người giảm thêm 10%." },
+  { q: "Học phí bao nhiêu?", a: "Giá gốc 6.000.000đ. Khoá 1 đang giảm còn 4.000.000đ cho cả 12 buổi, đã gồm slide, template và 3 tháng mentoring 1-1 sau khoá. Đăng ký nhóm 2+ người giảm thêm 10%. Chỉ chuyển khoản sau khi quick meet và 2 bên cùng xác nhận phù hợp." },
   { q: "Sau khoá có hỗ trợ gì?", a: "3 tháng mentoring 1-1 (tối thiểu 2 tuần/buổi) - career advice, CV review, technical Q&A, apply công việc. Thêm slide + template + Zalo group hỗ trợ vĩnh viễn." },
   { q: "Apply thế nào?", a: "Vào trang Khoá học, điền application. Mình sẽ liên hệ trong 24h đặt lịch quick meet 15 phút để 2 bên cùng đánh giá phù hợp. Sau đó mới chuyển khoản - apply không phải nộp tiền là vào." },
 ];
 
 const mentorFeatures = [
-  { icon: <IconUsers />, label: "Lớp nhỏ", val: "1-7 người" },
+  { icon: <IconUsers />, label: "Lớp nhỏ", val: "5-7 người" },
   { icon: <IconCalendar />, label: "Thời gian", val: "12 buổi · 6 tuần" },
   { icon: <IconHeart />, label: "Mentoring 1-1", val: "3 tháng tiếp theo" },
   { icon: <IconPin />, label: "Hình thức", val: "100% Offline · Hà Nội" },
@@ -225,7 +226,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
 
               {/* Inline mini-stats */}
               <Reveal instant>
-                <div className="flex gap-6 md:gap-10 mt-12 pt-8 border-t" style={{ borderColor: "var(--st-08)" }}>
+                <div className="grid grid-cols-2 sm:flex gap-x-6 gap-y-5 md:gap-10 mt-12 pt-8 border-t" style={{ borderColor: "var(--st-08)" }}>
                   {[
                     { val: "5+", label: "Năm kinh nghiệm" },
                     { val: "60+", label: "Dự án Ecom" },
@@ -398,7 +399,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
             <div>
               <Reveal><div className="section-tag">Về tôi</div></Reveal>
               <Reveal delay={0.1}>
-                <h2 className="t-h1 mb-6 text-white">
+                <h2 className="t-h2 mb-6 text-white">
                   Tư duy chiến lược.<br />
                   Thực thi kỷ luật.<br />
                   <span className="grad-text">Tăng trưởng bền vững.</span>
@@ -497,8 +498,9 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
                       </div>
                     )}
                     {cs.award && (
-                      <p className="text-[0.82rem] pt-4 border-t mt-3 font-semibold grad-text" style={{ borderColor: "var(--line)" }}>
-                         {cs.award}
+                      <p className="flex items-start gap-2 text-[0.82rem] pt-4 border-t mt-3 font-semibold" style={{ borderColor: "var(--line)" }}>
+                        <Icon name="trophy" size={14} color="#ffd479" className="flex-shrink-0 mt-0.5" />
+                        <span className="grad-text">{cs.award}</span>
                       </p>
                     )}
                     {cs.slug && (
@@ -615,7 +617,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
         </section>
 
         {/* ═══════════════ TESTIMONIALS ═══════════════ */}
-        {/* Chỉ hiện khi có nhận xét thật từ Sanity - không hiện thẻ placeholder */}
+        {/* Chỉ hiện khi có nhận xét thật từ CMS - không hiện thẻ placeholder */}
         {testimonialList && testimonialList.length > 0 && (
         <section id="testimonials" className="relative">
           <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-28 md:py-40">
@@ -659,7 +661,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
             <div className="max-w-[760px] mb-14">
               <Reveal><div className="section-tag">Khoá học</div></Reveal>
               <Reveal delay={0.08}>
-                <h2 className="t-h1 text-white mb-5 tracking-tight">
+                <h2 className="t-h2 text-white mb-5 tracking-tight">
                   Foundation <span className="grad-text">Ecommerce.</span>
                 </h2>
               </Reveal>
@@ -750,23 +752,23 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
                   <div className="relative">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md mb-4" style={{ background: "rgba(74,214,255,0.15)", border: "1px solid rgba(74,214,255,0.3)" }}>
                       <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#4ad6ff" }} />
-                      <span className="text-[0.6rem] font-bold uppercase tracking-[0.16em]" style={{ color: "#7ee2ff" }}>Mở bán sớm</span>
+                      <span className="text-[0.6rem] font-bold uppercase tracking-[0.16em]" style={{ color: "#7ee2ff" }}>Ưu đãi khoá 1</span>
                     </div>
 
-                    <div className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] mb-2" style={{ color: "var(--st-55)" }}>Early-bird Khoá 1</div>
+                    <div className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] mb-2" style={{ color: "var(--st-55)" }}>Học phí khoá 1</div>
 
                     <div className="flex items-baseline gap-2 mb-1">
-                      <div className="text-[2.4rem] font-bold tracking-tight leading-none grad-text">2.999.000<span className="text-[0.95rem] font-normal align-top ml-1">đ</span></div>
+                      <div className="text-[2.4rem] font-bold tracking-tight leading-none grad-text">4.000.000<span className="text-[0.95rem] font-normal align-top ml-1">đ</span></div>
                     </div>
                     <div className="flex items-center gap-2 mb-5">
-                      <span className="text-[0.85rem] line-through" style={{ color: "var(--st-40)" }}>4.999.000đ</span>
-                      <span className="text-[0.7rem] font-bold px-2 py-0.5 rounded-md" style={{ background: "rgba(0,215,34,0.15)", color: "#5fffaa", border: "1px solid rgba(0,215,34,0.3)" }}>-40%</span>
+                      <span className="text-[0.85rem] line-through" style={{ color: "var(--st-50)" }}>6.000.000đ</span>
+                      <span className="text-[0.7rem] font-bold px-2 py-0.5 rounded-md" style={{ background: "rgba(0,215,34,0.15)", color: "#5fffaa", border: "1px solid rgba(0,215,34,0.3)" }}>-33%</span>
                     </div>
 
                     <div className="space-y-2 mb-6 pb-6 border-b" style={{ borderColor: "var(--st-08)" }}>
                       {[
-                        "2 tháng học chính + 3 tháng mentoring",
-                        "Lớp nhỏ 1-5 người",
+                        "12 buổi · 6 tuần + 3 tháng mentoring 1-1",
+                        "Lớp nhỏ 5-7 người",
                         "100% Offline tại Hà Nội",
                       ].map((b) => (
                         <div key={b} className="flex items-start gap-2 text-[0.82rem]" style={{ color: "var(--st-78)" }}>
@@ -784,7 +786,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
                     </div>
 
                     <Link href="/ecom-foundation#apply" className="btn btn-primary w-full justify-center">
-                      Đăng ký Early-bird
+                      Apply giữ chỗ
                     </Link>
                   </div>
                 </motion.div>
@@ -804,13 +806,13 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
                     </svg>
                   </div>
                   <div className="text-[0.78rem] leading-[1.6]">
-                    <div className="font-bold mb-0.5" style={{ color: "#ffd479" }}>Khoá đầu tiên · chỉ 999.000đ</div>
+                    <div className="font-bold mb-0.5" style={{ color: "#ffd479" }}>Apply trước, chuyển khoản sau</div>
                     <div style={{ color: "var(--st-65)" }}>
-                      Số lượng giới hạn -{" "}
+                      Quick meet 15 phút, 2 bên cùng xác nhận phù hợp rồi mới chuyển khoản. Cần hỏi thêm -{" "}
                       <a href="https://zalo.me/0868464658" target="_blank" rel="noreferrer" className="underline font-semibold" style={{ color: "#ffd479" }}>
                         inbox mình
                       </a>{" "}
-                      để nhận thông tin sớm nhất.
+                      nhé.
                     </div>
                   </div>
                 </motion.div>
@@ -866,7 +868,7 @@ export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimelin
               <div className="lg:pt-4">
                 <Reveal><div className="section-tag">Đăng ký & Liên hệ</div></Reveal>
                 <Reveal delay={0.08}>
-                  <h2 className="t-h1 mb-5 text-white">
+                  <h2 className="t-h2 mb-5 text-white">
                     Sẵn sàng tăng trưởng<br /><span className="grad-text">cùng tôi?</span>
                   </h2>
                 </Reveal>

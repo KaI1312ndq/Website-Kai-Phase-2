@@ -138,7 +138,7 @@ export default async function AdminLeadsPage({ searchParams }: { searchParams: P
       {tab === "courses" && (
         <>
           <FilterBar action="/account/admin/leads" hidden={[{ name: "tab", value: "courses" }]}>
-            <Field label="Tìm kiếm"><input name="q" defaultValue={sp.q || ""} placeholder="Tên / email / phone..." className="input-dark" /></Field>
+            <Field label="Tìm kiếm"><input name="q" defaultValue={sp.q || ""} placeholder="Tên / email / SĐT..." className="input-dark" /></Field>
             <Field label="Từ ngày"><input type="date" name="from" defaultValue={sp.from || ""} className="input-dark" /></Field>
             <Field label="Đến ngày"><input type="date" name="to" defaultValue={sp.to || ""} className="input-dark" /></Field>
           </FilterBar>
@@ -205,7 +205,7 @@ function FilterBar({ action, hidden = [], children }: { action: string; hidden?:
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">{children}</div>
       <div className="flex gap-2">
         <button className="px-4 py-2 rounded-md text-[0.85rem] font-semibold text-white" style={{ background: "var(--grad-primary)" }}>Áp dụng</button>
-        <Link href={action + (hidden[0] ? `?${hidden[0].name}=${hidden[0].value}` : "")} className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Reset</Link>
+        <Link href={action + (hidden[0] ? `?${hidden[0].name}=${hidden[0].value}` : "")} className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Xoá lọc</Link>
       </div>
     </form>
   );

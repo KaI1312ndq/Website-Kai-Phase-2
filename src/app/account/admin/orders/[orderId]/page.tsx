@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import { notFound } from "next/navigation";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import OrderDetailActions from "./OrderDetailActions";
@@ -42,8 +43,8 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <Link href="/account/admin/orders" className="text-[0.78rem] hover:underline" style={{ color: "#7da9ff" }}>
-            ← Quay lại danh sách đơn
+          <Link href="/account/admin/orders" className="inline-flex items-center gap-1 text-[0.78rem] hover:underline" style={{ color: "#7da9ff" }}>
+            <Icon name="arrow-left" size={13} /> Quay lại danh sách đơn
           </Link>
           <h1 className="t-h2 text-white mt-2">Đơn #{String(order.order_number)}</h1>
           <p className="text-[0.82rem]" style={{ color: "var(--ink-mute)" }}>

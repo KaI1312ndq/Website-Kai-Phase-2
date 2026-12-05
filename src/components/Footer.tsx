@@ -61,7 +61,7 @@ export default function Footer() {
               { label: "Ecom Consulting", href: "/#contact" },
               { label: "Performance MKT", href: "/#contact" },
               { label: "Team Building", href: "/#contact" },
-              { label: "Mentoring 1-1", href: "/ecom-foundation" },
+              { label: "Tất cả khoá học", href: "/courses" },
               { label: "Ecom Foundation", href: "/ecom-foundation" },
             ].map((l) => (
               <li key={l.label}>
@@ -95,7 +95,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-2.5">
             <li><a href="mailto:qforwork13@gmail.com" className="text-[0.88rem] transition-colors hover:text-white" style={{ color: "var(--st-55)" }}>qforwork13@gmail.com</a></li>
             <li><a href="https://zalo.me/0868464658" target="_blank" rel="noreferrer" className="text-[0.88rem] transition-colors hover:text-white" style={{ color: "var(--st-55)" }}>Zalo: 0868 464 658</a></li>
-            <li className="inline-flex items-center gap-1.5 text-[0.78rem] mt-2" style={{ color: "var(--st-35)" }}>
+            <li className="inline-flex items-center gap-1.5 text-[0.78rem] mt-2" style={{ color: "var(--st-50)" }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                 <circle cx="12" cy="10" r="3" />
@@ -108,7 +108,7 @@ export default function Footer() {
 
       <div className="border-t" style={{ borderColor: "var(--st-08)" }}>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
-          <p className="text-[0.78rem]" style={{ color: "var(--st-35)" }}>© {new Date().getFullYear()} Nguyễn Đức Quảng. All rights reserved.</p>
+          <p className="text-[0.78rem]" style={{ color: "var(--st-50)" }}>© {new Date().getFullYear()} Nguyễn Đức Quảng. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--wf-blue)" }} />
             <span className="text-[0.78rem]" style={{ color: "var(--st-45)" }}>Sẵn sàng nhận dự án & mentoring</span>

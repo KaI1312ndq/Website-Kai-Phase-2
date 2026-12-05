@@ -136,7 +136,7 @@ export default function PersonalCard() {
 
           {/* Stack list */}
           <div className="space-y-1.5 mb-4">
-            <div className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] mb-2" style={{ color: "var(--st-40)" }}>Stack</div>
+            <div className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] mb-2" style={{ color: "var(--st-50)" }}>Stack</div>
             {stack.map((s, i) => (
               <motion.div
                 key={s.label}
@@ -170,7 +170,7 @@ export default function PersonalCard() {
               <div className="text-[0.6rem] font-semibold uppercase tracking-[0.14em]" style={{ color: "var(--st-55)" }}>Now building</div>
               <div className="text-[0.85rem] font-semibold text-white truncate">Ecom Foundation · K1</div>
             </div>
-            <div className="text-[0.7rem] font-bold grad-text">SOON</div>
+            <div className="text-[0.7rem] font-bold grad-text whitespace-nowrap">Đang mở</div>
           </motion.div>
         </div>
       </motion.div>

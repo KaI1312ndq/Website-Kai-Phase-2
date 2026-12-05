@@ -142,10 +142,10 @@ export default function CheckoutClient() {
         </p>
         <Link
           href="/shop"
-          className="inline-block px-5 py-2.5 rounded-lg text-[0.9rem] font-semibold text-white"
+          className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-[0.9rem] font-semibold text-white"
           style={{ background: "var(--grad-primary)", boxShadow: "0 4px 14px rgba(20,110,245,0.35)" }}
         >
-          Đến Shop 
+          Đến Shop <Icon name="arrow-right" size={14} />
         </Link>
       </div>
     );
@@ -170,11 +170,13 @@ export default function CheckoutClient() {
         </div>
 
         <div>
-          <label className="block text-[0.78rem] font-semibold mb-1.5 text-white">
+          <label htmlFor="co-name" className="block text-[0.78rem] font-semibold mb-1.5 text-white">
             Tên đầy đủ <span style={{ color: "#ff5a72" }}>*</span>
           </label>
           <input
+            id="co-name"
             type="text"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -185,11 +187,13 @@ export default function CheckoutClient() {
         </div>
 
         <div>
-          <label className="block text-[0.78rem] font-semibold mb-1.5 text-white">
+          <label htmlFor="co-email" className="block text-[0.78rem] font-semibold mb-1.5 text-white">
             Email nhận file <span style={{ color: "#ff5a72" }}>*</span>
           </label>
           <input
+            id="co-email"
             type="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -206,11 +210,14 @@ export default function CheckoutClient() {
         </div>
 
         <div>
-          <label className="block text-[0.78rem] font-semibold mb-1.5 text-white">
+          <label htmlFor="co-phone" className="block text-[0.78rem] font-semibold mb-1.5 text-white">
             Số điện thoại <span style={{ color: "#ff5a72" }}>*</span>
           </label>
           <input
+            id="co-phone"
             type="tel"
+            inputMode="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             required
@@ -221,7 +228,7 @@ export default function CheckoutClient() {
         </div>
 
         {error && (
-          <div className="rounded-lg px-4 py-3 text-[0.85rem]" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff5a72" }}>
+          <div role="alert" className="rounded-lg px-4 py-3 text-[0.85rem]" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff5a72" }}>
             {error}
           </div>
         )}
@@ -233,7 +240,7 @@ export default function CheckoutClient() {
         <button
           type="submit"
           disabled={submitting}
-          className="text-white font-bold text-[1rem] px-6 py-4 rounded-xl transition-all hover:scale-[1.01]"
+          className="text-white font-bold text-[1rem] px-6 py-4 rounded-xl transition-all hover:scale-[1.01] disabled:cursor-not-allowed disabled:hover:scale-100"
           style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.4)", opacity: submitting ? 0.6 : 1 }}
         >
           {submitting ? "Đang xử lý..." : voucher?.isFree ? "Nhận file miễn phí" : "Mua hàng"}
@@ -262,10 +269,10 @@ export default function CheckoutClient() {
                 type="button"
                 onClick={() => remove(it.id)}
                 aria-label={`Xoá ${it.title}`}
-                className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                 style={{ background: "rgba(255,90,114,0.08)", color: "#ff5a72" }}
               >
-                <Icon name="trash" size={12} />
+                <Icon name="trash" size={14} />
               </button>
             </li>
           ))}
@@ -308,10 +315,10 @@ export default function CheckoutClient() {
                 <button
                   type="button"
                   onClick={clearVoucher}
-                  className="text-[0.72rem] font-semibold flex-shrink-0"
+                  className="min-h-[32px] px-2 text-[0.72rem] font-semibold flex-shrink-0"
                   style={{ color: "var(--st-55)" }}
                 >
-                  Bỏ
+                  Bỏ mã
                 </button>
               </div>
             ) : (
@@ -321,7 +328,8 @@ export default function CheckoutClient() {
                   value={voucherInput}
                   onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
                   placeholder="VD: BANBE100"
-                  className="flex-1 min-w-0 px-3 py-2 rounded-lg outline-none uppercase font-mono text-[0.85rem]"
+                  aria-label="Mã voucher"
+                  className="flex-1 min-w-0 min-h-[40px] px-3 py-2 rounded-lg outline-none uppercase font-mono text-[0.85rem]"
                   style={{ border: "1px solid var(--st-10)", background: "var(--st-03)", color: "var(--ink)" }}
                 />
                 <button
@@ -336,12 +344,12 @@ export default function CheckoutClient() {
                     opacity: voucherChecking || !voucherInput.trim() ? 0.5 : 1,
                   }}
                 >
-                  {voucherChecking ? "..." : "Áp dụng"}
+                  {voucherChecking ? "Đang kiểm..." : "Áp dụng"}
                 </button>
               </div>
             )}
             {voucherError && (
-              <div className="mt-1.5 text-[0.74rem]" style={{ color: "#ff5a72" }}>
+              <div role="alert" className="mt-1.5 text-[0.74rem]" style={{ color: "#ff5a72" }}>
                 {voucherError}
               </div>
             )}

@@ -52,7 +52,7 @@ export default async function PublicVouchers({ product }: { product?: CartItem }
                 </span>
                 {v.type === "percent" && v.value === 100 && (
                   <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] px-1.5 py-0.5 rounded" style={{ background: "rgba(95,255,170,0.18)", color: "#5fffaa" }}>
-                    FREE
+                    MIỄN PHÍ
                   </span>
                 )}
               </div>
@@ -72,7 +72,7 @@ export default async function PublicVouchers({ product }: { product?: CartItem }
           </li>
         ))}
       </ul>
-      <div className="mt-2 text-[0.7rem]" style={{ color: "var(--st-40)" }}>
+      <div className="mt-2 text-[0.7rem]" style={{ color: "var(--st-55)" }}>
         Nhập mã ở bước checkout - có thể dùng cùng với combo giảm giá.
       </div>
     </div>

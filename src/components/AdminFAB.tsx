@@ -21,7 +21,7 @@ export default function AdminFAB() {
   if (!emails.some((e) => ADMIN_EMAILS.has(e))) return null;
 
   return (
-    <Link href="/account/admin/posts" title="Quản lý bài viết" aria-label="Quản lý bài viết"
+    <Link href="/account/admin" title="Mở trang quản trị" aria-label="Mở trang quản trị"
       style={{
         position: "fixed", bottom: 24, right: 24, zIndex: 9999,
         width: 52, height: 52, borderRadius: 14,

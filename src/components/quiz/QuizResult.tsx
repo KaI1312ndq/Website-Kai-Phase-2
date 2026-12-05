@@ -66,9 +66,9 @@ export default function QuizResult({ config, result, onRetake }: Props) {
         <div className="text-[0.7rem] font-bold uppercase tracking-[0.18em] mb-3" style={{ color: archetype.color }}>
           {secondary ? "Phong cách chính" : "Kết quả của bạn"}
         </div>
-        <h1 className="text-[2rem] md:text-[2.6rem] font-extrabold leading-tight tracking-tight text-white mb-3">
+        <h2 className="text-[2rem] md:text-[2.6rem] font-extrabold leading-tight tracking-tight text-white mb-3">
           {archetype.name}
-        </h1>
+        </h2>
         <p className="text-[0.95rem] md:text-[1.05rem] font-semibold mb-2" style={{ color: archetype.color }}>
           {archetype.tagline}
         </p>

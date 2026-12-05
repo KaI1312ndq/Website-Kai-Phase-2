@@ -29,7 +29,7 @@ export default async function AdminCommentsPage({ searchParams }: { searchParams
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="t-h2 text-white mb-1">Comments</h1>
+        <h1 className="t-h2 text-white mb-1">Bình luận</h1>
         <p className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>
           Bình luận trên blog. Có thể approve/unapprove qua Supabase Studio.
         </p>
@@ -52,7 +52,7 @@ export default async function AdminCommentsPage({ searchParams }: { searchParams
         </div>
         <div className="flex gap-2">
           <button className="px-4 py-2 rounded-md text-[0.85rem] font-semibold text-white" style={{ background: "var(--grad-primary)" }}>Áp dụng</button>
-          <Link href="/account/admin/comments" className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Reset</Link>
+          <Link href="/account/admin/comments" className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Xoá lọc</Link>
         </div>
       </form>
 

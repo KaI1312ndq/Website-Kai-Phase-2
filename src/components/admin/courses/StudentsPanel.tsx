@@ -71,7 +71,7 @@ export default function StudentsPanel({ courseId }: { courseId: string }) {
           <Field label="Email tài khoản học viên"><input type="email" className="input-dark w-full" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="hocvien@gmail.com" /></Field>
           <Field label="Hết hạn (tuỳ chọn)"><input type="date" className="input-dark w-full" value={expires} onChange={(e) => setExpires(e.target.value)} /></Field>
           <Field label="Ghi chú"><input className="input-dark w-full" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Học viên offline khoá 1" /></Field>
-          <button type="submit" disabled={busy} className="btn btn-primary text-[0.85rem] disabled:opacity-60"><Icon name="plus" size={15} /> Cấp quyền</button>
+          <button type="submit" disabled={busy} className="btn btn-primary text-[0.85rem] disabled:opacity-60"><Icon name="plus" size={15} /> {busy ? "Đang cấp..." : "Cấp quyền"}</button>
         </form>
         <p className="mt-2 text-[0.76rem]" style={{ color: "var(--ink-mute)" }}>Học viên cần đã đăng ký tài khoản trên website bằng email này.</p>
       </Card>

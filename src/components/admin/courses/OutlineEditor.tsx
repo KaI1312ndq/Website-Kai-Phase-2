@@ -107,7 +107,7 @@ export default function OutlineEditor({ courseId, sections, assets, reload }: {
           }}
         >
           <input className="input-dark flex-1" value={newSection} onChange={(e) => setNewSection(e.target.value)} placeholder="Ví dụ: Chương 1 - Nền tảng" />
-          <button type="submit" disabled={busy} className="btn btn-primary text-[0.85rem] disabled:opacity-60"><Icon name="plus" size={15} /> Thêm</button>
+          <button type="submit" disabled={busy} className="btn btn-primary text-[0.85rem] disabled:opacity-60"><Icon name="plus" size={15} /> Thêm chương</button>
         </form>
       </Card>
     </div>

@@ -14,12 +14,11 @@ const POPULAR_LINKS = [
   { href: "/tools", label: "Tools miễn phí", desc: "Tính phí sàn, ROAS, P&L, thuế TNCN, tách nền ảnh", icon: "tool" as const, color: "#4ad6ff" },
   { href: "/quiz", label: "Test miễn phí", desc: "MBTI, DISC, IQ, Phong cách lãnh đạo, Hướng nghiệp", icon: "test-tube" as const, color: "#a78bff" },
   { href: "/blog", label: "Blog & Insights", desc: "Bài viết về Ecom, Performance, Career", icon: "book-open" as const, color: "#5fffaa" },
-  { href: "/ecom-foundation", label: "Khoá Ecom Foundation", desc: "12 buổi build P&L thực chiến", icon: "graduation-cap" as const, color: "#7da9ff" },
+  { href: "/ecom-foundation", label: "Khoá Ecom Foundation", desc: "12 buổi · 6 tuần · offline Hà Nội", icon: "graduation-cap" as const, color: "#7da9ff" },
 ];
 
 const PILLAR_LINKS = [
   { href: "/ecom", label: "Ecom" },
-  { href: "/index", label: "Marketing Index" },
   { href: "/self-discovery", label: "Self-Discovery" },
   { href: "/career", label: "Career" },
 ];
@@ -83,7 +82,7 @@ export default function NotFound() {
                   <Link
                     key={p.href}
                     href={p.href}
-                    className="px-4 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
+                    className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg text-[0.85rem] font-semibold transition-all"
                     style={{ background: "var(--st-04)", border: "1px solid var(--st-10)", color: "var(--st-85)" }}
                   >
                     {p.label}

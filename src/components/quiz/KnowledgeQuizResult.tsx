@@ -135,9 +135,9 @@ export default function KnowledgeQuizResult({
         <div className="text-[0.7rem] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: tier.color }}>
           {isIQ ? "IQ Archetype" : "Tier kết quả"}
         </div>
-        <h1 className="text-[2rem] md:text-[2.6rem] font-extrabold leading-tight tracking-tight text-white mb-4">
+        <h2 className="text-[2rem] md:text-[2.6rem] font-extrabold leading-tight tracking-tight text-white mb-4">
           {tier.name}
-        </h1>
+        </h2>
 
         {/* Score display */}
         {isIQ ? (

@@ -120,6 +120,7 @@ function NumInput({ value, onChange, suffix, step }: { value: number; onChange: 
     <div className="relative">
       <input
         type="number"
+        inputMode="decimal"
         value={value === 0 ? "" : value}
         onChange={(e) => {
           const v = parseFloat(e.target.value);
@@ -396,7 +397,7 @@ export default function PnLCalculator() {
               className="text-[0.78rem] font-semibold px-4 py-2 rounded-lg transition-all hover:bg-white/10 print:hidden"
               style={{ background: "var(--st-04)", border: "1px solid var(--st-12)", color: "var(--ink)" }}
             >
-              ⎙ In / Xuất PDF
+              <Icon name="download" size={14} className="inline-block align-[-2px] mr-1.5" />In / Xuất PDF
             </button>
           </div>
           <div className="overflow-x-auto">

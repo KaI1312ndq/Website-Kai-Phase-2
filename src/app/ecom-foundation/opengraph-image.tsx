@@ -56,9 +56,12 @@ export default async function OG() {
               color: "#7ee2ff",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
+              alignItems: "center",
+              gap: "10px",
             }}
           >
-            ● Khoá 1 · Đang nhận application
+            <div style={{ width: "10px", height: "10px", borderRadius: "50%", background: "#5fffaa", display: "flex" }} />
+            Khoá 1 · Đang nhận đăng ký
           </div>
         </div>
 

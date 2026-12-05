@@ -109,7 +109,7 @@ export default async function CoursesPage() {
             { variant: "blue", size: 500, top: "-15%", right: "-5%" },
             { variant: "purple", size: 450, bottom: "-30%", left: "-5%", delay: "2s" },
           ]} />
-          <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
+          <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
             <div className="section-tag">Khoá học</div>
             <h1 className="t-h1 leading-[1.05] text-white mb-4 max-w-[900px]">
               Học Marketing / Ecom <span className="grad-text">từ thực chiến - không lý thuyết suông</span>
@@ -127,7 +127,7 @@ export default async function CoursesPage() {
 
         {/* OFFLINE */}
         <section id="offline" className="relative scroll-mt-24">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-16 md:py-20">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
             <Reveal>
               <div className="mb-10">
                 <div className="section-tag">Offline · Hà Nội</div>
@@ -152,7 +152,7 @@ export default async function CoursesPage() {
 
         {/* ONLINE */}
         <section id="online" className="relative border-t scroll-mt-24" style={{ borderColor: "var(--line)" }}>
-          <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-16 md:py-20">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-16 md:py-20">
             <Reveal>
               <div className="mb-10">
                 <div className="section-tag">Online · Tự học</div>

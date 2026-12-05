@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 import { getPaginatedPosts, getFeaturedPosts, getPopularTags } from "@/lib/queries";
 import { buildCoverUrl } from "@/lib/blog/cover-url";
 import BlogFilterBar from "@/components/blog/BlogFilterBar";
@@ -174,8 +175,8 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                         : <>Bài viết <span className="grad-text">mới nhất.</span></>}
                 </h2>
                 {tag && (
-                  <Link href="/blog" className="inline-block mt-3 text-[0.85rem] font-semibold transition-colors hover:text-white" style={{ color: "#7da9ff" }}>
-                    ← Bỏ tag, xem tất cả
+                  <Link href="/blog" className="inline-flex items-center gap-1.5 mt-3 min-h-[44px] text-[0.85rem] font-semibold transition-colors hover:text-white" style={{ color: "#7da9ff" }}>
+                    <Icon name="arrow-left" size={14} /> Bỏ tag, xem tất cả
                   </Link>
                 )}
                 {total > 0 && (
@@ -256,7 +257,7 @@ function FeaturedPostsGrid({ posts }: { posts: any[] }) {
             <div className="flex items-center gap-2 mb-3 flex-wrap">
               {i === 0 && (
                 <span className="wf-badge text-[0.66rem]" style={{ background: "rgba(20,110,245,0.18)", borderColor: "rgba(20,110,245,0.4)", color: "#7da9ff" }}>
-                  ★ Top
+                  <Icon name="star" size={11} filled className="inline-block align-[-1px] mr-1" />Top
                 </span>
               )}
               <span className="wf-badge text-[0.66rem]">{CATEGORY_LABELS[p.category] || p.category}</span>

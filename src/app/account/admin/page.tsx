@@ -78,7 +78,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="t-h2 text-white mb-1.5">Dashboard</h1>
+        <h1 className="t-h2 text-white mb-1.5">Bảng điều khiển</h1>
         <p className="text-[0.92rem]" style={{ color: "var(--ink-mute)" }}>
           Tổng quan đơn hàng, leads, users. Update real-time từ Supabase.
         </p>

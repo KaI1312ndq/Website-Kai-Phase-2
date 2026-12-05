@@ -121,7 +121,7 @@ export default function Page() {
 
         {/* HERO */}
         <section className="relative pt-24 pb-8 md:pt-32 md:pb-12">
-          <div className="max-w-[1100px] mx-auto px-6 md:px-10">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10">
             <div className="section-tag">Tools · Image AI</div>
             <h1 className="t-h1 mb-5 text-white">
               Tách nền ảnh sản phẩm AI - <span className="grad-text">5 giây, miễn phí</span>
@@ -140,7 +140,7 @@ export default function Page() {
 
         {/* TOOL */}
         <section className="relative">
-          <div className="max-w-[1100px] mx-auto px-6 md:px-10 py-10 md:py-14">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-10 md:py-14">
             <RemoveBgClient />
           </div>
         </section>

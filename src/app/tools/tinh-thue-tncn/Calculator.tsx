@@ -158,6 +158,7 @@ export default function Calculator() {
           </label>
           <input
             type="number"
+            inputMode="numeric"
             min="0"
             max="10"
             value={dependents}

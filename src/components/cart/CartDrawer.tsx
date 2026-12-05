@@ -37,7 +37,9 @@ export default function CartDrawer() {
         className={`fixed top-0 right-0 bottom-0 z-[61] w-full max-w-[440px] flex flex-col transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}
         style={{ background: "var(--db-95)", borderLeft: "1px solid var(--line)", boxShadow: "-24px 0 60px rgba(0,0,0,0.5)" }}
         role="dialog"
+        aria-modal="true"
         aria-label="Giỏ hàng"
+        inert={!drawerOpen}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid var(--line)" }}>
@@ -50,13 +52,14 @@ export default function CartDrawer() {
               </span>
             )}
             {syncing && (
-              <span className="text-[0.7rem]" style={{ color: "var(--st-40)" }}>đang đồng bộ…</span>
+              <span className="text-[0.7rem]" style={{ color: "var(--st-55)" }}>đang đồng bộ...</span>
             )}
           </div>
           <button
+            type="button"
             onClick={closeDrawer}
             aria-label="Đóng giỏ hàng"
-            className="w-8 h-8 rounded-full flex items-center justify-center"
+            className="w-10 h-10 rounded-full flex items-center justify-center"
             style={{ background: "var(--st-06)", color: "var(--st-70)" }}
           >
             <Icon name="x" size={16} />
@@ -77,10 +80,10 @@ export default function CartDrawer() {
               <Link
                 href="/shop"
                 onClick={closeDrawer}
-                className="px-5 py-2.5 rounded-lg text-[0.88rem] font-semibold text-white"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg text-[0.88rem] font-semibold text-white"
                 style={{ background: "var(--grad-primary)", boxShadow: "0 4px 14px rgba(20,110,245,0.35)" }}
               >
-                Đến Shop 
+                Đến Shop <Icon name="arrow-right" size={14} />
               </Link>
             </div>
           ) : (
@@ -113,7 +116,7 @@ export default function CartDrawer() {
                   <button
                     onClick={() => remove(item.id)}
                     aria-label={`Xoá ${item.title}`}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ background: "rgba(255,90,114,0.08)", color: "#ff5a72" }}
                   >
                     <Icon name="trash" size={14} />
@@ -122,8 +125,9 @@ export default function CartDrawer() {
               ))}
               {items.length > 1 && (
                 <button
+                  type="button"
                   onClick={clear}
-                  className="text-[0.78rem] mt-1 mx-3 font-medium self-start"
+                  className="min-h-[36px] text-[0.78rem] mt-1 mx-3 font-medium self-start"
                   style={{ color: "var(--st-50)" }}
                 >
                   Xoá toàn bộ
@@ -158,10 +162,10 @@ export default function CartDrawer() {
             <Link
               href="/checkout"
               onClick={closeDrawer}
-              className="text-center px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white transition-all hover:scale-[1.01]"
+              className="inline-flex items-center justify-center gap-2 text-center px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white transition-all hover:scale-[1.01]"
               style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.4)" }}
             >
-              Thanh toán 
+              Thanh toán <Icon name="arrow-right" size={14} />
             </Link>
             <Link
               href="/shop"

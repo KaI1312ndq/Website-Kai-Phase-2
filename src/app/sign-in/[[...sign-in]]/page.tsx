@@ -7,7 +7,7 @@ import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Đăng nhập",
-  description: "Đăng nhập vào tài khoản nguyenducquang.website - xem đơn hàng, tải lại file, theo dõi quiz history.",
+  description: "Đăng nhập vào tài khoản nguyenducquang.website - xem đơn hàng, tải lại file, học khoá online và xem lại kết quả quiz.",
   robots: { index: false, follow: false },
 };
 
@@ -36,11 +36,15 @@ export default function SignInPage() {
                 <ul className="flex flex-col gap-2 text-[0.92rem] max-w-[420px] mx-auto lg:mx-0" style={{ color: "var(--ink-soft)" }}>
                   <li className="flex items-start gap-2">
                     <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
+                    <span>Vào học các khoá đã mua, hệ thống nhớ bài đang xem và tiến độ</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Xem lịch sử đơn + tải lại file mãi mãi (không hết hạn 30 ngày)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
-                    <span>Giỏ hàng sync giữa điện thoại + máy tính</span>
+                    <span>Giỏ hàng đồng bộ giữa điện thoại + máy tính</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />

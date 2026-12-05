@@ -6,9 +6,10 @@ export default function CartButton({ className }: { className?: string }) {
   const { count, openDrawer } = useCart();
   return (
     <button
+      type="button"
       onClick={openDrawer}
       aria-label={`Mở giỏ hàng (${count} sản phẩm)`}
-      className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-all ${className || ""}`}
+      className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all ${className || ""}`}
       style={{
         background: "var(--st-06)",
         border: "1px solid var(--st-10)",

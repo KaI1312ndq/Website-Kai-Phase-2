@@ -14,10 +14,10 @@ export default function OrderActions({
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function deliver() {
-    if (!confirm("Confirm: đánh dấu đã thanh toán + gửi email file cho khách?")) return;
+    if (!confirm("Xác nhận: đánh dấu đã thanh toán và gửi email file cho khách?")) return;
     setLoading(true);
     setMsg(null);
     try {
@@ -28,20 +28,20 @@ export default function OrderActions({
       });
       const json = await r.json();
       if (json.ok) {
-        setMsg("✓ Đã gửi");
+        setMsg({ ok: true, text: "Đã gửi" });
         router.refresh();
       } else {
-        setMsg(`✗ ${json.error || "Lỗi"}`);
+        setMsg({ ok: false, text: json.error || "Lỗi" });
       }
     } catch (e) {
-      setMsg(`✗ ${e instanceof Error ? e.message : "Lỗi"}`);
+      setMsg({ ok: false, text: e instanceof Error ? e.message : "Lỗi mạng" });
     } finally {
       setLoading(false);
     }
   }
 
   if (deliveryStatus === "delivered") {
-    return <span className="text-[0.72rem]" style={{ color: "var(--ink-mute)" }}>Đã gửi ✓</span>;
+    return <span className="text-[0.72rem]" style={{ color: "var(--ink-mute)" }}>Đã gửi</span>;
   }
 
   return (
@@ -49,12 +49,12 @@ export default function OrderActions({
       <button
         onClick={deliver}
         disabled={loading}
-        className="text-[0.72rem] font-semibold px-2 py-1 rounded disabled:opacity-50"
+        className="text-[0.72rem] font-semibold px-2.5 py-1.5 rounded whitespace-nowrap disabled:opacity-50"
         style={{ background: "var(--grad-primary)", color: "white" }}
       >
-        {loading ? "..." : paymentStatus === "paid" ? "Gửi file" : "Đã thanh toán + gửi"}
+        {loading ? "Đang gửi..." : paymentStatus === "paid" ? "Gửi file" : "Đã thanh toán + gửi"}
       </button>
-      {msg && <span className="text-[0.7rem]" style={{ color: msg.startsWith("✓") ? "#5fffaa" : "#ff5a72" }}>{msg}</span>}
+      {msg && <span className="text-[0.7rem]" style={{ color: msg.ok ? "#5fffaa" : "#ff5a72" }}>{msg.text}</span>}
     </div>
   );
 }

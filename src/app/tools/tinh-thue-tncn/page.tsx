@@ -103,7 +103,7 @@ export default function TaxCalcPage() {
             { variant: "blue", size: 480, top: "-15%", right: "-5%" },
             { variant: "purple", size: 420, bottom: "-30%", left: "-5%", delay: "2s" },
           ]} />
-          <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-28 pb-10 md:pt-32 md:pb-14">
+          <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-28 pb-10 md:pt-32 md:pb-14">
             <div className="flex items-center gap-2 text-[0.82rem] mb-4" style={{ color: "var(--ink-mute)" }}>
               <Link href="/tools" className="hover:text-white transition-colors">Tools</Link>
               <span>/</span>
@@ -127,7 +127,7 @@ export default function TaxCalcPage() {
 
         {/* CALCULATOR */}
         <section className="relative">
-          <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-10 md:py-14">
+          <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-10 md:py-14">
             <Calculator />
           </div>
         </section>

@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import Icon from "@/components/icons/Icon";
 
 type NavItem = { label: string; href: string; matchExact?: boolean };
 type NavSection = { title: string; items: NavItem[] };
@@ -10,16 +12,16 @@ const NAV: NavSection[] = [
   {
     title: "Tổng quan",
     items: [
-      { label: "Dashboard", href: "/account/admin", matchExact: true },
-      { label: "Analytics", href: "/account/admin/analytics" },
+      { label: "Bảng điều khiển", href: "/account/admin", matchExact: true },
+      { label: "Phân tích truy cập", href: "/account/admin/analytics" },
     ],
   },
   {
     title: "Bán hàng",
     items: [
       { label: "Đơn hàng", href: "/account/admin/orders" },
-      { label: "CV Pro purchases", href: "/account/admin/cv-purchases" },
-      { label: "Vouchers", href: "/account/admin/vouchers" },
+      { label: "Mua CV Pro", href: "/account/admin/cv-purchases" },
+      { label: "Voucher", href: "/account/admin/vouchers" },
     ],
   },
   {
@@ -31,18 +33,18 @@ const NAV: NavSection[] = [
     ],
   },
   {
-    title: "Lead capture",
+    title: "Thu lead",
     items: [
-      { label: "Quiz leads", href: "/account/admin/leads" },
-      { label: "Course applications", href: "/account/admin/leads?tab=courses" },
+      { label: "Lead từ quiz", href: "/account/admin/leads" },
+      { label: "Form đăng ký khoá (cũ)", href: "/account/admin/leads?tab=courses" },
       { label: "Newsletter", href: "/account/admin/leads?tab=newsletter" },
     ],
   },
   {
-    title: "Users & UGC",
+    title: "Người dùng",
     items: [
-      { label: "Users", href: "/account/admin/users" },
-      { label: "Comments", href: "/account/admin/comments" },
+      { label: "Tài khoản", href: "/account/admin/users" },
+      { label: "Bình luận", href: "/account/admin/comments" },
     ],
   },
   {
@@ -52,7 +54,7 @@ const NAV: NavSection[] = [
       { label: "Case study", href: "/account/admin/case-studies" },
       { label: "Sản phẩm", href: "/account/admin/products" },
       { label: "Đánh giá sản phẩm", href: "/account/admin/product-testimonials" },
-      { label: "Testimonials", href: "/account/admin/testimonials" },
+      { label: "Lời chứng thực", href: "/account/admin/testimonials" },
       { label: "Thương hiệu", href: "/account/admin/brands" },
       { label: "Timeline", href: "/account/admin/timeline" },
       { label: "Thư viện media", href: "/account/admin/media" },
@@ -65,7 +67,10 @@ export default function AdminSidebar() {
   const pathname = usePathname() || "";
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get("tab") || "";
-  const currentQuery = currentTab ? `?tab=${currentTab}` : "";
+  const [open, setOpen] = useState(false);
+
+  // Đổi trang thì gập menu (mobile).
+  useEffect(() => { setOpen(false); }, [pathname, currentTab]);
 
   function isActive(item: NavItem) {
     const [itemPath, itemQuery] = item.href.split("?");
@@ -88,16 +93,36 @@ export default function AdminSidebar() {
     return pathname === itemPath || pathname.startsWith(itemPath + "/");
   }
 
+  const activeLabel = NAV.flatMap((sec) => sec.items).find((it) => isActive(it))?.label;
+
   return (
-    <aside className="lg:sticky lg:top-24 lg:self-start">
+    <aside className="lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
       {/* Header */}
-      <div className="px-3 mb-6">
+      <div className="px-3 mb-6 hidden lg:block">
         <div className="text-[0.62rem] uppercase tracking-[0.22em] font-bold mb-1" style={{ color: "#7da9ff" }}>Admin</div>
         <div className="text-[1.15rem] font-bold text-white leading-tight">Quản trị</div>
       </div>
 
+      {/* Mobile: nút mở menu, hiện tên trang đang xem */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls="admin-nav"
+        className="lg:hidden w-full flex items-center justify-between gap-3 px-4 min-h-[44px] rounded-xl mb-2"
+        style={{ background: "var(--st-04)", border: "1px solid var(--st-08)" }}
+      >
+        <span className="min-w-0 text-left">
+          <span className="block text-[0.6rem] uppercase tracking-[0.18em] font-bold" style={{ color: "#7da9ff" }}>Quản trị</span>
+          <span className="block text-[0.9rem] font-semibold text-white truncate">{activeLabel || "Chọn mục"}</span>
+        </span>
+        <span className="flex-shrink-0 transition-transform" style={{ color: "var(--st-70)", transform: open ? "rotate(180deg)" : undefined }}>
+          <Icon name="chevron-down" size={18} />
+        </span>
+      </button>
+
       {/* Sections */}
-      <nav className="space-y-7">
+      <nav id="admin-nav" aria-label="Menu quản trị" className={`space-y-7 ${open ? "block pt-3 pb-2" : "hidden"} lg:block`}>
         {NAV.map((sec, secIdx) => (
           <div key={sec.title}>
             {secIdx > 0 && <div className="mx-3 mb-5 h-px" style={{ background: "var(--st-06)" }} />}
@@ -114,7 +139,7 @@ export default function AdminSidebar() {
                   <li key={it.href}>
                     <Link
                       href={it.href}
-                      className="group relative flex items-center gap-2 pl-4 pr-3 py-1.5 rounded-md text-[0.875rem] transition"
+                      className="group relative flex items-center gap-2 pl-4 pr-3 py-2.5 lg:py-1.5 rounded-md text-[0.875rem] transition"
                       style={{
                         color: active ? "#ffffff" : "var(--st-70)",
                         background: active ? "rgba(122,169,255,0.10)" : "transparent",
@@ -140,7 +165,7 @@ export default function AdminSidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="mt-8 mx-3 pt-5 border-t" style={{ borderColor: "var(--st-06)" }}>
+      <div className={`mt-8 mx-3 pt-5 border-t ${open ? "block" : "hidden"} lg:block`} style={{ borderColor: "var(--st-06)" }}>
         <Link
           href="/"
           className="block text-[0.78rem] py-1.5 px-2 rounded hover:bg-white/5 transition"

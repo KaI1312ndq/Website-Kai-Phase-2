@@ -208,7 +208,7 @@ export default function AboutPage() {
                 <h2 className="t-h3 text-white mb-4">Liên kết</h2>
                 <ul className="flex flex-col gap-2 t-body">
                   {PERSON_SAME_AS.map((u) => (
-                    <li key={u}><a href={u} target="_blank" rel="me noopener" itemProp="sameAs" className="underline underline-offset-2">{u.replace(/^https?:\/\/(www\.)?/, "")}</a></li>
+                    <li key={u}><a href={u} target="_blank" rel="me noopener" itemProp="sameAs" className="underline underline-offset-2 break-all">{u.replace(/^https?:\/\/(www\.)?/, "")}</a></li>
                   ))}
                   <li><a href={`mailto:${PERSON_EMAIL}`} className="underline underline-offset-2">{PERSON_EMAIL}</a></li>
                 </ul>

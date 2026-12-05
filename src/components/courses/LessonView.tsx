@@ -25,17 +25,24 @@ export default function LessonView(p: Props) {
   const router = useRouter();
   const [done, setDone] = useState(p.completed);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
 
   async function setCompleted(value: boolean) {
     if (!p.track) return;
     setBusy(true);
+    setErr("");
     try {
       const r = await fetch("/api/learn/progress", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lessonId: p.lessonId, completed: value }),
       });
-      if (r.ok) { setDone(value); router.refresh(); }
+      if (r.ok) { setDone(value); router.refresh(); return true; }
+      setErr("Chưa lưu được tiến độ. Kiểm tra kết nối rồi bấm lại.");
+      return false;
+    } catch {
+      setErr("Mất kết nối, chưa lưu được tiến độ. Thử lại sau giây lát.");
+      return false;
     } finally {
       setBusy(false);
     }
@@ -61,7 +68,7 @@ export default function LessonView(p: Props) {
             />
           ) : (
             <div className="aspect-video rounded-xl flex flex-col items-center justify-center gap-3 text-center p-6" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
-              <Icon name={p.videoStatus === "failed" ? "alert-triangle" : "hourglass"} size={28} color={p.videoStatus === "failed" ? "#ffb84d" : "#7da9ff"} />
+              <Icon name={p.videoStatus === "failed" ? "alert-triangle" : "hourglass"} size={28} color={p.videoStatus === "failed" ? "#ffd479" : "#7da9ff"} />
               <p className="text-[0.92rem]" style={{ color: "var(--ink-soft)" }}>
                 {p.videoStatus === "failed" ? "Video bài này đang lỗi, mình sẽ sửa sớm." : "Video đang được xử lý, quay lại sau ít phút nhé."}
               </p>
@@ -82,8 +89,10 @@ export default function LessonView(p: Props) {
         <p className="t-body" style={{ color: "var(--ink-mute)" }}>Nội dung bài này đang được cập nhật.</p>
       )}
 
-      <div className="mt-10 pt-6 flex items-center justify-between gap-3 flex-wrap" style={{ borderTop: "1px solid var(--line)" }}>
-        <div className="flex items-center gap-2">
+      {err && <p className="mt-8 text-[0.84rem]" role="alert" style={{ color: "#ff8a9b" }}>{err}</p>}
+
+      <div className={`${err ? "mt-3" : "mt-10"} pt-6 flex items-center justify-between gap-3 flex-wrap`} style={{ borderTop: "1px solid var(--line)" }}>
+        <div className="flex items-center gap-2 flex-wrap">
           {p.prevHref && (
             <Link href={p.prevHref} className="btn btn-ghost text-[0.88rem]"><Icon name="chevron-left" size={16} /> Bài trước</Link>
           )}
@@ -95,7 +104,7 @@ export default function LessonView(p: Props) {
         </div>
         {p.nextHref ? (
           <button type="button" disabled={busy} onClick={completeAndNext} className="btn btn-primary text-[0.88rem] disabled:opacity-60" title={p.nextTitle || undefined}>
-            Bài tiếp theo <Icon name="chevron-right" size={16} />
+            {done || !p.track ? "Bài tiếp theo" : "Hoàn thành và học tiếp"} <Icon name="chevron-right" size={16} />
           </button>
         ) : (
           <Link href={p.courseHref} className="btn btn-primary text-[0.88rem]">Về trang khoá học</Link>

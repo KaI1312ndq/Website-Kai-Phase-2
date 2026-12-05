@@ -507,7 +507,7 @@ export default function RichEditor({
         <Btn icon="table" label="Chèn bảng" onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} />
         <Btn icon="minus" label="Đường kẻ" onClick={() => editor.chain().focus().setHorizontalRule().run()} />
         <span className="re-sep" />
-        <Btn icon="arrow-left" label="Hoàn tác (Ctrl+Z)" disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()} />
+        <Btn icon="rotate-ccw" label="Hoàn tác (Ctrl+Z)" disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()} />
         <Btn icon="refresh" label="Làm lại (Ctrl+Shift+Z)" disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()} />
       </div>
 
@@ -603,6 +603,7 @@ export default function RichEditor({
           return ed.isEditable;
         }}
         className="re-bubble"
+        style={{ maxWidth: "calc(100vw - 16px)", flexWrap: "wrap" }}
       >
         <Btn icon="bold" label="Đậm" active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()} />
         <Btn icon="italic" label="Nghiêng" active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()} />
@@ -645,7 +646,7 @@ export default function RichEditor({
           className="re-slash"
           style={{
             position: "fixed",
-            left: Math.min(slash.rect.left, (typeof window !== "undefined" ? window.innerWidth : 1200) - 300),
+            left: Math.max(8, Math.min(slash.rect.left, (typeof window !== "undefined" ? window.innerWidth : 1200) - 300)),
             top: slash.rect.bottom + 6 + 340 > (typeof window !== "undefined" ? window.innerHeight : 900) ? Math.max(8, slash.rect.top - 346) : slash.rect.bottom + 6,
           }}
           role="listbox"

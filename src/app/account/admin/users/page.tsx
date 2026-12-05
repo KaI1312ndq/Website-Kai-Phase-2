@@ -28,7 +28,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="t-h2 text-white mb-1">Users</h1>
+        <h1 className="t-h2 text-white mb-1">Tài khoản</h1>
         <p className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>
           User đã đăng ký qua Clerk - sync tự động qua webhook.
         </p>
@@ -38,21 +38,21 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <label className="block">
             <span className="block text-[0.72rem] uppercase tracking-wider font-medium mb-1.5" style={{ color: "var(--ink-mute)" }}>Tìm kiếm</span>
-            <input name="q" defaultValue={sp.q || ""} placeholder="Tên / email / phone..." className="input-dark" />
+            <input name="q" defaultValue={sp.q || ""} placeholder="Tên / email / SĐT..." className="input-dark" />
           </label>
           <label className="block">
-            <span className="block text-[0.72rem] uppercase tracking-wider font-medium mb-1.5" style={{ color: "var(--ink-mute)" }}>Role</span>
+            <span className="block text-[0.72rem] uppercase tracking-wider font-medium mb-1.5" style={{ color: "var(--ink-mute)" }}>Vai trò</span>
             <select name="role" defaultValue={sp.role || ""} className="input-dark">
               <option value="">Tất cả</option>
-              <option value="student">Student</option>
-              <option value="manager">Manager</option>
+              <option value="student">Học viên</option>
+              <option value="manager">Quản lý</option>
               <option value="admin">Admin</option>
             </select>
           </label>
         </div>
         <div className="flex gap-2">
           <button className="px-4 py-2 rounded-md text-[0.85rem] font-semibold text-white" style={{ background: "var(--grad-primary)" }}>Áp dụng</button>
-          <Link href="/account/admin/users" className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Reset</Link>
+          <Link href="/account/admin/users" className="px-4 py-2 rounded-md text-[0.85rem] font-medium text-white/80 border" style={{ borderColor: "var(--st-15)" }}>Xoá lọc</Link>
         </div>
       </form>
 
@@ -64,10 +64,10 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
             <tr>
               <Th>Họ tên</Th>
               <Th>Email</Th>
-              <Th>Phone</Th>
-              <Th>Role</Th>
-              <Th>School</Th>
-              <Th>Industry</Th>
+              <Th>SĐT</Th>
+              <Th>Vai trò</Th>
+              <Th>Trường</Th>
+              <Th>Ngành</Th>
               <Th>Clerk ID</Th>
               <Th>Ngày tạo</Th>
             </tr>

@@ -362,7 +362,7 @@ function ExperienceSection({ data, update }: { data: CVData; update: <K extends 
             {e.bullets.map((b, i) => (
               <div key={i} className="flex gap-2">
                 <Textarea value={b} onChange={(ev) => upd(e.id, { bullets: e.bullets.map((x, j) => (j === i ? ev.target.value : x)) })} placeholder="Quản lý team 5 người, ngân sách 10 tỷ/tháng, ROAS 6.2x" rows={2} />
-                <button onClick={() => upd(e.id, { bullets: e.bullets.filter((_, j) => j !== i) })} className="text-[0.78rem] px-2" style={{ color: "var(--ink-faint)" }}>×</button>
+                <button type="button" aria-label="Xoá dòng này" onClick={() => upd(e.id, { bullets: e.bullets.filter((_, j) => j !== i) })} className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] flex-shrink-0" style={{ color: "var(--ink-faint)" }}><Icon name="x" size={16} /></button>
               </div>
             ))}
             <button onClick={() => upd(e.id, { bullets: [...e.bullets, ""] })} className="text-[0.82rem] font-semibold" style={{ color: "#7da9ff" }}>+ Thêm bullet</button>
@@ -452,7 +452,7 @@ function SkillsSection({ data, update }: { data: CVData; update: <K extends keyo
             <div key={i} className="grid grid-cols-[1fr_1fr_auto] gap-2">
               <Input value={l.name} onChange={(e) => set("languages", s.languages.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} placeholder="Tiếng Anh" />
               <Input value={l.level} onChange={(e) => set("languages", s.languages.map((x, j) => (j === i ? { ...x, level: e.target.value } : x)))} placeholder="TOEIC 850" />
-              <button onClick={() => removeLang(i)} className="px-2 text-[0.85rem]" style={{ color: "var(--ink-faint)" }}>×</button>
+              <button type="button" aria-label="Xoá ngôn ngữ" onClick={() => removeLang(i)} className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] flex-shrink-0" style={{ color: "var(--ink-faint)" }}><Icon name="x" size={16} /></button>
             </div>
           ))}
           <button onClick={addLang} className="text-[0.82rem] font-semibold" style={{ color: "#7da9ff" }}>+ Thêm ngôn ngữ</button>

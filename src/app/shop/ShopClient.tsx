@@ -38,7 +38,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
             >
               <Link href={`/shop/${p.slug.current}`} className="block aspect-[4/3] relative overflow-hidden group/img" style={{ background: "var(--grad-primary-soft)" }}>
                 {coverUrl ? (
-                  <img src={coverUrl} alt={p.title} className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" />
+                  <img src={coverUrl} alt={p.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[0.78rem] uppercase tracking-[0.2em] grad-text font-semibold">
                     {p.category || "Premium"}
@@ -76,15 +76,17 @@ export default function ShopClient({ products }: { products: Product[] }) {
                     <div className="text-[1.4rem] font-extrabold grad-text">{p.price.toLocaleString("vi-VN")}đ</div>
                   </div>
                   <button
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => toggle({ id: p._id, slug: p.slug.current, title: p.title, price: p.price, image: coverUrl })}
-                    className="text-[0.85rem] font-bold px-4 py-2.5 rounded-lg transition-all"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-[0.85rem] font-bold px-4 py-2.5 rounded-lg transition-all"
                     style={{
                       background: isSelected ? "rgba(255,90,114,0.12)" : "var(--grad-primary)",
                       border: isSelected ? "1px solid rgba(255,90,114,0.3)" : "none",
                       color: isSelected ? "#ff5a72" : "white",
                     }}
                   >
-                    {isSelected ? "Bỏ khỏi giỏ" : "+ Thêm vào giỏ"}
+                    {isSelected ? <><Icon name="x" size={14} /> Bỏ khỏi giỏ</> : <><Icon name="plus" size={14} /> Thêm vào giỏ</>}
                   </button>
                 </div>
 
@@ -124,7 +126,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
               <span className="text-[1.6rem] font-extrabold grad-text">{pricing.total.toLocaleString("vi-VN")}đ</span>
               {pricing.discount > 0 && (
                 <>
-                  <span className="text-[0.85rem] line-through" style={{ color: "var(--st-40)" }}>
+                  <span className="text-[0.85rem] line-through" style={{ color: "var(--st-50)" }}>
                     {pricing.subtotal.toLocaleString("vi-VN")}đ
                   </span>
                   <span className="text-[0.78rem] font-bold px-2 py-0.5 rounded" style={{ background: "rgba(95,255,170,0.15)", color: "#5fffaa" }}>
@@ -136,10 +138,10 @@ export default function ShopClient({ products }: { products: Product[] }) {
           </div>
           <Link
             href="/checkout"
-            className="px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white transition-all hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white transition-all hover:scale-[1.02]"
             style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.4)" }}
           >
-            Thanh toán 
+            Thanh toán <Icon name="arrow-right" size={14} />
           </Link>
         </div>
       )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+import Icon from "@/components/icons/Icon";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
 
@@ -56,7 +57,7 @@ const TOOLS = [
     title: "Tách nền ảnh AI",
     desc: "Xoá nền ảnh sản phẩm cho Shopee/TikTok bằng AI chạy 100% trên trình duyệt. Free 10 ảnh/ngày · Mua 19k lifetime dùng vĩnh viễn. Batch 10 ảnh, nền trong suốt/trắng/màu, crop tỷ lệ chuẩn sàn. Không upload server, không watermark.",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7ad9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd479" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3-3-7 7" />
       </svg>
     ),
@@ -149,9 +150,9 @@ export default function ToolsPage() {
                         {t.icon}
                       </div>
                       <span className="text-[0.62rem] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded-md" style={{
-                        background: t.available ? "rgba(0,215,34,0.10)" : "var(--st-04)",
+                        background: t.available ? "rgba(95,255,170,0.10)" : "var(--st-04)",
                         color: t.available ? "#5fffaa" : "var(--st-50)",
-                        border: t.available ? "1px solid rgba(0,215,34,0.25)" : "1px solid var(--st-08)",
+                        border: t.available ? "1px solid rgba(95,255,170,0.25)" : "1px solid var(--st-08)",
                       }}>
                         {t.badge}
                       </span>
@@ -162,7 +163,7 @@ export default function ToolsPage() {
                       {t.keywords.map((k) => <span key={k} className="wf-badge text-[0.7rem]">{k}</span>)}
                     </div>
                     {t.available ? (
-                      <div className="text-[0.85rem] font-semibold grad-text group-hover:underline">Mở tool </div>
+                      <div className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold group-hover:underline" style={{ color: "#7da9ff" }}>Mở tool <Icon name="arrow-right" size={14} className="transition-transform group-hover:translate-x-1" /></div>
                     ) : (
                       <div className="text-[0.85rem] font-semibold" style={{ color: "var(--st-40)" }}>Sắp ra mắt</div>
                     )}

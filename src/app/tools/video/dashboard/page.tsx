@@ -55,7 +55,7 @@ export default async function VideoDashboardPage() {
         { variant: "purple", size: 420, top: "-20%", right: "-10%" },
       ]} />
 
-      <main className="relative max-w-[1100px] mx-auto px-4 md:px-8 pt-24 pb-12">
+      <main className="relative max-w-[1400px] mx-auto px-4 md:px-8 pt-24 pb-12">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>

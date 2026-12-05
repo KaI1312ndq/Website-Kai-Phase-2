@@ -28,7 +28,7 @@ export default function OrderDetailActions({ orderId, orderNumber, paymentStatus
       });
       const json = await res.json();
       if (json.ok) {
-        setMsg({ ok: true, text: json.message || "✓ Thành công" });
+        setMsg({ ok: true, text: json.message || "Thành công" });
         router.refresh();
       } else {
         setMsg({ ok: false, text: json.error || "Lỗi" });
@@ -95,7 +95,7 @@ export default function OrderDetailActions({ orderId, orderNumber, paymentStatus
           className="px-3 py-1.5 rounded-md text-[0.8rem] font-semibold disabled:opacity-50"
           style={{ background: "var(--st-04)", color: "var(--ink)", border: "1px solid var(--st-12)" }}
         >
-          {loading === "note" ? "..." : "Edit notes"}
+          {loading === "note" ? "Đang lưu..." : "Sửa ghi chú"}
         </button>
       </div>
 

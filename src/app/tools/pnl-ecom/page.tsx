@@ -199,7 +199,7 @@ export default function PnLEcomPage() {
                 { n: "02", t: "Biến đổi/đơn", d: "COGS, phí sàn (preset), voucher seller, ship seller chịu." },
                 { n: "03", t: "Cố định/tháng", d: "Ads, nhân sự, kho, marketing khác, chi khác." },
                 { n: "04", t: "Đọc P&L", d: "5 tầng: Net -> Gross -> CM -> Marketing -> EBITDA. Mỗi tầng có % so net revenue." },
-                { n: "05", t: "In PDF", d: "Nút ⎙ In/PDF - báo cáo sạch để share team hoặc lưu trữ." },
+                { n: "05", t: "In PDF", d: "Nút In / Xuất PDF - báo cáo sạch để share team hoặc lưu trữ." },
               ].map((s) => (
                 <div key={s.n} className="glass p-5">
                   <div className="text-[1.4rem] font-bold tracking-tight grad-text leading-none mb-3">{s.n}</div>

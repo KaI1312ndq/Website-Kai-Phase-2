@@ -94,8 +94,8 @@ export default function PaymentsAdmin() {
             </button>
           ))}
         </div>
-        <form onSubmit={(e) => { e.preventDefault(); load(status, q); }} className="flex gap-2">
-          <input className="input-dark" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Email, tên hoặc mã đơn" />
+        <form onSubmit={(e) => { e.preventDefault(); load(status, q); }} className="flex gap-2 w-full sm:w-auto">
+          <input className="input-dark flex-1 min-w-0 sm:w-[240px]" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Email, tên hoặc mã đơn" />
           <button type="submit" className="btn btn-ghost text-[0.82rem]">Tìm</button>
         </form>
       </div>
@@ -123,7 +123,7 @@ export default function PaymentsAdmin() {
                     <div className="font-semibold text-white tabular-nums">#{r.order_code}</div>
                     {r.bank_memo && <div className="text-[0.74rem] font-mono" style={{ color: "var(--ink-mute)" }}>{r.bank_memo}</div>}
                   </td>
-                  <td className="px-4 py-3 text-white">{r.course?.title || "-"}</td>
+                  <td className="px-4 py-3 text-white min-w-[160px]">{r.course?.title || "-"}</td>
                   <td className="px-4 py-3">
                     <div className="text-white">{r.email || "-"}</div>
                     {r.name && <div className="text-[0.75rem]" style={{ color: "var(--ink-mute)" }}>{r.name}</div>}
@@ -141,7 +141,7 @@ export default function PaymentsAdmin() {
                   <td className="px-4 py-3 text-right whitespace-nowrap">
                     {r.status !== "paid" && (
                       <div className="flex gap-1.5 justify-end">
-                        <SmallBtn tone="primary" disabled={busyId === r.id} onClick={() => act(r, "confirm")}><Icon name="check" size={13} /> Xác nhận</SmallBtn>
+                        <SmallBtn tone="primary" disabled={busyId === r.id} onClick={() => act(r, "confirm")}><Icon name="check" size={13} /> {busyId === r.id ? "Đang xử lý..." : "Xác nhận"}</SmallBtn>
                         {r.status === "pending" && <SmallBtn tone="danger" disabled={busyId === r.id} onClick={() => act(r, "cancel")}>Huỷ</SmallBtn>}
                       </div>
                     )}

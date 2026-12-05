@@ -151,7 +151,7 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
           <div className="relative max-w-[1300px] mx-auto px-6 md:px-10 pt-32 pb-14 md:pt-36 md:pb-20">
             <div className="mb-5">
               <Link href="/" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← Trang chủ
+                <Icon name="arrow-left" size={14} /> Trang chủ
               </Link>
             </div>
             <div className="flex items-center gap-4 mb-6">

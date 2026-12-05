@@ -41,6 +41,7 @@ export default function VideoPlayer({ assetId, lessonId, track = false, initialP
   const [error, setError] = useState<string>("");
   const [speed, setSpeed] = useState(1);
   const [resumeAt, setResumeAt] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const src = `/api/learn/hls/${assetId}/master.m3u8`;
   const tracking = Boolean(track && lessonId);
@@ -52,6 +53,7 @@ export default function VideoPlayer({ assetId, lessonId, track = false, initialP
     let hls: HlsLike | null = null;
     let cancelled = false;
     setError("");
+    setLoading(true);
 
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
       video.src = src;
@@ -174,11 +176,30 @@ export default function VideoPlayer({ assetId, lessonId, track = false, initialP
           onTimeUpdate={onTimeUpdate}
           onPause={() => flush()}
           onEnded={() => flush()}
+          onLoadedData={() => setLoading(false)}
+          onCanPlay={() => setLoading(false)}
+          onWaiting={() => setLoading(true)}
+          onPlaying={() => setLoading(false)}
+          onError={() => {
+            // Safari phát HLS native: lỗi không đi qua hls.js nên bắt ở đây.
+            if (videoRef.current?.canPlayType("application/vnd.apple.mpegurl")) {
+              setError("Không phát được video. Kiểm tra bạn đang đăng nhập đúng tài khoản đã mua khoá, rồi tải lại trang.");
+            }
+          }}
         />
+        {loading && !error && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none" style={{ background: "rgba(0,0,0,0.35)" }} role="status" aria-live="polite">
+            <span className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: "rgba(255,255,255,0.25)", borderTopColor: "#7da9ff" }} />
+            <span className="text-[0.82rem]" style={{ color: "#f1f1f1" }}>Đang tải video...</span>
+          </div>
+        )}
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center" style={{ background: "rgba(0,0,0,0.82)" }}>
-            <Icon name="alert-triangle" size={28} color="#ffb84d" />
+            <Icon name="alert-triangle" size={28} color="#ffd479" />
             <p className="text-[0.92rem] max-w-[420px]" style={{ color: "#f1f1f1" }}>{error}</p>
+            <button type="button" onClick={() => window.location.reload()} className="btn btn-ghost text-[0.85rem]">
+              <Icon name="refresh" size={15} /> Tải lại trang
+            </button>
           </div>
         )}
       </div>
@@ -187,14 +208,14 @@ export default function VideoPlayer({ assetId, lessonId, track = false, initialP
         <div className="text-[0.8rem]" style={{ color: "var(--ink-mute)" }}>
           {resumeAt > 0 ? `Đang xem tiếp từ ${Math.floor(resumeAt / 60)}:${String(Math.floor(resumeAt % 60)).padStart(2, "0")}` : " "}
         </div>
-        <div className="flex items-center gap-1" role="group" aria-label="Tốc độ phát">
+        <div className="flex items-center gap-1 flex-wrap" role="group" aria-label="Tốc độ phát">
           <span className="text-[0.75rem] mr-1" style={{ color: "var(--ink-mute)" }}>Tốc độ</span>
           {SPEEDS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => changeSpeed(s)}
-              className="px-2 py-1 rounded-md text-[0.75rem] font-semibold transition"
+              className="px-2 min-h-[32px] rounded-md text-[0.75rem] font-semibold transition"
               style={{
                 background: speed === s ? "rgba(20,110,245,0.18)" : "var(--st-04)",
                 border: `1px solid ${speed === s ? "rgba(74,214,255,0.5)" : "var(--st-08)"}`,

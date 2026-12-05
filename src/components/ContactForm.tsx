@@ -114,26 +114,26 @@ export default function ContactForm() {
     <div className="rounded-2xl p-7 md:p-8" style={{ background: "linear-gradient(180deg, var(--dg-50), var(--db-85))", border: "1px solid var(--st-10)", boxShadow: "0 24px 60px rgba(5,10,31,0.55)" }}>
       <div className="flex flex-col gap-5">
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Họ và tên <span className="grad-text">*</span></label>
-          <input name="name" value={form.name} onChange={handleChange} placeholder="Nguyễn Văn A" className={inputClass} style={inputStyle} />
+          <label htmlFor="cf-name" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Họ và tên <span className="grad-text">*</span></label>
+          <input id="cf-name" name="name" autoComplete="name" required value={form.name} onChange={handleChange} placeholder="Nguyễn Văn A" className={inputClass} style={inputStyle} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Email <span className="grad-text">*</span></label>
-            <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="email@gmail.com" className={inputClass} style={inputStyle} />
+            <label htmlFor="cf-email" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Email <span className="grad-text">*</span></label>
+            <input id="cf-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} placeholder="email@gmail.com" className={inputClass} style={inputStyle} />
           </div>
           <div>
-            <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Zalo / SĐT <span className="grad-text">*</span></label>
-            <input name="phone" value={form.phone} onChange={handleChange} placeholder="0912 345 678" className={inputClass} style={inputStyle} />
+            <label htmlFor="cf-phone" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Zalo / SĐT <span className="grad-text">*</span></label>
+            <input id="cf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required value={form.phone} onChange={handleChange} placeholder="0912 345 678" className={inputClass} style={inputStyle} />
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn quan tâm đến?</label>
+          <p className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn quan tâm đến?</p>
           <div className="grid grid-cols-3 gap-2">
             {interests.map((opt) => {
               const active = form.interest === opt.val;
               return (
-                <button key={opt.val} onClick={() => setForm(p => ({ ...p, interest: opt.val }))}
+                <button key={opt.val} type="button" aria-pressed={active} onClick={() => setForm(p => ({ ...p, interest: opt.val }))}
                   className="flex flex-col items-center gap-2 py-3.5 px-2 rounded-lg text-[0.78rem] font-semibold transition-all border whitespace-pre-line leading-snug"
                   style={{
                     borderColor: active ? "#146ef5" : "var(--st-10)",
@@ -148,12 +148,12 @@ export default function ContactForm() {
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn là ai?</label>
+          <p className="block text-[0.8rem] font-semibold mb-2 text-white">Bạn là ai?</p>
           <div className="grid grid-cols-2 gap-2">
             {whoOptions.map((opt) => {
               const active = form.who === opt.val;
               return (
-                <button key={opt.val} onClick={() => setForm(p => ({ ...p, who: opt.val }))}
+                <button key={opt.val} type="button" aria-pressed={active} onClick={() => setForm(p => ({ ...p, who: opt.val }))}
                   className="inline-flex items-center gap-2.5 py-3 px-3 rounded-lg text-[0.85rem] font-medium text-left transition-all border"
                   style={{
                     borderColor: active ? "#146ef5" : "var(--st-10)",
@@ -168,14 +168,14 @@ export default function ContactForm() {
           </div>
         </div>
         <div>
-          <label className="block text-[0.8rem] font-semibold mb-1.5 text-white">Lời nhắn <span className="font-normal" style={{ color: "var(--st-50)" }}>(không bắt buộc)</span></label>
-          <textarea name="message" value={form.message} onChange={handleChange} placeholder="Bạn muốn học gì, đang gặp vấn đề gì..." rows={3} className={inputClass} style={{ ...inputStyle, resize: "none" }} />
+          <label htmlFor="cf-message" className="block text-[0.8rem] font-semibold mb-1.5 text-white">Lời nhắn <span className="font-normal" style={{ color: "var(--st-50)" }}>(không bắt buộc)</span></label>
+          <textarea id="cf-message" name="message" value={form.message} onChange={handleChange} placeholder="Bạn muốn học gì, đang gặp vấn đề gì..." rows={3} className={inputClass} style={{ ...inputStyle, resize: "none" }} />
         </div>
-        <button onClick={handleSubmit} disabled={state === "loading" || !form.name || !form.email || !form.phone}
+        <button type="button" onClick={handleSubmit} disabled={state === "loading" || !form.name || !form.email || !form.phone}
           className="btn btn-primary w-full justify-center py-3.5 text-[0.95rem] font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
           {state === "loading" ? "Đang gửi..." : <>Gửi thông tin</>}
         </button>
-        {state === "error" && <p className="text-center text-[0.82rem]" style={{ color: "#ee1d36" }}>Có lỗi. Vui lòng nhắn Zalo hoặc Email trực tiếp.</p>}
+        {state === "error" && <p role="alert" className="text-center text-[0.82rem]" style={{ color: "#ff5a72" }}>Có lỗi. Vui lòng nhắn Zalo hoặc Email trực tiếp.</p>}
         <p className="text-center text-[0.78rem] inline-flex items-center justify-center gap-1.5" style={{ color: "var(--st-50)" }}>
           <IconLock />
           Thông tin của bạn được bảo mật hoàn toàn

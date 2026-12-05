@@ -106,7 +106,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 <span className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>Tổng phải trả</span>
                 <div className="flex items-baseline gap-2">
                   {(order.discount > 0 || (order.voucherDiscount || 0) > 0) && (
-                    <span className="text-[0.78rem] line-through" style={{ color: "var(--st-40)" }}>
+                    <span className="text-[0.78rem] line-through" style={{ color: "var(--st-50)" }}>
                       {order.subtotal.toLocaleString("vi-VN")}đ
                     </span>
                   )}
@@ -125,8 +125,8 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
 
                 <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
                   {/* QR code */}
-                  <div className="rounded-2xl p-4 bg-white shrink-0">
-                    <img src={qrUrl} alt={`QR Techcombank ${order.orderNumber}`} width={280} height={350} style={{ display: "block" }} />
+                  <div className="rounded-2xl p-3 md:p-4 bg-white shrink-0 max-w-full">
+                    <img src={qrUrl} alt={`QR Techcombank ${order.orderNumber}`} width={280} height={350} className="block max-w-full h-auto" />
                   </div>
 
                   {/* Manual transfer info */}
@@ -194,8 +194,8 @@ function Pill({ icon, color, text }: { icon: any; color: string; text: string })
 function Detail({ label, value, copy, highlight }: { label: string; value: string; copy?: boolean; highlight?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-[0.78rem]" style={{ color: "var(--st-55)" }}>{label}</span>
-      <span className="text-[0.92rem] font-mono font-bold" style={{ color: highlight ? "#7da9ff" : "var(--ink)" }}>{value}</span>
+      <span className="text-[0.78rem] flex-shrink-0" style={{ color: "var(--st-55)" }}>{label}</span>
+      <span className="text-[0.92rem] font-mono font-bold text-right break-all" style={{ color: highlight ? "#7da9ff" : "var(--ink)" }}>{value}</span>
     </div>
   );
 }
