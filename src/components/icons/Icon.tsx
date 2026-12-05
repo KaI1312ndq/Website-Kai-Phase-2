@@ -50,7 +50,31 @@ export type IconName =
   | "trash"
   | "plus"
   | "minus"
-  | "x";
+  | "x"
+  | "play"
+  | "pause"
+  | "lock"
+  | "unlock"
+  | "calendar"
+  | "map-pin"
+  | "video"
+  | "check-circle"
+  | "chevron-down"
+  | "chevron-up"
+  | "chevron-left"
+  | "chevron-right"
+  | "file-text"
+  | "upload"
+  | "edit"
+  | "eye"
+  | "eye-off"
+  | "list"
+  | "credit-card"
+  | "mail"
+  | "download"
+  | "menu"
+  | "external-link"
+  | "grip";
 
 export default function Icon({ name, size = 20, className, color, strokeWidth = 2 }: Props) {
   const common = {
@@ -366,6 +390,54 @@ export default function Icon({ name, size = 20, className, color, strokeWidth = 
           <line x1="6" y1="6" x2="18" y2="18" />
         </svg>
       );
+    case "play":
+      return (<svg {...common}><polygon points="6 3 20 12 6 21 6 3" /></svg>);
+    case "pause":
+      return (<svg {...common}><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>);
+    case "lock":
+      return (<svg {...common}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>);
+    case "unlock":
+      return (<svg {...common}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>);
+    case "calendar":
+      return (<svg {...common}><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>);
+    case "map-pin":
+      return (<svg {...common}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>);
+    case "video":
+      return (<svg {...common}><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11" /><rect x="2" y="6" width="14" height="12" rx="2" /></svg>);
+    case "check-circle":
+      return (<svg {...common}><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>);
+    case "chevron-down":
+      return (<svg {...common}><polyline points="6 9 12 15 18 9" /></svg>);
+    case "chevron-up":
+      return (<svg {...common}><polyline points="18 15 12 9 6 15" /></svg>);
+    case "chevron-left":
+      return (<svg {...common}><polyline points="15 18 9 12 15 6" /></svg>);
+    case "chevron-right":
+      return (<svg {...common}><polyline points="9 18 15 12 9 6" /></svg>);
+    case "file-text":
+      return (<svg {...common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>);
+    case "upload":
+      return (<svg {...common}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>);
+    case "edit":
+      return (<svg {...common}><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>);
+    case "eye":
+      return (<svg {...common}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg>);
+    case "eye-off":
+      return (<svg {...common}><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" /><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>);
+    case "list":
+      return (<svg {...common}><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><circle cx="3.5" cy="6" r="0.5" /><circle cx="3.5" cy="12" r="0.5" /><circle cx="3.5" cy="18" r="0.5" /></svg>);
+    case "credit-card":
+      return (<svg {...common}><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>);
+    case "mail":
+      return (<svg {...common}><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>);
+    case "download":
+      return (<svg {...common}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>);
+    case "menu":
+      return (<svg {...common}><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg>);
+    case "external-link":
+      return (<svg {...common}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>);
+    case "grip":
+      return (<svg {...common}><circle cx="9" cy="6" r="1" /><circle cx="15" cy="6" r="1" /><circle cx="9" cy="12" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="9" cy="18" r="1" /><circle cx="15" cy="18" r="1" /></svg>);
     default:
       return null;
   }

@@ -23,6 +23,14 @@ const NAV: NavSection[] = [
     ],
   },
   {
+    title: "Khoá học",
+    items: [
+      { label: "Khoá học", href: "/account/admin/courses", matchExact: true },
+      { label: "Thanh toán khoá học", href: "/account/admin/courses/payments" },
+      { label: "Đăng ký lớp offline", href: "/account/admin/courses/applications" },
+    ],
+  },
+  {
     title: "Lead capture",
     items: [
       { label: "Quiz leads", href: "/account/admin/leads" },

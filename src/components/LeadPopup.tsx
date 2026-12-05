@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import CohortStatus from "@/components/CohortStatus";
+import ClassRunStatus, { type ClassRunLite } from "@/components/courses/ClassRunStatus";
 import { trackEvent } from "@/lib/track";
 
 const STORAGE_KEY = "ndq.leadPopup.shown";
@@ -16,6 +16,7 @@ export default function LeadPopup() {
   const [state, setState] = useState<State>("idle");
   const [form, setForm] = useState({ name: "", email: "" });
   const triggered = useRef(false);
+  const [run, setRun] = useState<ClassRunLite | null>(null);
 
   // Skip on /ecom-foundation (đã ở trang sales rồi) + studio + blog post detail
   const skipPath = pathname?.startsWith("/ecom-foundation") || pathname?.startsWith("/studio") || pathname?.startsWith("/blog/") || pathname?.startsWith("/tools");
@@ -54,6 +55,15 @@ export default function LeadPopup() {
       window.removeEventListener("scroll", onScroll);
     };
   }, [skipPath]);
+
+  // Trạng thái lớp offline đang mở (thay cho tháng khai giảng hard-code)
+  useEffect(() => {
+    if (!open || run) return;
+    fetch("/api/courses/ecom-foundation/runs")
+      .then((r) => r.json())
+      .then((d) => { if (Array.isArray(d?.runs) && d.runs[0]) setRun(d.runs[0]); })
+      .catch(() => {});
+  }, [open, run]);
 
   function close(reason: "x" | "backdrop" | "submitted") {
     setOpen(false);
@@ -167,10 +177,12 @@ export default function LeadPopup() {
                   Để lại email - mình sẽ inbox Zalo để đặt lịch quick meet 15 phút. 2 bên cùng đánh giá phù hợp trước khi quyết định gì.
                 </p>
 
-                {/* Cohort status */}
-                <div className="mb-5">
-                  <CohortStatus variant="compact" />
-                </div>
+                {/* Trạng thái lớp */}
+                {run && (
+                  <div className="mb-5">
+                    <ClassRunStatus run={run} variant="compact" />
+                  </div>
+                )}
 
                 <div className="flex flex-col gap-3">
                   <input

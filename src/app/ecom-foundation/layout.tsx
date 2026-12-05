@@ -1,98 +1,96 @@
 import type { Metadata } from "next";
+import { getEcomFoundationData } from "@/lib/courses/ecom-foundation";
+import { classRunCapacityText, formatVnd } from "@/lib/courses/format";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
+const PERSON_ID = "https://www.nguyenducquang.website/#person";
 
-export const metadata: Metadata = {
-  title: "Foundation Ecommerce - Tư duy thật, Thực chiến thật",
-  description:
-    "Khoá foundation về thương mại điện tử cho người mới và marketer trẻ. 12 buổi · 6 tuần · 100% Offline Hà Nội. Khoá 1: 999.000đ - giới hạn 7 học viên.",
-  alternates: { canonical: "/ecom-foundation" },
-  openGraph: {
-    type: "website",
-    locale: "vi_VN",
-    title: "Foundation Ecommerce - Tư duy thật, Thực chiến thật",
-    description: "Khoá học TMĐT cho người muốn làm thật. Khoá 1 chỉ 999.000đ - giới hạn 7 học viên.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Foundation Ecommerce - Tư duy thật, Thực chiến thật",
-    description: "Khoá học TMĐT cho người muốn làm thật. Khoá 1 chỉ 999.000đ.",
-  },
-};
+export const revalidate = 300;
 
-const courseLd = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: "Foundation Ecommerce",
-  description:
-    "Khoá foundation về thương mại điện tử cho người mới và marketer trẻ. 12 buổi · 6 tuần · 100% Offline tại Hà Nội. Tư duy thị trường, chiến lược sản phẩm, vận hành sàn (tư duy giá, tồn kho, điểm gian hàng), performance marketing, data & plan.",
-  url: `${SITE_URL}/ecom-foundation`,
-  inLanguage: "vi-VN",
-  provider: {
-    "@type": "Person",
-    "@id": `${SITE_URL}/#person`,
-    name: "Nguyễn Đức Quảng",
-    url: SITE_URL,
-  },
-  educationalLevel: "Beginner",
-  audience: {
-    "@type": "EducationalAudience",
-    educationalRole: "student",
-  },
-  hasCourseInstance: [
-    {
-      "@type": "CourseInstance",
-      name: "Foundation Ecommerce - Khoá 1",
-      courseMode: "Offline",
-      location: {
-        "@type": "Place",
-        name: "Khu Thanh Xuân, Hà Nội",
-        address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressRegion: "Thanh Xuân", addressCountry: "VN" },
-      },
-      courseWorkload: "PT36H",
-      instructor: {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: "Nguyễn Đức Quảng",
-        jobTitle: "Digital Marketing Manager",
-      },
-      offers: {
-        "@type": "Offer",
-        price: "999000",
-        priceCurrency: "VND",
-        availability: "https://schema.org/InStock",
-        url: `${SITE_URL}/ecom-foundation#apply`,
-        category: "Khoá 1 - Giới hạn 7 học viên",
-      },
-    },
-  ],
-  syllabusSections: [
-    { "@type": "Syllabus", name: "Module 1 - Tư duy thị trường TMĐT (2 buổi)" },
-    { "@type": "Syllabus", name: "Module 2 - Chiến lược sản phẩm, đối thủ, USP, SWOT (1 buổi)" },
-    { "@type": "Syllabus", name: "Module 3 - Vận hành sàn: setup, tư duy giá, tồn kho, điểm gian hàng (2 buổi)" },
-    { "@type": "Syllabus", name: "Module 4 - Performance Marketing: traffic, chỉ số, TikTok/Shopee/Facebook Ads (4 buổi)" },
-    { "@type": "Syllabus", name: "Module 5 - Data & Plan: lập plan, P&L, phân tích data (2 buổi)" },
-    { "@type": "Syllabus", name: "Capstone - Plan 1 năm + P&L cho 1 brand thật (1 buổi)" },
-  ],
-  offers: {
+function payPrice(d: { price: number; salePrice: number | null }): number {
+  return d.salePrice !== null && d.salePrice < d.price ? d.salePrice : d.price;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const d = await getEcomFoundationData();
+  const price = formatVnd(payPrice(d));
+  const cap = d.run ? classRunCapacityText(d.run) : "";
+  const title = d.seoTitle || `${d.title} - Tư duy thật, Thực chiến thật`;
+  const description =
+    d.seoDescription ||
+    `Khoá foundation về thương mại điện tử cho người mới và marketer trẻ. ${d.sessions.length} buổi · 100% offline Hà Nội. Học phí ${price}${cap ? ` · ${cap.toLowerCase()}` : ""}.`;
+  const short = `Khoá học TMĐT cho người muốn làm thật. Học phí ${price}${cap ? ` - ${cap.toLowerCase()}` : ""}.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: "/ecom-foundation" },
+    openGraph: { type: "website", locale: "vi_VN", title, description: short, url: `${SITE_URL}/ecom-foundation` },
+    twitter: { card: "summary_large_image", title, description: short },
+  };
+}
+
+export default async function CourseLayout({ children }: { children: React.ReactNode }) {
+  const d = await getEcomFoundationData();
+  const run = d.run;
+  const price = payPrice(d);
+  const isOpen = run?.status === "open";
+  const upcomingStart = run?.start_date && new Date(`${run.start_date}T00:00:00+07:00`).getTime() > Date.now() ? run.start_date : null;
+
+  const offer = {
     "@type": "Offer",
-    price: "999000",
+    price: String(price),
     priceCurrency: "VND",
-    availability: "https://schema.org/InStock",
+    availability: isOpen ? "https://schema.org/InStock" : run ? "https://schema.org/SoldOut" : "https://schema.org/PreOrder",
     url: `${SITE_URL}/ecom-foundation#apply`,
-  },
-};
+    category: "Paid",
+  };
 
-const breadcrumbLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Trang chủ", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "Foundation Ecommerce", item: `${SITE_URL}/ecom-foundation` },
-  ],
-};
+  const courseLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: d.title,
+    description:
+      "Khoá foundation về thương mại điện tử cho người mới và marketer trẻ. Học 100% offline tại Hà Nội. Tư duy thị trường, chiến lược sản phẩm, vận hành sàn, performance marketing, data & plan.",
+    url: `${SITE_URL}/ecom-foundation`,
+    inLanguage: "vi-VN",
+    provider: { "@id": PERSON_ID },
+    educationalLevel: "Beginner",
+    audience: { "@type": "EducationalAudience", educationalRole: "student" },
+    hasCourseInstance: run
+      ? [
+          {
+            "@type": "CourseInstance",
+            name: `${d.title} - ${run.name}`,
+            courseMode: "Offline",
+            ...(upcomingStart ? { startDate: upcomingStart } : {}),
+            location: {
+              "@type": "Place",
+              name: run.location || "Khu Thanh Xuân, Hà Nội",
+              address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressRegion: "Thanh Xuân", addressCountry: "VN" },
+            },
+            ...(run.capacity_max ? { maximumAttendeeCapacity: run.capacity_max } : {}),
+            instructor: { "@id": PERSON_ID },
+            offers: offer,
+          },
+        ]
+      : undefined,
+    syllabusSections: d.modules.map((m) => ({
+      "@type": "Syllabus",
+      name: `${m.name} (${d.sessions.filter((s) => s.moduleKey === m.key).length} buổi)`,
+    })),
+    offers: offer,
+  };
 
-export default function CourseLayout({ children }: { children: React.ReactNode }) {
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Trang chủ", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Khoá học", item: `${SITE_URL}/courses` },
+      { "@type": "ListItem", position: 3, name: d.title, item: `${SITE_URL}/ecom-foundation` },
+    ],
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseLd) }} />

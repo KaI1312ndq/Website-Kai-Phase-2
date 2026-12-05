@@ -3,7 +3,7 @@ export const COURSE = {
   tagline: "Tư duy thật, Thực chiến thật.",
   cohort: {
     label: "Khoá 1",
-    startsAt: "Dự kiến T7/2026",
+    startsAt: "Khai giảng khi đủ 5 học viên",
     capacity: 7,
     location: "Khu Thanh Xuân, Hà Nội (chốt sau khi đủ học viên)",
   },
@@ -11,7 +11,7 @@ export const COURSE = {
     sessions: 12,
     perWeek: 2,
     weeks: 6,
-    hoursPerSession: "2–3h",
+    hoursPerSession: "2-3h",
     mode: "100% Offline",
   },
   trainer: {
@@ -267,8 +267,8 @@ export const FAQS = [
     a: "Không. Đây là trách nhiệm của người học. Đó cũng là lý do mình có quick meet 15 phút trước khi nhận tiền - để chắc chắn 2 bên cùng phù hợp và cam kết.",
   },
   {
-    q: "999.000đ Khoá 1 vs 2.999.000đ Early-bird khác gì?",
-    a: "Cùng nội dung. Khoá 1 (999.000đ) là khoá đầu tiên mở bán, mình giảm để testing và build community. Sau đó Early-bird (2.999.000đ) cho khoá tiếp theo, rồi giá chuẩn 4.999.000đ về sau.",
+    q: "Học phí bao nhiêu?",
+    a: "Giá gốc 6.000.000đ. Khoá 1 đang giảm còn 4.000.000đ cho cả 12 buổi, đã gồm slide, template và 3 tháng mentoring 1-1 sau khoá. Chỉ chuyển khoản sau khi quick meet và 2 bên cùng xác nhận phù hợp.",
   },
   {
     q: "Học xong có giới thiệu việc làm không?",
@@ -280,10 +280,10 @@ export const FAQS = [
   },
   {
     q: "Lịch học cụ thể thế nào?",
-    a: "2 buổi/tuần × 6 tuần. Lịch chốt sau khi đủ 5–7 học viên + quick meet xong, để align với cả nhóm. Mỗi buổi 2–3 tiếng.",
+    a: "2 buổi/tuần × 6 tuần. Lịch chốt sau khi đủ 5-7 học viên + quick meet xong, để align với cả nhóm. Mỗi buổi 2-3 tiếng.",
   },
   {
     q: "Địa điểm cụ thể ở đâu?",
-    a: "Khu Thanh Xuân, Hà Nội. Chỗ cụ thể chốt sau khi đủ học viên - sẽ chọn không gian thoải mái cho lớp nhỏ 5–7 người.",
+    a: "Khu Thanh Xuân, Hà Nội. Chỗ cụ thể chốt sau khi đủ học viên - sẽ chọn không gian thoải mái cho lớp nhỏ 5-7 người.",
   },
 ];

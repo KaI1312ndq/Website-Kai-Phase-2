@@ -1,5 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@clerk/nextjs/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { sendApplicationConfirmEmail, sendApplicationNoticeToKai } from "@/lib/courses/email";
+import { courseHref } from "@/lib/courses/format";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
 
 const STAGE: Record<string, string> = {
   student: "Sinh viên",
@@ -8,9 +16,9 @@ const STAGE: Record<string, string> = {
   other: "Khác",
 };
 const SLOT: Record<string, string> = {
-  morning: "Sáng (9–11h)",
-  afternoon: "Chiều (14–16h)",
-  evening: "Tối (19–21h)",
+  morning: "Sáng (9h-11h)",
+  afternoon: "Chiều (14h-16h)",
+  evening: "Tối (19h-21h)",
 };
 const COMMIT: Record<string, string> = {
   yes: "Có",
@@ -18,123 +26,107 @@ const COMMIT: Record<string, string> = {
   no: "Chưa cam kết",
 };
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function str(v: unknown, max = 500): string {
+  return typeof v === "string" ? v.trim().slice(0, max) : "";
+}
+
+/**
+ * Đăng ký lớp offline. Lưu course_applications (course_slug + class_run_id thật) rồi gửi email
+ * xác nhận cho người đăng ký + email báo Kai qua Resend. Đã lưu DB thì luôn trả thành công
+ * (email lỗi chỉ ghi log), chỉ báo lỗi khi không lưu được.
+ */
 export async function POST(req: NextRequest) {
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    const { name, email, phone, stage, goal, hasLaptop, commit, slot } = body;
-
-    if (!name || !email || !phone) {
-      return NextResponse.json({ error: "Thiếu thông tin bắt buộc" }, { status: 400 });
-    }
-
-    // Persist application vào Supabase (luôn lưu, kể cả email gửi fail)
-    let dbSaved = false;
-    let dbError: string | null = null;
-    try {
-      const { error: insErr } = await getSupabaseAdmin().from("course_applications").insert({
-        course_slug: "ecom-foundation-k1",
-        name,
-        email,
-        phone,
-        motivation: typeof goal === "string" ? goal : null,
-        experience: typeof stage === "string" ? stage : null,
-        meta: { stage, hasLaptop, commit, slot },
-      });
-      if (insErr) {
-        dbError = `${insErr.code || ""} ${insErr.message}`.trim();
-        console.error("[course-apply] Supabase insert error:", insErr);
-      } else {
-        dbSaved = true;
-      }
-    } catch (e) {
-      dbError = e instanceof Error ? e.message : String(e);
-      console.error("[course-apply] Supabase insert exception:", e);
-    }
-
-    const subject = `[Ecom Foundation · K1] Application - ${name}${dbSaved ? "" : " ⚠ DB-FAILED"}`;
-    const fields = {
-      "Họ tên": name,
-      Email: email,
-      "Zalo / SĐT": phone,
-      "Giai đoạn": STAGE[stage] || stage || "-",
-      "Mục tiêu": goal || "-",
-      "Laptop + Excel": hasLaptop === "yes" ? "Có" : hasLaptop === "no" ? "Chưa" : "-",
-      "Cam kết tham dự": COMMIT[commit] || "-",
-      "Slot quick meet": SLOT[slot] || slot || "-",
-      ...(dbSaved ? {} : { "⚠ DB Save": `FAILED - ${dbError || "unknown"} (backfill manually)` }),
-    };
-
-    let delivered = false;
-    let providerError: string | null = null;
-
-    // Provider 1 - Web3Forms (free, no domain verification needed)
-    if (process.env.WEB3FORMS_KEY) {
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            Origin: "https://www.nguyenducquang.website",
-            Referer: "https://www.nguyenducquang.website/",
-          },
-          body: JSON.stringify({
-            access_key: process.env.WEB3FORMS_KEY,
-            subject,
-            from_name: `Ecom Foundation Apply · ${name}`,
-            email,
-            replyto: email,
-            botcheck: "",
-            ...fields,
-          }),
-        });
-        const text = await res.text();
-        let data: any = {};
-        try { data = JSON.parse(text); } catch { data = { _raw: text.slice(0, 200) }; }
-        console.log("[course-apply] Web3Forms response:", res.status, data);
-        if (res.ok && data?.success) {
-          delivered = true;
-        } else {
-          providerError = `Web3Forms: ${data?.message || `HTTP ${res.status}`}`;
-        }
-      } catch (e) {
-        providerError = `Web3Forms exception: ${e instanceof Error ? e.message : String(e)}`;
-        console.error("[course-apply] Web3Forms fetch failed:", e);
-      }
-    }
-
-    // Provider 2 - Resend (requires verified domain)
-    if (!delivered && process.env.RESEND_API_KEY) {
-      const html = `
-        <h2>Application mới - Foundation Ecommerce</h2>
-        <table style="border-collapse:collapse">
-          ${Object.entries(fields)
-            .map(([k, v]) => `<tr><td style="padding:6px 12px"><strong>${k}</strong></td><td style="padding:6px 12px">${String(v).replace(/\n/g, "<br/>")}</td></tr>`)
-            .join("")}
-        </table>
-      `;
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-        body: JSON.stringify({
-          from: process.env.RESEND_FROM || "onboarding@resend.dev",
-          to: [process.env.CONTACT_EMAIL || "qforwork13@gmail.com"],
-          subject,
-          html,
-        }),
-      });
-      if (res.ok) delivered = true;
-    }
-
-    if (!delivered) {
-      console.warn("[course-apply] Delivery failed:", providerError, "Submission:", JSON.stringify({ name, email, phone, stage }));
-      return NextResponse.json({ error: "delivery_failed", detail: providerError || "no_provider", message: "Không gửi được email. Inbox Zalo trực tiếp." }, { status: 503 });
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (err) {
-    console.error("[course-apply] error:", err);
-    return NextResponse.json({ error: "Lỗi server" }, { status: 500 });
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Dữ liệu không hợp lệ" }, { status: 400 });
   }
+
+  const name = str(body.name, 120);
+  const email = str(body.email, 200).toLowerCase();
+  const phone = str(body.phone, 40);
+  const stage = str(body.stage, 40);
+  const goal = str(body.goal, 2000);
+  const hasLaptop = str(body.hasLaptop, 10);
+  const commit = str(body.commit, 10);
+  const slot = str(body.slot, 20);
+  const courseSlug = str(body.courseSlug, 80) || "ecom-foundation";
+  const classRunId = str(body.classRunId, 40);
+
+  if (!name || !email || !phone) return NextResponse.json({ error: "Vui lòng điền họ tên, email và số điện thoại" }, { status: 400 });
+  if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Email chưa đúng định dạng" }, { status: 400 });
+  if (str(body.botcheck)) return NextResponse.json({ success: true }); // honeypot
+
+  const sb = (() => {
+    try {
+      return getSupabaseAdmin();
+    } catch {
+      return null;
+    }
+  })();
+  if (!sb) return NextResponse.json({ error: "Hệ thống đang bảo trì. Vui lòng nhắn Zalo 0868 464 658." }, { status: 503 });
+
+  // Khoá + lớp
+  const { data: course } = await sb.from("courses").select("id, slug, title, meta").eq("slug", courseSlug).maybeSingle();
+  let run: { id: string; name: string; status: string } | null = null;
+  if (course) {
+    let q = sb.from("class_runs").select("id, name, status").eq("course_id", course.id);
+    q = classRunId ? q.eq("id", classRunId) : q.in("status", ["open", "full"]).order("sort", { ascending: true }).limit(1);
+    const { data: runs } = await q;
+    run = (runs && runs[0]) || null;
+  }
+
+  let userId: string | null = null;
+  try {
+    userId = (await auth()).userId;
+  } catch {
+    userId = null;
+  }
+
+  const courseTitle = (course?.title as string) || "Khoá học offline";
+  const { data: inserted, error: insErr } = await sb
+    .from("course_applications")
+    .insert({
+      course_slug: (course?.slug as string) || courseSlug,
+      class_run_id: run?.id || null,
+      user_id: null, // users FK có thể chưa đồng bộ từ Clerk -> lưu clerk id trong meta
+      name,
+      email,
+      phone,
+      motivation: goal || null,
+      experience: stage || null,
+      meta: { stage, hasLaptop, commit, slot, clerk_user_id: userId, run_name: run?.name || null },
+    })
+    .select("id")
+    .single();
+
+  if (insErr || !inserted) {
+    console.error("[course-apply] insert lỗi:", insErr);
+    return NextResponse.json({ error: "Không lưu được đăng ký. Vui lòng thử lại hoặc nhắn Zalo 0868 464 658." }, { status: 500 });
+  }
+
+  const fields: Record<string, string> = {
+    "Họ tên": name,
+    Email: email,
+    "Zalo / SĐT": phone,
+    "Khoá / lớp": `${courseTitle}${run ? ` · ${run.name}` : ""}`,
+    "Giai đoạn": STAGE[stage] || stage || "-",
+    "Mục tiêu": goal || "-",
+    "Laptop + Excel": hasLaptop === "yes" ? "Có" : hasLaptop === "no" ? "Chưa" : "-",
+    "Cam kết tham dự": COMMIT[commit] || "-",
+    "Slot quick meet": SLOT[slot] || slot || "-",
+  };
+
+  const landingUrl = SITE_URL + (course ? courseHref({ slug: course.slug as string, meta: (course.meta || {}) as Record<string, unknown> }) : "/courses");
+  const [toKai, toUser] = await Promise.all([
+    sendApplicationNoticeToKai({ courseTitle, runName: run?.name, fields, replyTo: email }),
+    sendApplicationConfirmEmail({ to: email, name, courseTitle, runName: run?.name, landingUrl }),
+  ]);
+  if (!toKai.ok) console.error("[course-apply] email Kai lỗi:", toKai.error);
+  if (!toUser.ok) console.error("[course-apply] email xác nhận lỗi:", toUser.error);
+
+  return NextResponse.json({ success: true, id: inserted.id, emailSent: toUser.ok });
 }
