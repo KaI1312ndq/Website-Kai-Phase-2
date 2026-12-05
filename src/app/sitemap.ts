@@ -23,7 +23,7 @@ async function safeFetch<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await safeFetch(() => getPosts(100), [] as any[]);
+  const posts = await safeFetch(() => getPosts(500), [] as any[]);
   const caseStudies = await safeFetch(() => getCaseStudies(), [] as any[]);
   const salaryRoles = getAllSalaryRoles();
 
@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const pillar = isPillarSlug(slug);
     return {
       url: `${baseUrl}/blog/${slug}`,
-      lastModified: p.publishedAt ? new Date(p.publishedAt) : new Date(),
+      lastModified: new Date(p._updatedAt || p.publishedAt || Date.now()),
       changeFrequency: (pillar ? "weekly" : "monthly") as "weekly" | "monthly",
       priority: pillar ? 0.9 : 0.6,
     };
@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: `${baseUrl}/`, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/ve-toi`, lastModified: new Date("2026-12-05"), changeFrequency: "monthly", priority: 0.95 },
     { url: `${baseUrl}/ecom-foundation`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/courses`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/resources`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.88 },

@@ -12,7 +12,7 @@ type Submenu = { label: string; desc?: string; href: string; badge?: string; sec
 type NavLink = { label: string; href: string; submenu?: Submenu[]; submenuIcon?: IconName; viewAllText?: string };
 
 const links: NavLink[] = [
-  { label: "Về tôi", href: "/#about" },
+  { label: "Về tôi", href: "/ve-toi" },
   { label: "Case Study", href: "/#casestudies" },
   {
     label: "Khoá học",

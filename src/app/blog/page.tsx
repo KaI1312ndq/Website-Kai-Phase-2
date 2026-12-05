@@ -99,14 +99,14 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
     name: "Blog & Insights - Nguyễn Đức Quảng",
     url: `${SITE_URL}/blog`,
     inLanguage: "vi-VN",
-    publisher: { "@type": "Person", name: "Nguyễn Đức Quảng", url: SITE_URL },
+    publisher: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE_URL },
     description: "Góc nhìn thực tế về Ecommerce, Performance Marketing và Leadership.",
     blogPost: posts.slice(0, 10).map((p: any) => ({
       "@type": "BlogPosting",
       headline: p.title,
       url: `${SITE_URL}/blog/${p.slug.current}`,
       datePublished: p.publishedAt,
-      author: { "@type": "Person", name: "Nguyễn Đức Quảng" },
+      author: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng" },
     })),
   };
 

@@ -196,6 +196,9 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
               </Reveal>
 
               <h1 className="t-display tracking-tight mb-6 text-white">
+                <span className="block text-[1.05rem] md:text-[1.25rem] font-semibold tracking-normal mb-4" style={{ color: "var(--st-72)" }}>
+                  Nguyễn Đức Quảng <span style={{ color: "var(--st-50)" }}>(Quảng UpBase)</span>
+                </span>
                 <RevealText instant text="Build teams." className="block" />
                 <RevealText instant text="Scale brands." className="block" />
                 <span className="block">
@@ -409,7 +412,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                 <p className="t-body mb-8 max-w-[480px]">
                   Tại <strong className="text-white">UpBase</strong>, quản lý team 12 người phụ trách 60+ dự án trên TikTok Shop, Shopee, Meta, Google với ngân sách <strong className="text-white">10 tỷ VNĐ/tháng</strong>.
                 </p>
-                <Link href="/#contact" className="btn btn-ghost">
+                <Link href="/ve-toi" className="btn btn-ghost">
                   Tìm hiểu thêm về tôi
                 </Link>
               </Reveal>

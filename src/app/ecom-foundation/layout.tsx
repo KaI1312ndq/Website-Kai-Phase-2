@@ -30,6 +30,7 @@ const courseLd = {
   inLanguage: "vi-VN",
   provider: {
     "@type": "Person",
+    "@id": `${SITE_URL}/#person`,
     name: "Nguyễn Đức Quảng",
     url: SITE_URL,
   },
@@ -49,13 +50,9 @@ const courseLd = {
         address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressRegion: "Thanh Xuân", addressCountry: "VN" },
       },
       courseWorkload: "PT36H",
-      courseSchedule: {
-        "@type": "Schedule",
-        repeatFrequency: "P3D5H",
-        startDate: "2026-07-01",
-      },
       instructor: {
         "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
         name: "Nguyễn Đức Quảng",
         jobTitle: "Digital Marketing Manager",
       },
@@ -83,7 +80,6 @@ const courseLd = {
     priceCurrency: "VND",
     availability: "https://schema.org/InStock",
     url: `${SITE_URL}/ecom-foundation#apply`,
-    validFrom: "2026-05-09",
   },
 };
 

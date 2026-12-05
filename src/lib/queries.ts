@@ -9,7 +9,7 @@ export async function getSettings() {
 export async function getPosts(limit = 10) {
   return client.fetch(`
     *[_type == "post"] | order(publishedAt desc) [0...$limit] {
-      _id, title, slug, excerpt, coverImage, category, readTime, publishedAt, featured
+      _id, _updatedAt, title, slug, excerpt, coverImage, category, readTime, publishedAt, featured
     }
   `, { limit });
 }

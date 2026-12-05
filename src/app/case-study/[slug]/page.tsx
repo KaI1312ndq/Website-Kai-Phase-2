@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description,
+    alternates: { canonical: `/case-study/${slug}` },
     openGraph: {
       type: "article",
       title,

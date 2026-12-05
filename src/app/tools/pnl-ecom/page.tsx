@@ -87,7 +87,7 @@ export default function PnLEcomPage() {
     url: pageUrl,
     inLanguage: "vi-VN",
     isAccessibleForFree: true,
-    creator: { "@type": "Person", name: "Nguyễn Đức Quảng", url: baseUrl },
+    creator: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: baseUrl },
     offers: { "@type": "Offer", price: 0, priceCurrency: "VND" },
     featureList: [
       "Tính P&L 5 tầng: Net Revenue  Gross  Contribution  Marketing  EBITDA",

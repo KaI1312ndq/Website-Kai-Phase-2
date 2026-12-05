@@ -14,6 +14,7 @@ import PageTransition from "@/components/PageTransition";
 import { CartProvider } from "@/components/cart/CartContext";
 import CartDrawer from "@/components/cart/CartDrawer";
 import AdminFAB from "@/components/AdminFAB";
+import { SITE_URL, PERSON_NAME, PERSON_EMAIL, PERSON_PHONE, PERSON_SAME_AS, personLd, personRef, websiteLd } from "@/lib/site-identity";
 
 // Clerk - use official dark baseTheme + site-palette overrides for proper contrast
 const clerkAppearance = {
@@ -92,36 +93,32 @@ const beVietnam = Be_Vietnam_Pro({
   preload: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Nguyễn Đức Quảng - Ecom Growth Expert",
+    default: "Nguyễn Đức Quảng (Quảng UpBase) - Ecom Growth & Digital Marketing",
     template: "%s - Nguyễn Đức Quảng",
   },
   description:
-    "Digital Marketing Manager, Team Builder & Ecom Strategist. Giúp thương hiệu tăng trưởng bền vững trên TikTok Shop, Shopee, Meta và các nền tảng Ecommerce.",
+    "Nguyễn Đức Quảng (Đức Quảng, Quảng UpBase) - Digital Marketing Manager tại UpBase. Chia sẻ thực chiến TikTok Shop, Shopee, Meta, khoá học Ecom và công cụ miễn phí cho marketer.",
   keywords: [
+    "nguyễn đức quảng", "đức quảng", "quảng upbase", "nguyen duc quang", "kai",
     "ecommerce", "digital marketing", "tiktok shop", "shopee", "performance marketing",
-    "ecom mentor", "khoá học ecom", "foundation ecommerce", "nguyễn đức quảng",
-    "tính phí sàn", "phí sàn tiktok", "phí sàn shopee",
+    "khoá học ecom", "foundation ecommerce", "tính phí sàn",
   ],
-  authors: [{ name: "Nguyễn Đức Quảng", url: SITE_URL }],
-  creator: "Nguyễn Đức Quảng",
-  publisher: "Nguyễn Đức Quảng",
-  alternates: { canonical: "/" },
+  authors: [{ name: PERSON_NAME, url: `${SITE_URL}/ve-toi` }],
+  creator: PERSON_NAME,
+  publisher: PERSON_NAME,
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: "Nguyễn Đức Quảng",
-    url: SITE_URL,
-    title: "Nguyễn Đức Quảng - Ecom Growth Expert",
-    description: "Digital Marketing Manager, Team Builder & Ecom Strategist.",
+    title: "Nguyễn Đức Quảng (Quảng UpBase) - Ecom Growth & Digital Marketing",
+    description: "Digital Marketing Manager tại UpBase. Thực chiến TikTok Shop, Shopee, Meta; khoá học và công cụ cho marketer.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nguyễn Đức Quảng - Ecom Growth Expert",
+    title: "Nguyễn Đức Quảng (Quảng UpBase)",
     description: "Marketer · Leader · Mentor.",
   },
   robots: {
@@ -143,74 +140,21 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const personLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Nguyễn Đức Quảng",
-  alternateName: "Kai",
-  url: SITE_URL,
-  image: `${SITE_URL}/kai-photo.webp`,
-  jobTitle: "Digital Marketing Manager",
-  worksFor: { "@type": "Organization", name: "UpBase Vietnam" },
-  knowsAbout: [
-    "Ecommerce", "Performance Marketing", "TikTok Shop", "Shopee", "Meta Ads", "Google Ads",
-    "Team Building", "Ecommerce Strategy", "Marketplace Management",
-    "ROAS Optimization", "P&L Analysis", "Live Commerce", "Brand Building",
-    "Digital Marketing Vietnam", "Growth Marketing", "Affiliate Marketing",
-    "MBTI", "Leadership Development", "Career Coaching",
-  ],
-  knowsLanguage: [
-    { "@type": "Language", name: "Vietnamese", alternateName: "vi" },
-    { "@type": "Language", name: "English", alternateName: "en" },
-  ],
-  award: [
-    "TikTok Awards 2024 - Best Commerce Campaign Gold",
-  ],
-  alumniOf: { "@type": "EducationalOrganization", name: "Marketing/Ecom Vietnam" },
-  hasOccupation: {
-    "@type": "Occupation",
-    name: "Digital Marketing Manager / Ecom Growth Expert",
-    occupationLocation: { "@type": "City", name: "Hà Nội" },
-    skills: "Performance Marketing, P&L gian hàng, Team Building, TikTok Shop, Shopee Mall",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/duc-quang-nguyen-b7495223a/",
-    "https://www.nguyenducquang.website",
-  ],
-  email: "qforwork13@gmail.com",
-  telephone: "+84868464658",
-  address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressCountry: "VN" },
-};
-
-const websiteLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Nguyễn Đức Quảng",
-  url: SITE_URL,
-  inLanguage: "vi-VN",
-  publisher: { "@type": "Person", name: "Nguyễn Đức Quảng" },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/blog?q={search_term_string}` },
-    "query-input": "required name=search_term_string",
-  },
-};
-
 const organizationLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Nguyễn Đức Quảng - Ecom Growth Expert",
+  "@id": `${SITE_URL}/#service`,
+  name: "Nguyễn Đức Quảng - Đào tạo & tư vấn Ecommerce",
   url: SITE_URL,
   logo: `${SITE_URL}/icon.png`,
   image: `${SITE_URL}/kai-photo.webp`,
-  founder: { "@type": "Person", name: "Nguyễn Đức Quảng" },
-  email: "qforwork13@gmail.com",
-  telephone: "+84868464658",
-  priceRange: "999.000đ - 5.000.000đ",
-  address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressRegion: "Thanh Xuân", addressCountry: "VN" },
+  founder: personRef,
+  email: PERSON_EMAIL,
+  telephone: PERSON_PHONE,
+  address: { "@type": "PostalAddress", addressLocality: "Hà Nội", addressCountry: "VN" },
   areaServed: { "@type": "Country", name: "Vietnam" },
-  serviceType: ["Ecommerce Consulting", "Digital Marketing Training", "Team Building", "Performance Marketing"],
-  sameAs: ["https://www.linkedin.com/in/duc-quang-nguyen-b7495223a/"],
+  serviceType: ["Ecommerce Training", "Digital Marketing Training", "Ecommerce Consulting"],
+  sameAs: PERSON_SAME_AS,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -222,7 +166,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://api.web3forms.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
 
         {/* Site-wide structured data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />

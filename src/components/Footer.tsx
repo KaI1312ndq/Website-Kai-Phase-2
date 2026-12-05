@@ -39,7 +39,7 @@ export default function Footer() {
           <h4 className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] mb-4" style={{ color: "var(--st-45)" }}>Khám phá</h4>
           <ul className="flex flex-col gap-2.5">
             {[
-              { label: "Về tôi", href: "/#about" },
+              { label: "Về tôi", href: "/ve-toi" },
               { label: "Chuyên môn", href: "/#expertise" },
               { label: "Hành trình", href: "/#timeline" },
               { label: "Case Studies", href: "/#casestudies" },

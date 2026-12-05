@@ -188,7 +188,7 @@ export default function CoursesPage() {
         "@type": "Course",
         name: c.title,
         description: c.subtitle,
-        provider: { "@type": "Person", name: "Nguyễn Đức Quảng", url: SITE_URL },
+        provider: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE_URL },
         url: c.href.startsWith("/") ? `${SITE_URL}${c.href}` : c.href,
       },
     })),

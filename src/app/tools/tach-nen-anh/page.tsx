@@ -73,7 +73,7 @@ const appLd = {
   inLanguage: "vi-VN",
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: 0, priceCurrency: "VND" },
-  creator: { "@type": "Person", name: "Nguyễn Đức Quảng", url: SITE },
+  creator: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE },
   featureList: [
     "Tách nền ảnh AI miễn phí 10 ảnh/ngày",
     "Xử lý 100% trên trình duyệt - ảnh không upload",

@@ -65,8 +65,8 @@ export default async function SalaryRolePage({ params }: { params: Promise<{ slu
     headline: `Lương ${role.name} tại Việt Nam 2026`,
     description: role.description,
     inLanguage: "vi-VN",
-    author: { "@type": "Person", name: "Nguyễn Đức Quảng", url: SITE_URL },
-    publisher: { "@type": "Person", name: "Nguyễn Đức Quảng" },
+    author: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE_URL },
+    publisher: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng" },
     datePublished: "2026-01-01",
     dateModified: new Date().toISOString().slice(0, 10),
   };

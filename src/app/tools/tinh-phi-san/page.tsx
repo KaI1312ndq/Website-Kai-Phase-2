@@ -91,7 +91,7 @@ export default function Page() {
     url: pageUrl,
     inLanguage: "vi-VN",
     isAccessibleForFree: true,
-    creator: { "@type": "Person", name: "Nguyễn Đức Quảng", url: baseUrl },
+    creator: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: baseUrl },
     offers: { "@type": "Offer", price: 0, priceCurrency: "VND" },
     featureList: [
       "Tính phí hoa hồng nền tảng theo bảng 2026",

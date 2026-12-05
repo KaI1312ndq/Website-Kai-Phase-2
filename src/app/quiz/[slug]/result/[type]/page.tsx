@@ -77,8 +77,8 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
     description: archetype.description[0],
     url: pageUrl,
     inLanguage: "vi-VN",
-    author: { "@type": "Person", name: "Nguyễn Đức Quảng", url: SITE_URL },
-    publisher: { "@type": "Person", name: "Nguyễn Đức Quảng" },
+    author: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE_URL },
+    publisher: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng" },
   };
 
   const breadcrumbLd = {
