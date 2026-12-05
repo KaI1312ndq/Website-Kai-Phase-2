@@ -235,7 +235,7 @@ export default function Page() {
                 <details key={i} className="group rounded-xl p-5" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
                   <summary className="cursor-pointer font-semibold text-white text-[0.95rem] flex items-center justify-between">
                     {f.q}
-                    <span className="ml-3 text-[0.7rem]" style={{ color: "var(--st-45)" }}>▾</span>
+                    <span className="ml-3 flex-shrink-0 transition-transform group-open:rotate-180" style={{ color: "var(--st-45)" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg></span>
                   </summary>
                   <div className="mt-3 text-[0.88rem] leading-[1.7]" style={{ color: "var(--ink-mute)" }}>{f.a}</div>
                 </details>

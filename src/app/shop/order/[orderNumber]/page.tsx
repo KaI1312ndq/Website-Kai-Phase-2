@@ -44,7 +44,8 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
           ]} />
           <div className="relative max-w-[920px] mx-auto px-6 md:px-10 pt-28 pb-10 md:pt-32 md:pb-12">
             <Link href="/shop" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium mb-4" style={{ color: "var(--ink-mute)" }}>
-              ← Shop
+              <Icon name="arrow-left" size={14} />
+              Shop
             </Link>
             <div className="section-tag">Đơn hàng · {order.orderNumber}</div>
             <h1 className="t-h1 leading-[1.1] text-white max-w-[820px] mb-3">
@@ -65,7 +66,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                   ? `File đã được gửi vào ${order.customer.email}. Kiểm tra hộp thư + spam.`
                   : isPaid
                     ? "Đợi 1-2 phút mình gửi file vào email của bạn."
-                    : "Mở ứng dụng ngân hàng  quét QR  tiền tự nhập kèm mã đơn  xong."}
+                    : "Mở ứng dụng ngân hàng -> quét QR -> tiền tự nhập kèm mã đơn -> xong."}
             </p>
           </div>
         </section>
@@ -119,7 +120,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
               <div className="rounded-2xl p-6 md:p-7 mb-6" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
                 <h2 className="text-[1.1rem] font-bold text-white mb-1">Quét QR - auto-fill số tiền + mã đơn</h2>
                 <p className="text-[0.85rem] mb-5" style={{ color: "var(--ink-mute)" }}>
-                  Mở app ngân hàng bất kỳ  quét QR  kiểm tra  ấn chuyển. Mã đơn sẽ tự nhập vào nội dung.
+                  Mở app ngân hàng bất kỳ -&gt; quét QR -&gt; kiểm tra -&gt; ấn chuyển. Mã đơn sẽ tự nhập vào nội dung.
                 </p>
 
                 <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
@@ -155,7 +156,7 @@ export default async function OrderStatusPage({ params }: { params: Promise<{ or
                 <Step n={1} done={isPaid} text="Bạn chuyển khoản (1-2 phút)" />
                 <Step n={2} done={isPaid} active={!isPaid} text={isPaid ? "Đã nhận tiền" : "Đợi mình nhận tiền (thường <1 giờ giờ hành chính)"} />
                 <Step n={3} done={isDelivered} active={isPaid && !isDelivered} text={isDelivered ? `File đã gửi vào ${order.customer.email}` : `Mình gửi file vào email ${order.customer.email}`} />
-                <Step n={4} done={isDelivered} text="Bạn click link trong email  tải file về" />
+                <Step n={4} done={isDelivered} text="Bạn click link trong email -> tải file về" />
               </div>
             </div>
 
@@ -194,7 +195,7 @@ function Detail({ label, value, copy, highlight }: { label: string; value: strin
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="text-[0.78rem]" style={{ color: "var(--st-55)" }}>{label}</span>
-      <span className="text-[0.92rem] font-mono font-bold" style={{ color: highlight ? "#7da9ff" : "white" }}>{value}</span>
+      <span className="text-[0.92rem] font-mono font-bold" style={{ color: highlight ? "#7da9ff" : "var(--ink)" }}>{value}</span>
     </div>
   );
 }
@@ -206,7 +207,7 @@ function Step({ n, done, active, text }: { n: number; done?: boolean; active?: b
       <span className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[0.78rem] font-bold" style={{ background: done ? color : "var(--st-06)", color: done ? "#0a1438" : color, border: !done ? `1px solid ${color}` : "none" }}>
         {done ? <Icon name="check" size={12} strokeWidth={3} /> : n}
       </span>
-      <span className="text-[0.92rem]" style={{ color: done ? "var(--st-85)" : active ? "white" : "var(--st-50)", fontWeight: active ? 600 : 400 }}>
+      <span className="text-[0.92rem]" style={{ color: done ? "var(--st-85)" : active ? "var(--ink)" : "var(--st-50)", fontWeight: active ? 600 : 400 }}>
         {text}
       </span>
     </div>

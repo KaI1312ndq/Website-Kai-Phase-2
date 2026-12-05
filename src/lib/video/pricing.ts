@@ -57,7 +57,7 @@ export function computeTokensForTopup(amountVnd: number): {
  * Total: ~27.500đ với lip-sync, ~15.000đ B-roll only
  *
  * Pro tier dùng Kling 3.0 Pro ($0.058/s) = ~2x cost.
- * Eco tier = Kling Std nhưng slow queue → bán rẻ hơn Std.
+ * Eco tier = Kling Std nhưng slow queue -> bán rẻ hơn Std.
  *
  * Target margin: 30-40% (sau khi gỡ free credit).
  */
@@ -88,10 +88,10 @@ export function getVideoTokenCost(tier: VideoTier, duration: VideoDuration): num
 /**
  * Cost to regenerate a single scene (5s clip).
  *
- * Std (Kling 3.0 Std, 5s):   5 × 725đ = 3.625đ → sell 5 token (margin 28%)
- * Std + lip-sync (Hedra):    3.625đ + 2.500đ = 6.125đ → sell 8 token (margin 24%)
- * Pro (Kling 3.0 Pro, 5s):   5 × 1.450đ = 7.250đ → sell 10 token (margin 28%)
- * Pro + lip-sync:            7.250đ + 2.500đ = 9.750đ → sell 13 token (margin 25%)
+ * Std (Kling 3.0 Std, 5s):   5 × 725đ = 3.625đ -> sell 5 token (margin 28%)
+ * Std + lip-sync (Hedra):    3.625đ + 2.500đ = 6.125đ -> sell 8 token (margin 24%)
+ * Pro (Kling 3.0 Pro, 5s):   5 × 1.450đ = 7.250đ -> sell 10 token (margin 28%)
+ * Pro + lip-sync:            7.250đ + 2.500đ = 9.750đ -> sell 13 token (margin 25%)
  */
 export const SCENE_REGEN_COST: Record<VideoTier, { standard: number; lipsync: number }> = {
   eco:      { standard: 5,  lipsync: 8  },

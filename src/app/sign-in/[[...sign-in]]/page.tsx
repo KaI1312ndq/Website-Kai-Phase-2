@@ -3,6 +3,7 @@ import { SignIn } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Đăng nhập",
@@ -34,15 +35,15 @@ export default function SignInPage() {
                 </p>
                 <ul className="flex flex-col gap-2 text-[0.92rem] max-w-[420px] mx-auto lg:mx-0" style={{ color: "var(--ink-soft)" }}>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Xem lịch sử đơn + tải lại file mãi mãi (không hết hạn 30 ngày)</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Giỏ hàng sync giữa điện thoại + máy tính</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Lưu kết quả quiz MBTI / Career để xem lại</span>
                   </li>
                 </ul>

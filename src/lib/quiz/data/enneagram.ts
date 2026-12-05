@@ -200,7 +200,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Cầu toàn. Driver chính: bạn muốn đúng + tốt + có nguyên tắc. Bạn có internal critic mạnh, luôn tự đánh giá khắt khe và làm việc theo tiêu chuẩn cao.",
       "Core fear: Bị thấy 'sai' hoặc 'không có đạo đức'. Core desire: Sống đúng, có tích đạo đức.",
-      "Khi healthy (integration → Type 7): Bạn relax, accept imperfection, enjoy moment. Khi stressed (disintegration → Type 4): Bạn moody, self-critical extreme, withdraw.",
+      "Khi healthy (integration -> Type 7): Bạn relax, accept imperfection, enjoy moment. Khi stressed (disintegration -> Type 4): Bạn moody, self-critical extreme, withdraw.",
     ],
     strengths: ["Đạo đức cao", "Reliable", "High standards", "Self-discipline", "Improvement-oriented"],
     weaknesses: ["Self-criticism quá mức", "Inflexible", "Judgmental với người khác", "Workaholic", "Khó relax"],
@@ -220,7 +220,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Quan tâm. Driver: bạn muốn được love + appreciated qua việc giúp đỡ người khác. Bạn intuitive với nhu cầu của người, tự nguyện làm rất nhiều.",
       "Core fear: Bị unwanted, không được yêu. Core desire: Cảm thấy được love + needed.",
-      "Khi healthy (→ Type 4): Tự care bản thân, có identity riêng, không phụ thuộc giúp đỡ. Khi stressed (→ Type 8): Tức giận, demanding, manipulative.",
+      "Khi healthy (-> Type 4): Tự care bản thân, có identity riêng, không phụ thuộc giúp đỡ. Khi stressed (-> Type 8): Tức giận, demanding, manipulative.",
     ],
     strengths: ["Empathy cao", "Caring + supportive", "Anticipate needs", "Build deep relationships", "Generous"],
     weaknesses: ["Suppress own needs", "Resentful khi không được appreciate", "Boundary kém", "Co-dependent risk", "Manipulate qua giúp đỡ"],
@@ -240,7 +240,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Thành đạt. Driver: bạn muốn thành công, được công nhận, được nhìn nhận có giá trị. Bạn adaptable, image-conscious, target-driven.",
       "Core fear: Trở nên worthless. Core desire: Có giá trị + được công nhận.",
-      "Khi healthy (→ Type 6): Bạn authentic, làm vì mục đích lớn hơn personal success. Khi stressed (→ Type 9): Burnout, disengaged, mất motivation.",
+      "Khi healthy (-> Type 6): Bạn authentic, làm vì mục đích lớn hơn personal success. Khi stressed (-> Type 9): Burnout, disengaged, mất motivation.",
     ],
     strengths: ["Driven + ambitious", "Adaptable", "Image-aware", "Charismatic", "Goal-oriented"],
     weaknesses: ["Workaholic", "Có thể fake/superficial", "Compete instead of cooperate", "Avoid feeling", "Identity tied to achievement"],
@@ -260,7 +260,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Lãng mạn. Driver: bạn muốn unique, expressive, có identity riêng biệt. Bạn deeply emotional, có gu thẩm mỹ, hay melancholic.",
       "Core fear: Bị insignificant, không có identity riêng. Core desire: Identity authentic + unique.",
-      "Khi healthy (→ Type 1): Đặt cảm xúc vào purpose, productive output. Khi stressed (→ Type 2): Người chiều, attention-seeking, dependent.",
+      "Khi healthy (-> Type 1): Đặt cảm xúc vào purpose, productive output. Khi stressed (-> Type 2): Người chiều, attention-seeking, dependent.",
     ],
     strengths: ["Sáng tạo", "Authentic + deep emotion", "Aesthetic sensibility", "Empathy với suffering", "Self-aware"],
     weaknesses: ["Moody + melancholic", "Self-absorbed", "Envy với người khác", "Dramatic", "Withdraw khi feel misunderstood"],
@@ -280,7 +280,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Quan sát. Driver: bạn muốn hiểu thế giới, tiết kiệm năng lượng, có expertise sâu trong field bạn chọn.",
       "Core fear: Bị overwhelm, vắt kiệt năng lượng. Core desire: Competent + knowledgeable.",
-      "Khi healthy (→ Type 8): Confident, take action, share knowledge. Khi stressed (→ Type 7): Distracted, scattered, escape via fantasy.",
+      "Khi healthy (-> Type 8): Confident, take action, share knowledge. Khi stressed (-> Type 7): Distracted, scattered, escape via fantasy.",
     ],
     strengths: ["Deep thinking", "Independent", "Knowledgeable", "Calm under pressure", "Pattern recognition"],
     weaknesses: ["Isolated", "Avoid emotion", "Stingy với time/energy", "Detached", "Khó action sau khi đã hiểu"],
@@ -300,7 +300,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Trung thành. Driver: bạn muốn an toàn, predictable, có support system trustworthy. Bạn vigilant với risk, loyal với tribe.",
       "Core fear: Bị abandoned, bị mất support. Core desire: Security + support.",
-      "Khi healthy (→ Type 9): Trust intuition, calm, decisive. Khi stressed (→ Type 3): Workaholic to prove worth, image-conscious.",
+      "Khi healthy (-> Type 9): Trust intuition, calm, decisive. Khi stressed (-> Type 3): Workaholic to prove worth, image-conscious.",
     ],
     strengths: ["Loyal + dependable", "Vigilant với risk", "Hardworking", "Team player", "Practical"],
     weaknesses: ["Anxiety + worry", "Indecisive", "Khó trust", "Pessimistic", "Authority issue (over-comply hoặc rebel)"],
@@ -320,7 +320,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Khám phá. Driver: bạn muốn enjoy life, tránh boredom + pain, có nhiều options open. Bạn optimistic, energetic, ham học.",
       "Core fear: Bị trap trong pain, missing out. Core desire: Freedom + happiness.",
-      "Khi healthy (→ Type 5): Focus deep, mature, accept pain là part of life. Khi stressed (→ Type 1): Perfectionist + critical về bản thân và người khác.",
+      "Khi healthy (-> Type 5): Focus deep, mature, accept pain là part of life. Khi stressed (-> Type 1): Perfectionist + critical về bản thân và người khác.",
     ],
     strengths: ["Optimistic + energetic", "Multitasker", "Quick learner", "Charismatic", "Resilient"],
     weaknesses: ["Avoid pain (khó deep work)", "Scatter focus", "Hedonistic risk", "Khó commit", "Impatient"],
@@ -340,7 +340,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Mạnh mẽ. Driver: bạn muốn kiểm soát môi trường + protect tribe. Bạn assertive, decisive, không sợ confrontation.",
       "Core fear: Bị control bởi người khác, bị harm. Core desire: Self-reliance + protect được người mình care.",
-      "Khi healthy (→ Type 2): Use power để protect + uplift người khác. Khi stressed (→ Type 5): Withdraw, paranoid, isolated.",
+      "Khi healthy (-> Type 2): Use power để protect + uplift người khác. Khi stressed (-> Type 5): Withdraw, paranoid, isolated.",
     ],
     strengths: ["Confident", "Protective", "Decisive", "Strong leader", "Justice-oriented"],
     weaknesses: ["Intimidating", "Khó vulnerability", "Confrontational", "Control issue", "Bury soft emotion"],
@@ -360,7 +360,7 @@ export const ENNEAGRAM_ARCHETYPES: QuizArchetype[] = [
     description: [
       "Bạn là Người Hoà bình. Driver: bạn muốn harmony, avoid conflict, maintain inner peace. Bạn easy-going, accepting, supportive.",
       "Core fear: Bị conflict, bị loss + separation. Core desire: Inner peace + harmony external.",
-      "Khi healthy (→ Type 3): Engaged, productive, có purpose. Khi stressed (→ Type 6): Worried, suspicious, anxious.",
+      "Khi healthy (-> Type 3): Engaged, productive, có purpose. Khi stressed (-> Type 6): Worried, suspicious, anxious.",
     ],
     strengths: ["Easy-going", "Accepting", "Diplomatic", "Patient", "Stabilizing presence"],
     weaknesses: ["Procrastinate", "Avoid conflict (vấn đề tích tụ)", "Stubborn passively", "Khó self-priority", "Disengage when overwhelmed"],

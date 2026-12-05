@@ -109,7 +109,8 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
           <div className="relative max-w-[1100px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
             <div className="mb-5">
               <Link href={`/quiz/${slug}`} className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← {quiz.name}
+                <Icon name="arrow-left" size={14} />
+                {quiz.name}
               </Link>
             </div>
 
@@ -169,7 +170,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
                     <ul className="flex flex-col gap-2 list-none">
                       {archetype.strengths.map((s) => (
                         <li key={s} className="text-[0.9rem] flex items-start gap-2" style={{ color: "var(--st-90)" }}>
-                          <span style={{ color: "#5fffaa" }}>•</span>
+                          <Icon name="dot" size={14} color="#5fffaa" className="flex-shrink-0 mt-1" />
                           <span>{s}</span>
                         </li>
                       ))}
@@ -183,7 +184,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
                     <ul className="flex flex-col gap-2 list-none">
                       {archetype.weaknesses.map((s) => (
                         <li key={s} className="text-[0.9rem] flex items-start gap-2" style={{ color: "var(--st-90)" }}>
-                          <span style={{ color: "#ffd479" }}>•</span>
+                          <Icon name="dot" size={14} color="#ffd479" className="flex-shrink-0 mt-1" />
                           <span>{s}</span>
                         </li>
                       ))}
@@ -229,7 +230,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
                         </div>
                       </div>
                       <p className="text-[0.92rem] leading-[1.65] mb-5" style={{ color: "var(--ink-soft)" }}>
-                        Xem chi tiết lương theo 7 level (Fresher → Director), top company tuyển dụng, kỹ năng cần học để leo từ Junior lên Senior.
+                        Xem chi tiết lương theo 7 level (Fresher -&gt; Director), top company tuyển dụng, kỹ năng cần học để leo từ Junior lên Senior.
                       </p>
                       <Link href={`/luong/${role.slug}`} className="btn btn-primary">
                         Xem chi tiết lương {role.label.split(" (")[0]}
@@ -267,7 +268,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ slu
                         Khoe {archetype.name} của bạn cho bạn bè
                       </h3>
                     </div>
-                    <span className="text-[2rem]" aria-hidden>✨</span>
+                    <Icon name="sparkles" size={32} color="#ffd479" />
                   </div>
                   <p className="text-[0.88rem] mb-5" style={{ color: "var(--ink-soft)" }}>
                     Link share kèm preview card cá nhân hóa - tag bạn bè thử test cùng nhé!

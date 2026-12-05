@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Luật thuế TNCN 2026 khác gì 2025?",
-    a: "2 thay đổi lớn: (1) Số bậc giảm từ 7 xuống 5 (nới rộng bậc thấp + bỏ bậc 15%/25%), (2) Giảm trừ gia cảnh tăng 41% - bản thân 11.000.000  15.500.000, người phụ thuộc 4.400.000  6.200.000/tháng. Áp dụng cho thu nhập từ 1/1/2026 theo Nghị quyết 110/2025/UBTVQH15.",
+    a: "2 thay đổi lớn: (1) Số bậc giảm từ 7 xuống 5 (nới rộng bậc thấp + bỏ bậc 15%/25%), (2) Giảm trừ gia cảnh tăng 41% - bản thân 11.000.000 -> 15.500.000, người phụ thuộc 4.400.000 -> 6.200.000/tháng. Áp dụng cho thu nhập từ 1/1/2026 theo Nghị quyết 110/2025/UBTVQH15.",
   },
   {
     q: "Người phụ thuộc là ai?",
@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Thưởng Tết có bị tính thuế không?",
-    a: "Có. Thưởng Tết tính vào thu nhập tháng nhận thưởng (thường tháng 12 hoặc tháng 1)  đẩy thu nhập tháng đó lên cao có thể rơi vào bậc thuế cao hơn. Tool này tính cho lương đều mỗi tháng - nếu có thưởng lớn, bạn nên tính riêng tháng có thưởng.",
+    a: "Có. Thưởng Tết tính vào thu nhập tháng nhận thưởng (thường tháng 12 hoặc tháng 1) -> đẩy thu nhập tháng đó lên cao có thể rơi vào bậc thuế cao hơn. Tool này tính cho lương đều mỗi tháng - nếu có thưởng lớn, bạn nên tính riêng tháng có thưởng.",
   },
   {
     q: "Tôi có 2 nguồn thu nhập (lương + freelance), tính sao?",
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "Lương bao nhiêu thì không phải đóng thuế?",
-    a: "2026 mới: lương Gross ≤ 17.318.000 (nếu đóng BHXH) HOẶC ≤ 15.500.000 (không BHXH) + 0 người phụ thuộc  không thuế. Mỗi người phụ thuộc nâng ngưỡng thêm 6.200.000. 2025 cũ: tương đương ngưỡng 12.291.000 (có BH) hoặc 11.000.000 (không BH).",
+    a: "2026 mới: lương Gross ≤ 17.318.000 (nếu đóng BHXH) HOẶC ≤ 15.500.000 (không BHXH) + 0 người phụ thuộc -> không thuế. Mỗi người phụ thuộc nâng ngưỡng thêm 6.200.000. 2025 cũ: tương đương ngưỡng 12.291.000 (có BH) hoặc 11.000.000 (không BH).",
   },
   {
     q: "Tool có chính xác không?",
@@ -114,7 +114,7 @@ export default function TaxCalcPage() {
               Tính thuế TNCN 2026 - <span className="grad-text">so sánh với luật 2025 cũ</span>
             </h1>
             <p className="t-body-lg max-w-[700px] mb-6" style={{ color: "var(--ink-soft)" }}>
-              Nhập lương Gross/tháng  tự ra <strong className="text-white">2 kết quả song song</strong>: thuế bạn đóng theo luật 2025 vs 2026 mới (Nghị quyết 110/2025/UBTVQH15). Tự cộng BHXH 10.5% + giảm trừ gia cảnh + áp biểu lũy tiến. Tính lương Net thực nhận trong 3 giây.
+              Nhập lương Gross/tháng -&gt; tự ra <strong className="text-white">2 kết quả song song</strong>: thuế bạn đóng theo luật 2025 vs 2026 mới (Nghị quyết 110/2025/UBTVQH15). Tự cộng BHXH 10.5% + giảm trừ gia cảnh + áp biểu lũy tiến. Tính lương Net thực nhận trong 3 giây.
             </p>
             <div className="flex flex-wrap gap-3 text-[0.82rem]" style={{ color: "var(--ink-mute)" }}>
               <span className="flex items-center gap-1.5"><Icon name="check" size={12} color="#5fffaa" strokeWidth={3} /> 5 bậc thuế mới 2026</span>
@@ -157,11 +157,11 @@ export default function TaxCalcPage() {
                     </thead>
                     <tbody style={{ color: "var(--st-85)" }}>
                       <tr><td className="py-1">Đến 5.000.000</td><td className="text-right tabular-nums">5%</td></tr>
-                      <tr><td className="py-1">5.000.000 – 10.000.000</td><td className="text-right tabular-nums">10%</td></tr>
-                      <tr><td className="py-1">10.000.000 – 18.000.000</td><td className="text-right tabular-nums">15%</td></tr>
-                      <tr><td className="py-1">18.000.000 – 32.000.000</td><td className="text-right tabular-nums">20%</td></tr>
-                      <tr><td className="py-1">32.000.000 – 52.000.000</td><td className="text-right tabular-nums">25%</td></tr>
-                      <tr><td className="py-1">52.000.000 – 80.000.000</td><td className="text-right tabular-nums">30%</td></tr>
+                      <tr><td className="py-1">5.000.000 - 10.000.000</td><td className="text-right tabular-nums">10%</td></tr>
+                      <tr><td className="py-1">10.000.000 - 18.000.000</td><td className="text-right tabular-nums">15%</td></tr>
+                      <tr><td className="py-1">18.000.000 - 32.000.000</td><td className="text-right tabular-nums">20%</td></tr>
+                      <tr><td className="py-1">32.000.000 - 52.000.000</td><td className="text-right tabular-nums">25%</td></tr>
+                      <tr><td className="py-1">52.000.000 - 80.000.000</td><td className="text-right tabular-nums">30%</td></tr>
                       <tr><td className="py-1">Trên 80.000.000</td><td className="text-right tabular-nums">35%</td></tr>
                     </tbody>
                   </table>
@@ -184,9 +184,9 @@ export default function TaxCalcPage() {
                     </thead>
                     <tbody style={{ color: "var(--st-90)" }}>
                       <tr><td className="py-1">Đến 10.000.000</td><td className="text-right tabular-nums">5%</td></tr>
-                      <tr><td className="py-1">10.000.000 – 30.000.000</td><td className="text-right tabular-nums">10%</td></tr>
-                      <tr><td className="py-1">30.000.000 – 60.000.000</td><td className="text-right tabular-nums">20%</td></tr>
-                      <tr><td className="py-1">60.000.000 – 100.000.000</td><td className="text-right tabular-nums">30%</td></tr>
+                      <tr><td className="py-1">10.000.000 - 30.000.000</td><td className="text-right tabular-nums">10%</td></tr>
+                      <tr><td className="py-1">30.000.000 - 60.000.000</td><td className="text-right tabular-nums">20%</td></tr>
+                      <tr><td className="py-1">60.000.000 - 100.000.000</td><td className="text-right tabular-nums">30%</td></tr>
                       <tr><td className="py-1">Trên 100.000.000</td><td className="text-right tabular-nums">35%</td></tr>
                     </tbody>
                   </table>
@@ -206,9 +206,9 @@ export default function TaxCalcPage() {
                     "Trừ BHXH 8% + BHYT 1.5% + BHTN 1% = 10.5% (cap tại 46.800.000 cho BHXH + BHYT)",
                     "Trừ giảm trừ bản thân (11.000.000 cho 2025, 15.500.000 cho 2026)",
                     "Trừ giảm trừ người phụ thuộc × số người (4.400.000 hoặc 6.200.000/người)",
-                    "= Thu nhập tính thuế. Nếu ≤ 0  không phải đóng thuế",
+                    "= Thu nhập tính thuế. Nếu ≤ 0 -> không phải đóng thuế",
                     "Áp biểu thuế lũy tiến TỪNG PHẦN (không phải toàn phần). Mỗi bậc đóng theo riêng phần thuộc bậc đó",
-                    "Cộng dồn  Tổng thuế TNCN tháng",
+                    "Cộng dồn -> Tổng thuế TNCN tháng",
                     "Lương Net = Lương Gross − Bảo hiểm − Thuế TNCN",
                   ].map((step, i) => (
                     <li key={i} className="flex items-start gap-3 text-[0.9rem] leading-snug">

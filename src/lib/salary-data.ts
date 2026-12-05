@@ -102,7 +102,7 @@ const SALARY_ROLES: SalaryRole[] = [
       "Scale campaign winner + kill loser nhanh trong 48h",
     ],
     careerPath: [
-      { stage: "Intern → Fresher", years: "0-1 năm", salary: "4-14tr" },
+      { stage: "Intern -> Fresher", years: "0-1 năm", salary: "4-14tr" },
       { stage: "Junior Performance", years: "1-2 năm", salary: "14-20tr" },
       { stage: "Mid-level Performance", years: "2-4 năm", salary: "20-32tr" },
       { stage: "Senior Performance", years: "4-6 năm", salary: "32-50tr" },
@@ -217,7 +217,7 @@ const SALARY_ROLES: SalaryRole[] = [
       { stage: "Manager", years: "6+ năm", salary: "45-70tr" },
     ],
     faq: [
-      { q: "Facebook Ads còn đáng học không khi TikTok lên?", a: "Có. FB Ads vẫn chiếm 40-50% ngân sách digital VN. Brands sẽ luôn cần multi-platform. Học FB → dễ chuyển TikTok hơn ngược lại." },
+      { q: "Facebook Ads còn đáng học không khi TikTok lên?", a: "Có. FB Ads vẫn chiếm 40-50% ngân sách digital VN. Brands sẽ luôn cần multi-platform. Học FB -> dễ chuyển TikTok hơn ngược lại." },
       { q: "Meta certification có giá trị không?", a: "Có vai trò filter CV nhưng không quyết định lương. Quan trọng hơn là portfolio campaign + ROAS thực tế." },
     ],
     relatedSlugs: ["performance-marketer", "tiktok-shop-specialist", "google-ads-specialist", "growth-marketer"],
@@ -253,7 +253,7 @@ const SALARY_ROLES: SalaryRole[] = [
       { name: "TikTok Shop Seller Center", importance: "must" },
       { name: "Lazada + Tiki Seller", importance: "nice" },
       { name: "Excel/Sheets pivot + VLOOKUP", importance: "must" },
-      { name: "Hiểu P&L gian hàng (Revenue → Net)", importance: "must" },
+      { name: "Hiểu P&L gian hàng (Revenue -> Net)", importance: "must" },
       { name: "Voucher + Affiliate setup", importance: "must" },
     ],
     responsibilities: [
@@ -265,7 +265,7 @@ const SALARY_ROLES: SalaryRole[] = [
       "Optimize điểm sàn (Mall qualification, ranking)",
     ],
     careerPath: [
-      { stage: "Intern → Fresher", years: "0-1 năm", salary: "4-14tr" },
+      { stage: "Intern -> Fresher", years: "0-1 năm", salary: "4-14tr" },
       { stage: "Junior", years: "1-2 năm", salary: "12-18tr" },
       { stage: "Mid", years: "2-4 năm", salary: "18-28tr" },
       { stage: "Senior", years: "4-6 năm", salary: "28-42tr" },
@@ -504,7 +504,7 @@ const SALARY_ROLES: SalaryRole[] = [
     ],
     responsibilities: [
       "Build + run growth experiment pipeline (10-20 test/quý)",
-      "Optimize funnel: Acquisition → Activation → Retention → Revenue",
+      "Optimize funnel: Acquisition -> Activation -> Retention -> Revenue",
       "Setup tracking: GA4, Mixpanel, custom events",
       "Lifecycle email + push + in-app notification",
       "Cohort + LTV/CAC analysis",
@@ -974,7 +974,7 @@ const SALARY_ROLES: SalaryRole[] = [
       "Code review + mentor junior",
     ],
     careerPath: [
-      { stage: "Intern → Fresher", years: "0-1 năm", salary: "5-18tr" },
+      { stage: "Intern -> Fresher", years: "0-1 năm", salary: "5-18tr" },
       { stage: "Junior", years: "1-2 năm", salary: "18-28tr" },
       { stage: "Mid", years: "2-4 năm", salary: "28-45tr" },
       { stage: "Senior", years: "4-6 năm", salary: "45-70tr" },
@@ -1019,7 +1019,7 @@ const SALARY_ROLES: SalaryRole[] = [
       "Performance + scaling",
     ],
     careerPath: [
-      { stage: "Intern → Fresher", years: "0-1 năm", salary: "5-18tr" },
+      { stage: "Intern -> Fresher", years: "0-1 năm", salary: "5-18tr" },
       { stage: "Junior", years: "1-2 năm", salary: "18-30tr" },
       { stage: "Mid", years: "2-4 năm", salary: "30-48tr" },
       { stage: "Senior", years: "4-6 năm", salary: "48-75tr" },
@@ -1038,7 +1038,7 @@ const SALARY_ROLES: SalaryRole[] = [
     shortName: "Full-stack Dev",
     category: "tech",
     description: "Vừa frontend vừa backend - thường tại startup nhỏ-vừa, owner end-to-end feature.",
-    longDescription: "Full-stack Developer phù hợp startup + product company. Khác Frontend/Backend pure, Full-stack chủ động build feature từ DB → UI. Lương cao hơn Frontend/Backend 5-10%.",
+    longDescription: "Full-stack Developer phù hợp startup + product company. Khác Frontend/Backend pure, Full-stack chủ động build feature từ DB -> UI. Lương cao hơn Frontend/Backend 5-10%.",
     ranges: { fresher: [14, 20], junior: [20, 32], mid: [32, 52], senior: [52, 80], manager: [80, 130] },
     topCompanies: [
       { name: "Startups (Coolmate, Routine, Lefit)", salary: "18-65tr" },
@@ -1153,7 +1153,7 @@ const SALARY_ROLES: SalaryRole[] = [
       { stage: "Lead / Manager", years: "6+ năm", salary: "55-80tr" },
     ],
     faq: [
-      { q: "UI Designer có cần biết code không?", a: "Không bắt buộc. Nhưng biết HTML/CSS basics + Tailwind giúp giao tiếp với dev tốt hơn → tăng lương 10-15%." },
+      { q: "UI Designer có cần biết code không?", a: "Không bắt buộc. Nhưng biết HTML/CSS basics + Tailwind giúp giao tiếp với dev tốt hơn -> tăng lương 10-15%." },
     ],
     relatedSlugs: ["ux-designer", "product-designer", "frontend-developer"],
     trending: "stable",

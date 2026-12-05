@@ -216,7 +216,7 @@ export const CAREER_ARCHETYPES: QuizArchetype[] = [
       "Lộ trình lương VN 2026 (Salary Benchmark UpBase):",
       "L0-L1 Fresher (0-1.5y): Ads Junior - 7-12M total income",
       "L2 Junior (1.5-3y): Performance Specialist (1 platform) - 11-18M",
-      "L3 Executive (3-5y): Senior Performance/Growth Analyst - 18-28M (★ vùng cạnh tranh)",
+      "L3 Executive (3-5y): Senior Performance/Growth Analyst - 18-28M (vùng cạnh tranh)",
       "L4 Manager (4-6y): Performance Lead/Growth Manager - 25-40M",
       "L5 Head (6+y): Head of Growth/Director - 40-90M",
       "Skill combo premium: 1 platform = baseline | 3 platform + data + AI = +50-80%",

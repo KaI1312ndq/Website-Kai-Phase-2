@@ -157,7 +157,7 @@ function PriceTier({ count, price, label, current }: { count: number; price: str
         border: `1px solid ${current ? "rgba(95,255,170,0.4)" : "var(--st-06)"}`,
       }}
     >
-      <div className="text-[1.2rem] font-extrabold mb-0.5" style={{ color: current ? "#5fffaa" : "white" }}>
+      <div className="text-[1.2rem] font-extrabold mb-0.5" style={{ color: current ? "#5fffaa" : "var(--ink)" }}>
         {price}
       </div>
       <div className="text-[0.7rem]" style={{ color: "var(--st-55)" }}>{label}</div>

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
 import { CV_PRICING, getQuotaStatus } from "@/lib/cv/quota";
 import UpgradeClient from "./UpgradeClient";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Upgrade Pro - CV Builder",
@@ -35,7 +36,7 @@ export default async function UpgradePage() {
         <GradientBlobs blobs={[{ variant: "blue", size: 420, top: "-15%", right: "-5%" }]} />
         <main className="relative max-w-[800px] mx-auto px-6 pt-28 pb-16">
           <div className="rounded-2xl p-8 text-center" style={{ background: "var(--grad-primary-soft)", border: "1px solid var(--st-12)" }}>
-            <div className="text-[3rem] mb-3">✓</div>
+            <div className="flex justify-center mb-3"><Icon name="check-circle" size={48} color="#5fffaa" /></div>
             <h1 className="t-h2 text-white mb-3">Bạn đã là Pro</h1>
             <p className="text-[0.95rem] mb-5" style={{ color: "var(--ink-soft)" }}>
               Unlimited downloads + AI feedback. Cảm ơn bạn đã ủng hộ!
@@ -59,7 +60,7 @@ export default async function UpgradePage() {
       <GradientBlobs blobs={[{ variant: "blue", size: 420, top: "-15%", right: "-5%" }]} />
       <main className="relative max-w-[1000px] mx-auto px-6 md:px-10 pt-28 pb-16">
         <Link href="/tools/cv-builder/build" className="text-[0.82rem] hover:underline" style={{ color: "#7da9ff" }}>
-          ← Quay lại CV Builder
+          <Icon name="arrow-left" size={14} className="inline-block align-[-2px] mr-1" />Quay lại CV Builder
         </Link>
         <h1 className="t-h2 text-white mt-3 mb-2">Upgrade Pro - 49.000đ</h1>
         <p className="text-[0.95rem] mb-8" style={{ color: "var(--ink-soft)" }}>
@@ -72,7 +73,7 @@ export default async function UpgradePage() {
             <h2 className="text-[1.05rem] font-bold text-white mb-4">Chuyển khoản VietQR</h2>
             <div className="aspect-square rounded-xl bg-white p-4 mb-4 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={qrUrl} alt="VietQR" className="max-w-full max-h-full" />
+              <img src={qrUrl} alt="Mã QR chuyển khoản VietQR" className="max-w-full max-h-full" />
             </div>
             <div className="space-y-2 text-[0.88rem]">
               <Row label="Ngân hàng" value={BANK.bank} />

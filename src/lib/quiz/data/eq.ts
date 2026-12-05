@@ -3,7 +3,7 @@ import type { QuizQuestion, QuizArchetype } from "../types";
 /**
  * EQ Test - 35 câu tình huống, mỗi câu 4 lựa chọn với điểm khác nhau (1-5)
  * Scoring: tổng điểm 5 dimension - mỗi dim 7 câu, max 35/dim, normalize về 100%
- * Total EQ score: tổng × normalize → 0-160 scale (Goleman)
+ * Total EQ score: tổng × normalize -> 0-160 scale (Goleman)
  *
  * Code dimension trong scores[]:
  *   "SA" - Self-Awareness (Tự nhận thức)
@@ -239,7 +239,7 @@ export const EQ_QUESTIONS: QuizQuestion[] = [
 
 /**
  * EQ "archetype" = 4 levels theo total score
- * Total max = 5 dim × 35 = 175 → normalize × (160/175) = ~0-160
+ * Total max = 5 dim × 35 = 175 -> normalize × (160/175) = ~0-160
  * Thresholds (Goleman scale):
  *   0-60: Low EQ
  *   61-100: Average

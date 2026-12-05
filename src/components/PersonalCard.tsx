@@ -11,7 +11,7 @@ const roles = [
 
 const stack = [
   { label: "Performance", sub: "TikTok · Shopee · Meta" },
-  { label: "Leadership", sub: "Team 12 · 60+ projects" },
+  { label: "Leadership", sub: "Team 10+ · 60+ projects" },
   { label: "Mentoring", sub: "Ecom Foundation cohort" },
   { label: "Strategy", sub: "Growth · P/L · IMC" },
 ];
@@ -76,7 +76,7 @@ export default function PersonalCard() {
           <div className="absolute top-4 left-4 z-30 flex items-center gap-2 px-3 py-1.5 rounded-md" style={{ background: "var(--db-70)", border: "1px solid var(--st-12)", backdropFilter: "blur(8px)" }}>
             <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--st-55)" }}>Profile</span>
             <span className="w-px h-2.5" style={{ background: "var(--st-20)" }} />
-            <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] grad-text">2025</span>
+            <span className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] grad-text" suppressHydrationWarning>{new Date().getFullYear()}</span>
           </div>
 
           {/* Bottom-left tagline */}
@@ -117,8 +117,8 @@ export default function PersonalCard() {
             {[
               { label: "Years", val: "5+", color: "#4ad6ff" },
               { label: "Projects", val: "60+", color: "#7da9ff" },
-              { label: "Team led", val: "12", color: "#a78bff" },
-              { label: "Budget/mo", val: "10B+", color: "#ed52cb" },
+              { label: "Team led", val: "10+", color: "#a78bff" },
+              { label: "Budget/mo", val: "8-10 tỷ", color: "#ed52cb" },
             ].map((s, i) => (
               <motion.div
                 key={s.label}

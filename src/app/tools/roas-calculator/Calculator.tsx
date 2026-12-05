@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { computeROAS, fmtVND, fmtPct, type ROASInput } from "@/lib/roas/compute";
+import Icon from "@/components/icons/Icon";
 
 /* ─── Platform presets ─── */
 const PRESETS = [
@@ -166,7 +167,7 @@ export default function ROASCalculator() {
                 style={{
                   background: activePreset === i ? "rgba(20,110,245,0.18)" : "var(--st-04)",
                   border: `1px solid ${activePreset === i ? "rgba(20,110,245,0.5)" : "var(--st-08)"}`,
-                  color: activePreset === i ? "white" : "var(--st-65)",
+                  color: activePreset === i ? "var(--ink)" : "var(--st-65)",
                 }}
               >
                 <div>{p.label}</div>
@@ -184,7 +185,7 @@ export default function ROASCalculator() {
         <Field label="Chi phí vận hành" hint="fulfillment, nhân sự, marketing khác (không tính ads)">
           <PercentInput value={operatingPct} onChange={setOperatingPct} />
           <div className="mt-1.5 text-[0.75rem]" style={{ color: "var(--st-40)" }}>
-            Thường 5–15% (logistics 3–8% + nhân sự 2–10%)
+            Thường 5-15% (logistics 3-8% + nhân sự 2-10%)
           </div>
         </Field>
 
@@ -218,8 +219,9 @@ export default function ROASCalculator() {
 
         {/* Gross margin warning */}
         {!result.isViable && (
-          <div className="rounded-xl px-5 py-4 text-[0.9rem]" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff5a72" }}>
-            ⚠️ Gross margin ({fmtPct(result.grossMarginPct)}) thấp hơn phí sàn + vận hành ({fmtPct(platformFeePct + operatingPct)}). Không thể có lãi dù ROAS vô cực. Cần giảm COGS hoặc tăng giá bán.
+          <div className="rounded-xl px-5 py-4 text-[0.9rem] flex items-start gap-2" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.3)", color: "#ff5a72" }}>
+            <Icon name="alert-triangle" size={16} className="flex-shrink-0 mt-0.5" />
+            <span>Gross margin ({fmtPct(result.grossMarginPct)}) thấp hơn phí sàn + vận hành ({fmtPct(platformFeePct + operatingPct)}). Không thể có lãi dù ROAS vô cực. Cần giảm COGS hoặc tăng giá bán.</span>
           </div>
         )}
 

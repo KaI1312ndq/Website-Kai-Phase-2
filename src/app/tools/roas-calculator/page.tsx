@@ -3,11 +3,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import Calculator from "./Calculator";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "ROAS Calculator - Tính Break-even ROAS & Target ROAS miễn phí",
   description:
-    "Công cụ tính ROAS break-even và target ROAS cho seller TMĐT - nhập giá vốn, phí sàn, chi phí vận hành, target margin  biết ngay ROAS cần đạt. Miễn phí, không cần đăng ký.",
+    "Công cụ tính ROAS break-even và target ROAS cho seller TMĐT - nhập giá vốn, phí sàn, chi phí vận hành, target margin -> biết ngay ROAS cần đạt. Miễn phí, không cần đăng ký.",
   keywords: [
     "ROAS là gì", "tính ROAS", "ROAS calculator", "break-even ROAS",
     "công thức ROAS", "ROAS bao nhiêu là đủ", "tính ROAS ecom",
@@ -38,19 +39,19 @@ const FAQS = [
   },
   {
     q: "Break-even ROAS là gì và tại sao quan trọng?",
-    a: "Break-even ROAS là mức ROAS tối thiểu để không lỗ (lợi nhuận = 0). Dưới mức này, mỗi đơn hàng bạn đang mất tiền. Quan trọng vì: nhiều seller chạy ROAS 4–5x nhưng vẫn lỗ vì phí sàn cao + gross margin thấp đẩy break-even lên 7–8x. Phải biết break-even của mình mới đặt KPI ads đúng.",
+    a: "Break-even ROAS là mức ROAS tối thiểu để không lỗ (lợi nhuận = 0). Dưới mức này, mỗi đơn hàng bạn đang mất tiền. Quan trọng vì: nhiều seller chạy ROAS 4-5x nhưng vẫn lỗ vì phí sàn cao + gross margin thấp đẩy break-even lên 7-8x. Phải biết break-even của mình mới đặt KPI ads đúng.",
   },
   {
     q: "ROAS bao nhiêu là đủ cho Beauty/Fashion/F&B/Electronics?",
-    a: "Mỗi ngành khác nhau do gross margin và phí sàn khác nhau. Tham khảo benchmark (phí TikTok Non-Mall ~18.5%, ops ~8%): Beauty/Health 55–70% gross margin  break-even ~4–5x, target 8–12x. Fashion 45–60%  break-even ~5–7x, target 10–15x. F&B/FMCG 35–50%  break-even ~6–8x, target 12–18x. Electronics 15–25%  break-even 15–25x, target 30–50x. Nhập số thực của sản phẩm vào tool để có kết quả chính xác.",
+    a: "Mỗi ngành khác nhau do gross margin và phí sàn khác nhau. Tham khảo benchmark (phí TikTok Non-Mall ~18.5%, ops ~8%): Beauty/Health 55-70% gross margin -> break-even ~4-5x, target 8-12x. Fashion 45-60% -> break-even ~5-7x, target 10-15x. F&B/FMCG 35-50% -> break-even ~6-8x, target 12-18x. Electronics 15-25% -> break-even 15-25x, target 30-50x. Nhập số thực của sản phẩm vào tool để có kết quả chính xác.",
   },
   {
     q: "Tại sao ROAS cao nhưng vẫn lỗ?",
-    a: "Vì ROAS không tính phí sàn, giá vốn, hay chi phí vận hành. Ví dụ: sản phẩm 200.000đ, giá vốn 150.000đ (gross margin 25%), phí sàn 18.5%, ops 8%  break-even ROAS = 1 ÷ (25% − 18.5% − 8%) = âm số  không bao giờ có lãi dù ROAS vô cực. Bài học: luôn kiểm tra gross margin trước khi chạy ads.",
+    a: "Vì ROAS không tính phí sàn, giá vốn, hay chi phí vận hành. Ví dụ: sản phẩm 200.000đ, giá vốn 150.000đ (gross margin 25%), phí sàn 18.5%, ops 8% -> break-even ROAS = 1 ÷ (25% − 18.5% − 8%) = âm số -> không bao giờ có lãi dù ROAS vô cực. Bài học: luôn kiểm tra gross margin trước khi chạy ads.",
   },
   {
     q: "Phí sàn ảnh hưởng ROAS thế nào?",
-    a: "Phí sàn trực tiếp làm giảm 'available margin' cho ads và profit. Mỗi 3% phí sàn tăng thêm đẩy break-even ROAS lên ~0.5–1x. Ví dụ sản phẩm Beauty gross margin 60%: phí sàn Non-Mall 18.5%  break-even ~4.4x; phí Mall 21.5%  break-even ~5.2x. Đây là lý do phải so sánh kỹ Mall vs Non-Mall trước khi chạy ads.",
+    a: "Phí sàn trực tiếp làm giảm 'available margin' cho ads và profit. Mỗi 3% phí sàn tăng thêm đẩy break-even ROAS lên ~0.5-1x. Ví dụ sản phẩm Beauty gross margin 60%: phí sàn Non-Mall 18.5% -> break-even ~4.4x; phí Mall 21.5% -> break-even ~5.2x. Đây là lý do phải so sánh kỹ Mall vs Non-Mall trước khi chạy ads.",
   },
   {
     q: "ROAS TikTok Shop và Shopee có khác nhau không?",
@@ -58,7 +59,7 @@ const FAQS = [
   },
   {
     q: "Cách tăng ROAS mà không tăng ngân sách ads?",
-    a: "4 hướng tối ưu: (1) Tăng giá bán hoặc upsell/bundle  tăng gross margin, giảm break-even ROAS. (2) Giảm COGS bằng cách negotiate supplier, đặt số lượng lớn. (3) Tối ưu landing page và CVR - cùng số tiền ads nhưng ra nhiều đơn hơn. (4) Cải thiện creative, targeting - giảm CPM/CPC. Tối ưu ROAS là cải thiện cả 4 mặt trận, không chỉ tối ưu ads account.",
+    a: "4 hướng tối ưu: (1) Tăng giá bán hoặc upsell/bundle -> tăng gross margin, giảm break-even ROAS. (2) Giảm COGS bằng cách negotiate supplier, đặt số lượng lớn. (3) Tối ưu landing page và CVR - cùng số tiền ads nhưng ra nhiều đơn hơn. (4) Cải thiện creative, targeting - giảm CPM/CPC. Tối ưu ROAS là cải thiện cả 4 mặt trận, không chỉ tối ưu ads account.",
   },
   {
     q: "MER là gì? Khác ROAS thế nào?",
@@ -132,7 +133,7 @@ export default function ROASCalculatorPage() {
         "@type": "HowToStep",
         position: 3,
         name: "Nhập chi phí vận hành và target margin",
-        text: "Nhập chi phí vận hành (fulfillment, nhân sự - không tính ads) và margin % muốn đạt. Thường ops 5–15%, target margin 10–20%.",
+        text: "Nhập chi phí vận hành (fulfillment, nhân sự - không tính ads) và margin % muốn đạt. Thường ops 5-15%, target margin 10-20%.",
       },
       {
         "@type": "HowToStep",
@@ -179,7 +180,8 @@ export default function ROASCalculatorPage() {
           <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-16 md:pb-24">
             <div className="mb-6">
               <Link href="/tools" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← Tất cả Tools
+                <Icon name="arrow-left" size={14} />
+                Tất cả Tools
               </Link>
             </div>
             <div className="section-tag">Tools · Miễn phí</div>
@@ -308,12 +310,12 @@ export default function ROASCalculatorPage() {
                 </thead>
                 <tbody style={{ color: "var(--ink-soft)" }}>
                   {[
-                    { ngành: "Beauty / Health & Care", gm: "55–70%", be: "4–5x", target: "8–12x" },
-                    { ngành: "Fashion / Apparel", gm: "45–60%", be: "5–7x", target: "10–15x" },
-                    { ngành: "F&B / FMCG", gm: "35–50%", be: "6–8x", target: "12–18x" },
-                    { ngành: "Home & Living", gm: "40–60%", be: "5–7x", target: "10–14x" },
-                    { ngành: "Mother & Baby", gm: "50–65%", be: "4–6x", target: "9–13x" },
-                    { ngành: "Electronics / Tech", gm: "15–25%", be: "15–25x", target: "30–50x", warn: true },
+                    { ngành: "Beauty / Health & Care", gm: "55-70%", be: "4-5x", target: "8-12x" },
+                    { ngành: "Fashion / Apparel", gm: "45-60%", be: "5-7x", target: "10-15x" },
+                    { ngành: "F&B / FMCG", gm: "35-50%", be: "6-8x", target: "12-18x" },
+                    { ngành: "Home & Living", gm: "40-60%", be: "5-7x", target: "10-14x" },
+                    { ngành: "Mother & Baby", gm: "50-65%", be: "4-6x", target: "9-13x" },
+                    { ngành: "Electronics / Tech", gm: "15-25%", be: "15-25x", target: "30-50x", warn: true },
                   ].map((r, i) => (
                     <tr key={i} style={{ borderTop: "1px solid var(--line)" }}>
                       <td className="px-4 py-3 font-semibold text-white">{r.ngành}</td>
@@ -321,7 +323,7 @@ export default function ROASCalculatorPage() {
                       <td className="px-4 py-3 font-semibold" style={{ color: "#4ad6ff" }}>{r.be}</td>
                       <td className="px-4 py-3">
                         <span className="font-semibold" style={{ color: r.warn ? "#ffd479" : "#5fffaa" }}>{r.target}</span>
-                        {r.warn && <span className="ml-2 text-[0.72rem]" style={{ color: "var(--st-40)" }}>⚠ khó scale ads</span>}
+                        {r.warn && <span className="ml-2 text-[0.72rem] inline-flex items-center gap-1" style={{ color: "var(--st-40)" }}><Icon name="alert-triangle" size={12} />khó scale ads</span>}
                       </td>
                     </tr>
                   ))}
@@ -330,7 +332,7 @@ export default function ROASCalculatorPage() {
             </div>
 
             <div className="rounded-xl px-5 py-4 text-[0.85rem] leading-[1.7]" style={{ background: "rgba(255,212,121,0.06)", border: "1px solid rgba(255,212,121,0.22)", color: "var(--st-70)" }}>
-              <strong className="text-white">Lưu ý Electronics:</strong> ROAS break-even 15–25x không có nghĩa là không thể chạy ads - seller Electronics thường build từ repeat purchase (accessory, consumable) và upsell warranty, không thuần profit per đơn đầu. Nếu chỉ bán 1 đơn, ads gần như không có lãi.
+              <strong className="text-white">Lưu ý Electronics:</strong> ROAS break-even 15-25x không có nghĩa là không thể chạy ads - seller Electronics thường build từ repeat purchase (accessory, consumable) và upsell warranty, không thuần profit per đơn đầu. Nếu chỉ bán 1 đơn, ads gần như không có lãi.
             </div>
           </div>
         </section>
@@ -417,7 +419,7 @@ export default function ROASCalculatorPage() {
                 <div className="text-[0.72rem] font-bold uppercase tracking-[0.14em] mb-2" style={{ color: "#4ad6ff" }}>Tool</div>
                 <div className="text-[1rem] font-semibold text-white mb-2">Tính phí sàn TikTok Shop & Shopee</div>
                 <div className="text-[0.88rem] leading-[1.6]" style={{ color: "var(--ink-mute)" }}>
-                  Lấy số phí sàn chính xác (hoa hồng + giao dịch + voucher extra) theo ngành hàng cụ thể  nhập vào ROAS Calculator.
+                  Lấy số phí sàn chính xác (hoa hồng + giao dịch + voucher extra) theo ngành hàng cụ thể -&gt; nhập vào ROAS Calculator.
                 </div>
               </Link>
               <Link href="/ecom-foundation" className="glass p-6 block hover:border-blue-500/30 transition-colors">

@@ -166,7 +166,7 @@ export default function Calculator() {
             style={{ border: "1px solid var(--st-10)", background: "var(--st-03)", color: "var(--ink)" }}
           />
           <div className="text-[0.72rem] mt-1" style={{ color: "var(--ink-mute)" }}>
-            Mặc định 0. Mỗi người phụ thuộc giảm trừ {deps > 0 ? "6.200.000 (2026)" : "4.400.000 – 6.200.000"} /tháng.
+            Mặc định 0. Mỗi người phụ thuộc giảm trừ {deps > 0 ? "6.200.000 (2026)" : "4.400.000 - 6.200.000"} /tháng.
           </div>
         </div>
 
@@ -212,8 +212,9 @@ export default function Calculator() {
           </div>
         )}
 
-        <div className="mt-5 text-[0.7rem] leading-relaxed" style={{ color: "var(--ink-mute)" }}>
-          💡 Tool áp dụng cho thu nhập từ tiền lương / tiền công của cá nhân cư trú. Cap BHXH + BHYT tại 46.800.000 (20× lương cơ sở 2.340.000). Không áp dụng cho hợp đồng dưới 3 tháng, lao động tự do, freelancer ngoài hệ thống.
+        <div className="mt-5 text-[0.7rem] leading-relaxed flex items-start gap-1.5" style={{ color: "var(--ink-mute)" }}>
+          <Icon name="lightbulb" size={14} color="#ffd479" className="flex-shrink-0 mt-0.5" />
+          <span>Tool áp dụng cho thu nhập từ tiền lương / tiền công của cá nhân cư trú. Cap BHXH + BHYT tại 46.800.000 (20× lương cơ sở 2.340.000). Không áp dụng cho hợp đồng dưới 3 tháng, lao động tự do, freelancer ngoài hệ thống.</span>
         </div>
       </aside>
 

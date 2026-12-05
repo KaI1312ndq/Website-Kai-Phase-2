@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Icon from "@/components/icons/Icon";
 
 export default function UpgradeClient({ userEmail, orderRef }: { userEmail: string; orderRef: string }) {
   const [loading, setLoading] = useState(false);
@@ -18,7 +19,7 @@ export default function UpgradeClient({ userEmail, orderRef }: { userEmail: stri
       });
       const json = await r.json();
       if (json.ok) {
-        setMsg({ ok: true, text: `✓ Đã tạo đơn ${json.purchaseId.slice(0, 8)}. Admin sẽ confirm trong 1-24h. Email confirm sẽ gửi tới ${userEmail || "email của bạn"}.` });
+        setMsg({ ok: true, text: `Đã tạo đơn ${json.purchaseId.slice(0, 8)}. Admin sẽ confirm trong 1-24h. Email confirm sẽ gửi tới ${userEmail || "email của bạn"}.` });
       } else {
         setMsg({ ok: false, text: json.error || "Lỗi" });
       }
@@ -32,7 +33,7 @@ export default function UpgradeClient({ userEmail, orderRef }: { userEmail: stri
   return (
     <>
       <button onClick={handleConfirm} disabled={loading} className="btn btn-primary w-full justify-center disabled:opacity-50">
-        {loading ? "Đang gửi..." : "✓ Xác nhận đã chuyển khoản"}
+        {loading ? "Đang gửi..." : <><Icon name="check" size={16} /> Xác nhận đã chuyển khoản</>}
       </button>
       {msg && (
         <div className="text-[0.85rem] mt-3 p-3 rounded-lg" style={{

@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import Calculator from "./Calculator";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Tính phí sàn TikTok Shop & Shopee 2026 - Cập nhật 29/05/2026",
@@ -31,11 +32,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Phí sàn TikTok Shop 2026 bao nhiêu phần trăm?",
-    a: "Từ 09/05/2026, phí hoa hồng nền tảng TikTok Shop dao động 11.5%–17.8% tuỳ ngành hàng và loại shop (Mall hoặc Non-Mall). Default rate là 12.5% Non-Mall và 15.5% Mall. Ngoài ra TikTok có phí giao dịch 6% (tính trên giá + phí ship buyer trả - voucher seller) và phí xử lý đơn 3.000đ/đơn.",
+    a: "Từ 09/05/2026, phí hoa hồng nền tảng TikTok Shop dao động 11.5%-17.8% tuỳ ngành hàng và loại shop (Mall hoặc Non-Mall). Default rate là 12.5% Non-Mall và 15.5% Mall. Ngoài ra TikTok có phí giao dịch 6% (tính trên giá + phí ship buyer trả - voucher seller) và phí xử lý đơn 3.000đ/đơn.",
   },
   {
     q: "Phí sàn Shopee 2026 áp dụng từ khi nào? Có gì thay đổi?",
-    a: "Shopee áp dụng bảng phí cố định mới từ 08/05/2026. Phí cố định dao động 8%–17% tuỳ ngành và Mall/Non-Mall, đã bao gồm thuế GTGT 8%. Cộng thêm phí giao dịch 6% và phí cơ sở hạ tầng 3.000đ/đơn. Mall thường cao hơn Non-Mall 3-5%.",
+    a: "Shopee áp dụng bảng phí cố định mới từ 08/05/2026. Phí cố định dao động 8%-17% tuỳ ngành và Mall/Non-Mall, đã bao gồm thuế GTGT 8%. Cộng thêm phí giao dịch 6% và phí cơ sở hạ tầng 3.000đ/đơn. Mall thường cao hơn Non-Mall 3-5%.",
   },
   {
     q: "Phí Mall và Non-Mall khác nhau thế nào? Có nên đăng ký Mall?",
@@ -63,7 +64,7 @@ const FAQS = [
   },
   {
     q: "Sàn nào lãi cao hơn - TikTok Shop hay Shopee?",
-    a: "Không có câu trả lời chung. Phụ thuộc: ngành hàng (Beauty thường lãi cao hơn ở TikTok do live commerce; Electronics lãi tốt hơn ở Shopee), giai đoạn brand, kênh traffic chính. Tool so sánh 4 cột giúp test cụ thể với sản phẩm của bạn - nhập số  biết liền.",
+    a: "Không có câu trả lời chung. Phụ thuộc: ngành hàng (Beauty thường lãi cao hơn ở TikTok do live commerce; Electronics lãi tốt hơn ở Shopee), giai đoạn brand, kênh traffic chính. Tool so sánh 4 cột giúp test cụ thể với sản phẩm của bạn - nhập số -> biết liền.",
   },
   {
     q: "Cách giảm phí sàn - có cách nào không?",
@@ -181,7 +182,8 @@ export default function Page() {
           <div className="blob blob-purple blob-anim" style={{ width: 500, height: 500, bottom: "-20%", right: "-10%", animationDelay: "3s" }} />
           <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-16 md:pb-24">
             <Link href="/tools" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium mb-6 transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-              ← Tất cả Tools
+              <Icon name="arrow-left" size={14} />
+              Tất cả Tools
             </Link>
             <div className="section-tag">Tools · Miễn phí</div>
             <div className="flex items-center gap-3 flex-wrap mb-3">
@@ -261,8 +263,8 @@ export default function Page() {
                 </thead>
                 <tbody style={{ color: "var(--ink-soft)" }}>
                   {[
-                    { l: "Phí cố định (Shopee) / Hoa hồng (TikTok)", v: ["7% – 13%", "10% – 21%", "11.5% – 15%", "13% – 18%"] },
-                    { l: "Duy trì hiển thị (DVHT)", v: ["—", "1% (bắt buộc, chỉnh 1-50%)", "—", "—"], highlight: false },
+                    { l: "Phí cố định (Shopee) / Hoa hồng (TikTok)", v: ["7% - 13%", "10% - 21%", "11.5% - 15%", "13% - 18%"] },
+                    { l: "Duy trì hiển thị (DVHT)", v: ["-", "1% (bắt buộc, chỉnh 1-50%)", "-", "-"], highlight: false },
                     { l: "Phí giao dịch", v: ["6%", "6%", "6%", "6%"] },
                     { l: "Phí xử lý đơn / CSHT", v: ["3.000đ (CSHT)", "3.000đ (CSHT)", "3.000đ", "3.000đ"] },
                     { l: "Voucher Extra", v: ["5.5% (cap 50k)", "5.5% (cap 50k)", "4% (cap 50k)", "4% (cap 50k)"] },
@@ -271,14 +273,14 @@ export default function Page() {
                     { l: "Áp dụng từ", v: ["08/05/2026", "08/05/2026", "09/05/2026", "09/05/2026"] },
                     {
                       l: "Tổng phí áp lên SP 500k",
-                      v: ["~75.000–110.000đ", "~95.000–130.000đ", "~85.000–115.000đ", "~100.000–130.000đ"],
+                      v: ["~75.000-110.000đ", "~95.000-130.000đ", "~85.000-115.000đ", "~100.000-130.000đ"],
                       highlight: true,
                     },
                   ].map((row: any, i) => (
                     <tr key={i} style={{ borderTop: "1px solid var(--line)", background: row.highlight ? "rgba(20,110,245,0.06)" : "transparent" }}>
                       <td className="px-4 py-3 font-semibold text-white">{row.l}</td>
                       {row.v.map((v: string, j: number) => (
-                        <td key={j} className="px-4 py-3" style={{ color: row.highlight ? "white" : undefined, fontWeight: row.highlight ? 600 : undefined }}>{v}</td>
+                        <td key={j} className="px-4 py-3" style={{ color: row.highlight ? "var(--ink)" : undefined, fontWeight: row.highlight ? 600 : undefined }}>{v}</td>
                       ))}
                     </tr>
                   ))}
@@ -303,21 +305,21 @@ export default function Page() {
               <div className="glass p-7">
                 <div className="text-[0.7rem] font-bold uppercase tracking-[0.16em] mb-3" style={{ color: "#5fffaa" }}>Mall - Khi nên đăng ký</div>
                 <ul className="space-y-2.5 text-[0.92rem]" style={{ color: "var(--ink-soft)" }}>
-                  <li>• Brand đã có nhận diện, đăng ký giấy phép kinh doanh đầy đủ</li>
-                  <li>• GMV ổn định &gt; 200tr/tháng</li>
-                  <li>• Margin gross còn &gt; 20% sau khi trừ phí sàn cao hơn (Shopee Mall thêm DVHT 1%)</li>
-                  <li>• Chiến lược dài hạn: build trust, tham gia campaign lớn của sàn</li>
-                  <li>• Sản phẩm có giá trị / cao cấp (Beauty cao cấp, Electronics, Fashion brand)</li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Brand đã có nhận diện, đăng ký giấy phép kinh doanh đầy đủ</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>GMV ổn định &gt; 200tr/tháng</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Margin gross còn &gt; 20% sau khi trừ phí sàn cao hơn (Shopee Mall thêm DVHT 1%)</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Chiến lược dài hạn: build trust, tham gia campaign lớn của sàn</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Sản phẩm có giá trị / cao cấp (Beauty cao cấp, Electronics, Fashion brand)</span></li>
                 </ul>
               </div>
               <div className="glass p-7">
                 <div className="text-[0.7rem] font-bold uppercase tracking-[0.16em] mb-3" style={{ color: "#ffd479" }}>Non-Mall - Khi nên giữ nguyên</div>
                 <ul className="space-y-2.5 text-[0.92rem]" style={{ color: "var(--ink-soft)" }}>
-                  <li>• Mới start, chưa có brand recognition</li>
-                  <li>• Giá bán thấp (&lt;200k), margin sát - không đủ chịu phí Mall cao hơn</li>
-                  <li>• Bán hàng theo trend, sản phẩm vòng đời ngắn</li>
-                  <li>• Không có giấy phép DN hoặc giấy phép không phù hợp ngành hàng</li>
-                  <li>• Chưa quyết định gắn bó dài hạn với 1 sàn</li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Mới start, chưa có brand recognition</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Giá bán thấp (&lt;200k), margin sát - không đủ chịu phí Mall cao hơn</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Bán hàng theo trend, sản phẩm vòng đời ngắn</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Không có giấy phép DN hoặc giấy phép không phù hợp ngành hàng</span></li>
+                  <li className="flex items-start gap-2"><Icon name="dot" size={14} className="flex-shrink-0 mt-1" /><span>Chưa quyết định gắn bó dài hạn với 1 sàn</span></li>
                 </ul>
               </div>
             </div>

@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
 import Icon from "@/components/icons/Icon";
+import StarRating from "@/components/StarRating";
 import { getProductBySlug, getAllProductSlugs } from "@/lib/queries";
 import { urlFor } from "../../../../sanity/lib/image";
 import { PortableText } from "@portabletext/react";
@@ -113,7 +114,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <div className="relative max-w-[1200px] mx-auto px-6 md:px-10 pt-28 pb-12 md:pt-32 md:pb-16">
             <div className="mb-5">
               <Link href="/shop" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium" style={{ color: "var(--ink-mute)" }}>
-                ← Shop
+                <Icon name="arrow-left" size={14} />
+                Shop
               </Link>
             </div>
 
@@ -144,10 +146,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 {/* Rating summary */}
                 {avgRating !== null && reviews.length > 0 && (
                   <div className="flex items-center gap-2">
-                    <span className="text-[1rem] font-bold" style={{ color: "#ffd479" }}>
-                      {"★".repeat(Math.round(avgRating))}
-                      <span style={{ color: "var(--st-20)" }}>{"★".repeat(5 - Math.round(avgRating))}</span>
-                    </span>
+                    <StarRating value={avgRating} size={16} />
                     <span className="text-[0.9rem] font-semibold text-white">{avgRating.toFixed(1)}/5</span>
                     <span className="text-[0.85rem]" style={{ color: "var(--ink-mute)" }}>· {reviews.length} đánh giá</span>
                   </div>
@@ -246,7 +245,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <USPCard
                 number="03"
                 title="Update mãi mãi"
-                desc="Khi data thay đổi (phí sàn 2027, salary mới), Quảng update file  bạn nhận lại miễn phí qua email."
+                desc="Khi data thay đổi (phí sàn 2027, salary mới), Quảng update file -> bạn nhận lại miễn phí qua email."
               />
             </div>
           </div>
@@ -273,8 +272,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <div className="flex items-baseline gap-3 mb-8 flex-wrap">
                 <h2 className="t-h2 text-white">Khách hàng nói gì.</h2>
                 {avgRating && (
-                  <div className="text-[1rem] font-bold" style={{ color: "#ffd479" }}>
-                    {"★".repeat(Math.round(avgRating))} {avgRating.toFixed(1)}/5 · {reviews.length} đánh giá
+                  <div className="text-[1rem] font-bold inline-flex items-center gap-2" style={{ color: "#ffd479" }}>
+                    <StarRating value={avgRating} size={16} showEmpty={false} /> {avgRating.toFixed(1)}/5 · {reviews.length} đánh giá
                   </div>
                 )}
               </div>
@@ -303,9 +302,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                           <div className="text-[0.74rem]" style={{ color: "var(--ink-mute)" }}>{r.reviewerRole}</div>
                         )}
                       </div>
-                      <div className="text-[0.9rem]" style={{ color: "#ffd479" }}>
-                        {"★".repeat(r.rating)}
-                      </div>
+                      <StarRating value={r.rating} size={14} showEmpty={false} />
                     </div>
                     <p className="text-[0.92rem] leading-[1.65]" style={{ color: "var(--st-85)" }}>
                       {r.content}
