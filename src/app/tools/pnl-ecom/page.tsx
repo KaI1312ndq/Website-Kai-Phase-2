@@ -3,11 +3,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import Calculator from "./Calculator";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Mẫu P&L Ecom 2026 - Lập báo cáo lãi lỗ gian hàng TikTok & Shopee miễn phí",
   description:
-    "Công cụ lập P&L gian hàng TMĐT online - nhập số đơn, AOV, COGS, phí sàn, ads, ops  ra ngay báo cáo P&L hoàn chỉnh: Net Revenue, Gross Profit, Contribution Margin, EBITDA. In PDF được. Miễn phí.",
+    "Công cụ lập P&L gian hàng TMĐT online - nhập số đơn, AOV, COGS, phí sàn, ads, ops -> ra ngay báo cáo P&L hoàn chỉnh: Net Revenue, Gross Profit, Contribution Margin, EBITDA. In PDF được. Miễn phí.",
   keywords: [
     "mẫu P&L ecom", "P&L gian hàng", "lập P&L tmđt",
     "mẫu báo cáo lãi lỗ ecommerce", "P&L TikTok Shop", "P&L Shopee",
@@ -59,7 +60,7 @@ const FAQS = [
   },
   {
     q: "P&L tháng tốt nhưng cash flow vẫn âm - tại sao?",
-    a: "P&L (accrual basis) khác Cash Flow (cash basis). Lý do phổ biến: (1) Sàn TikTok/Shopee giữ tiền 14-30 ngày sau giao thành công  P&L ghi doanh thu nhưng cash chưa về. (2) Bạn nhập hàng đủ cho 2 tháng  COGS ghi theo bán nhưng cash ra trước. (3) Hoàn hàng - nhiều shop bị âm cash đột ngột vì bão hoàn 1 tuần. Lưu ý: P&L cho biết business có lãi không, Cash Flow cho biết có sống được không. Cần track cả 2.",
+    a: "P&L (accrual basis) khác Cash Flow (cash basis). Lý do phổ biến: (1) Sàn TikTok/Shopee giữ tiền 14-30 ngày sau giao thành công -> P&L ghi doanh thu nhưng cash chưa về. (2) Bạn nhập hàng đủ cho 2 tháng -> COGS ghi theo bán nhưng cash ra trước. (3) Hoàn hàng - nhiều shop bị âm cash đột ngột vì bão hoàn 1 tuần. Lưu ý: P&L cho biết business có lãi không, Cash Flow cho biết có sống được không. Cần track cả 2.",
   },
   {
     q: "Tool này có lưu data hay export Excel được không?",
@@ -90,7 +91,7 @@ export default function PnLEcomPage() {
     creator: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: baseUrl },
     offers: { "@type": "Offer", price: 0, priceCurrency: "VND" },
     featureList: [
-      "Tính P&L 5 tầng: Net Revenue  Gross  Contribution  Marketing  EBITDA",
+      "Tính P&L 5 tầng: Net Revenue -> Gross -> Contribution -> Marketing -> EBITDA",
       "Preset phí sàn TikTok Shop & Shopee 2026",
       "3 kịch bản mẫu Beauty / Fashion / F&B",
       "Chẩn đoán margin tự động",
@@ -121,7 +122,7 @@ export default function PnLEcomPage() {
       { "@type": "HowToStep", position: 1, name: "Nhập volume", text: "Nhập số đơn hoàn thành và AOV (giá trị trung bình/đơn) trong tháng. Tỷ lệ hoàn hàng tính trên GMV." },
       { "@type": "HowToStep", position: 2, name: "Nhập biến đổi/đơn", text: "Giá vốn (COGS), phí sàn (chọn preset hoặc nhập tay), voucher seller, phí ship seller chịu/đơn." },
       { "@type": "HowToStep", position: 3, name: "Nhập chi phí cố định", text: "Ads spend tháng, nhân sự, kho/logistics cố định, marketing khác (KOC, content), chi khác." },
-      { "@type": "HowToStep", position: 4, name: "Đọc P&L 5 tầng", text: "Net Revenue  Gross Profit (sau COGS)  Contribution Margin (sau phí sàn)  Marketing Profit (sau ads)  EBITDA." },
+      { "@type": "HowToStep", position: 4, name: "Đọc P&L 5 tầng", text: "Net Revenue -> Gross Profit (sau COGS) -> Contribution Margin (sau phí sàn) -> Marketing Profit (sau ads) -> EBITDA." },
       { "@type": "HowToStep", position: 5, name: "In hoặc xuất PDF", text: "Nút In / Xuất PDF in báo cáo P&L sạch để share team hoặc lưu trữ." },
     ],
   };
@@ -161,7 +162,8 @@ export default function PnLEcomPage() {
           <div className="relative max-w-[1400px] mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-16 md:pb-24">
             <div className="mb-6">
               <Link href="/tools" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← Tất cả Tools
+                <Icon name="arrow-left" size={14} />
+                Tất cả Tools
               </Link>
             </div>
             <div className="section-tag">Tools · Miễn phí</div>
@@ -169,7 +171,7 @@ export default function PnLEcomPage() {
               Mẫu P&L Ecom - <span className="grad-text">Báo cáo lãi lỗ gian hàng.</span>
             </h1>
             <p className="t-body-lg max-w-[760px] mb-6">
-              Nhập số đơn, AOV, COGS, phí sàn, ads, ops - tool ra ngay báo cáo <strong className="text-white">P&L 5 tầng</strong> đúng chuẩn ecom: Net Revenue  Gross Profit  Contribution Margin  Marketing Profit  EBITDA. Có preset TikTok Shop & Shopee 2026 và in PDF.
+              Nhập số đơn, AOV, COGS, phí sàn, ads, ops - tool ra ngay báo cáo <strong className="text-white">P&L 5 tầng</strong> đúng chuẩn ecom: Net Revenue -&gt; Gross Profit -&gt; Contribution Margin -&gt; Marketing Profit -&gt; EBITDA. Có preset TikTok Shop & Shopee 2026 và in PDF.
             </p>
             <div className="flex flex-wrap gap-2">
               {["P&L 5 tầng", "Net Revenue", "Contribution Margin", "EBITDA", "Phí sàn 2026", "In PDF"].map((tag) => (
@@ -196,7 +198,7 @@ export default function PnLEcomPage() {
                 { n: "01", t: "Volume", d: "Số đơn hoàn thành + AOV. Hoàn hàng % tính trên GMV." },
                 { n: "02", t: "Biến đổi/đơn", d: "COGS, phí sàn (preset), voucher seller, ship seller chịu." },
                 { n: "03", t: "Cố định/tháng", d: "Ads, nhân sự, kho, marketing khác, chi khác." },
-                { n: "04", t: "Đọc P&L", d: "5 tầng: Net  Gross  CM  Marketing  EBITDA. Mỗi tầng có % so net revenue." },
+                { n: "04", t: "Đọc P&L", d: "5 tầng: Net -> Gross -> CM -> Marketing -> EBITDA. Mỗi tầng có % so net revenue." },
                 { n: "05", t: "In PDF", d: "Nút ⎙ In/PDF - báo cáo sạch để share team hoặc lưu trữ." },
               ].map((s) => (
                 <div key={s.n} className="glass p-5">
@@ -222,7 +224,7 @@ export default function PnLEcomPage() {
               {[
                 { name: "1. Net Revenue", formula: "GMV − Hoàn hàng / huỷ", note: "Doanh thu thực tế đã giao thành công, chưa trừ voucher hay phí." },
                 { name: "2. Gross Profit", formula: "Net Revenue − Voucher seller − COGS", note: "Margin trước khi trừ phí sàn - đo sức khoẻ giá vốn của sản phẩm." },
-                { name: "3. Contribution Margin", formula: "Gross Profit − Phí sàn − Phí ship seller", note: "★ Quan trọng nhất - mỗi đơn đóng góp bao nhiêu để cover ads và ops cố định.", highlight: true },
+                { name: "3. Contribution Margin", formula: "Gross Profit − Phí sàn − Phí ship seller", note: "Quan trọng nhất - mỗi đơn đóng góp bao nhiêu để cover ads và ops cố định.", highlight: true },
                 { name: "4. Marketing Profit", formula: "Contribution Margin − Ads spend", note: "Phần dư sau khi trừ ads - biểu thị hiệu quả paid marketing." },
                 { name: "5. EBITDA", formula: "Marketing Profit − Nhân sự − Kho − Marketing khác − Chi khác", note: "Lãi vận hành thật sự (chưa thuế và khấu hao). Đây là số cuối phản ánh sức khoẻ business." },
               ].map((t, i) => (
@@ -254,10 +256,10 @@ export default function PnLEcomPage() {
                 </thead>
                 <tbody style={{ color: "var(--ink-soft)" }}>
                   {[
-                    { s: "0–6 tháng (Launch)", d: "Đầu tư brand, ads aggressive", e: "0–5%", c: "≥ 15%" },
-                    { s: "6–18 tháng (Scale)", d: "Đã có repeat, đang scale", e: "8–15%", c: "≥ 20%" },
-                    { s: "18 tháng+ (Mature)", d: "Brand ổn định, optimize", e: "15–25%", c: "≥ 25%" },
-                    { s: "Premium / Niche", d: "Beauty cao cấp, brand mạnh", e: "25–35%", c: "≥ 35%" },
+                    { s: "0-6 tháng (Launch)", d: "Đầu tư brand, ads aggressive", e: "0-5%", c: "≥ 15%" },
+                    { s: "6-18 tháng (Scale)", d: "Đã có repeat, đang scale", e: "8-15%", c: "≥ 20%" },
+                    { s: "18 tháng+ (Mature)", d: "Brand ổn định, optimize", e: "15-25%", c: "≥ 25%" },
+                    { s: "Premium / Niche", d: "Beauty cao cấp, brand mạnh", e: "25-35%", c: "≥ 35%" },
                   ].map((r, i) => (
                     <tr key={i} style={{ borderTop: "1px solid var(--line)" }}>
                       <td className="px-4 py-3 font-semibold text-white">{r.s}</td>

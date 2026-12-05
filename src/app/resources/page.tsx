@@ -12,7 +12,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang
 export const metadata: Metadata = {
   title: "Tài liệu miễn phí - Marketing / Ecom cho sinh viên + junior marketer",
   description:
-    "Tổng hợp tài liệu miễn phí của Quảng - Salary Benchmark 2026, Career Roadmap, CV Template Marketing, P&L Excel, framework cheatsheet. Cộng với 3 tool + 5 quiz trên site.",
+    "Tổng hợp tài liệu miễn phí của Quảng - Salary Benchmark 2026, Career Roadmap, CV Template Marketing, P&L Excel, framework cheatsheet. Cộng với 5 tool + 11 quiz trên site.",
   alternates: { canonical: "/resources" },
   openGraph: {
     type: "website",
@@ -29,7 +29,7 @@ type Magnet = {
   icon: IconName;
   color: string;
   status: "available" | "soon";
-  /** Available: file URL to deliver. Soon: undefined  form chỉ thu email, Quảng send sau */
+  /** Available: file URL to deliver. Soon: undefined -> form chỉ thu email, Quảng send sau */
   downloadUrl?: string;
   fileType: string;
   forAudience: string;
@@ -39,7 +39,7 @@ const MAGNETS: Magnet[] = [
   {
     id: "salary-benchmark-2026",
     title: "Salary Benchmark Marketing/Ecom VN 2026",
-    description: "Báo cáo lương chi tiết cho 5 archetype + 4 level (Intern  Manager). Dữ liệu tổng hợp từ 200+ JD + survey alumni.",
+    description: "Báo cáo lương chi tiết cho 5 archetype + 4 level (Intern -> Manager). Dữ liệu tổng hợp từ 200+ JD + survey alumni.",
     icon: "trending-up",
     color: "#5fffaa",
     status: "soon",
@@ -69,7 +69,7 @@ const MAGNETS: Magnet[] = [
   {
     id: "pnl-template",
     title: "P&L Excel Template gian hàng TMĐT",
-    description: "File Excel P&L 5 tầng (Net Revenue  EBITDA) cho TikTok Shop + Shopee. Có sẵn formula, fill số là ra.",
+    description: "File Excel P&L 5 tầng (Net Revenue -> EBITDA) cho TikTok Shop + Shopee. Có sẵn formula, fill số là ra.",
     icon: "tool",
     color: "#a78bff",
     status: "soon",
@@ -144,7 +144,7 @@ export default function ResourcesPage() {
               Toàn bộ tài liệu Quảng làm <span className="grad-text">- miễn phí, không spam</span>
             </h1>
             <p className="t-body-lg max-w-[700px] mb-6" style={{ color: "var(--ink-soft)" }}>
-              Salary Benchmark, Career Roadmap, CV Template, P&L Excel, Cheatsheet copywriting - cộng với <strong className="text-white">3 tool + 5 quiz</strong> dùng trực tiếp trên site. Quảng làm cho sinh viên + junior marketer thật sự cần.
+              Salary Benchmark, Career Roadmap, CV Template, P&L Excel, Cheatsheet copywriting - cộng với <strong className="text-white">5 tool + 11 quiz</strong> dùng trực tiếp trên site. Quảng làm cho sinh viên + junior marketer thật sự cần.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#downloads" className="px-6 py-3 rounded-xl text-[0.95rem] font-bold text-white" style={{ background: "var(--grad-primary)", boxShadow: "0 8px 24px rgba(20,110,245,0.35)" }}>

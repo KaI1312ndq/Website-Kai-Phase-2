@@ -53,7 +53,7 @@ export default function ProductDetailClient({
         style={{
           background: inCart ? "rgba(95,255,170,0.10)" : "var(--st-04)",
           border: `1px solid ${inCart ? "rgba(95,255,170,0.35)" : "var(--st-15)"}`,
-          color: inCart ? "#5fffaa" : "white",
+          color: inCart ? "#5fffaa" : "var(--ink)",
         }}
       >
         <Icon name={inCart ? "check" : "shopping-cart"} size={16} strokeWidth={inCart ? 3 : 2} />

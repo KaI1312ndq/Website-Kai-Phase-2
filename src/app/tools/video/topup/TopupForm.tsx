@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BONUS_TIERS, MIN_TOPUP_VND, MAX_TOPUP_VND, computeTokensForTopup } from "@/lib/video/pricing";
+import Icon from "@/components/icons/Icon";
 
 const QUICK_AMOUNTS = [100_000, 500_000, 1_000_000, 5_000_000];
 
@@ -99,10 +100,11 @@ export default function TopupForm() {
       </div>
 
       {/* Bonus tier hint */}
-      <div className="text-sm" style={{ color: "var(--ink-soft)" }}>
-        💡 Mẹo nạp nhiều bonus cao: {BONUS_TIERS.slice(0, 3).map((t) =>
+      <div className="text-sm flex items-start gap-1.5" style={{ color: "var(--ink-soft)" }}>
+        <Icon name="lightbulb" size={16} color="#ffd479" className="flex-shrink-0 mt-0.5" />
+        <span>Mẹo nạp nhiều bonus cao: {BONUS_TIERS.slice(0, 3).map((t) =>
           `${(t.minVnd / 1000_000).toFixed(t.minVnd >= 1_000_000 ? 0 : 1)}M +${t.bonusPercent}%`
-        ).join(" · ")}
+        ).join(" · ")}</span>
       </div>
 
       {error && (
@@ -116,7 +118,7 @@ export default function TopupForm() {
         disabled={!valid || submitting}
         className="btn btn-primary w-full text-[1.05rem] disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {submitting ? "Đang tạo mã QR..." : `Nạp ${amount.toLocaleString("vi-VN")}đ → ${preview.totalTokens} token`}
+        {submitting ? "Đang tạo mã QR..." : `Nạp ${amount.toLocaleString("vi-VN")}đ -> ${preview.totalTokens} token`}
       </button>
     </form>
   );

@@ -31,7 +31,7 @@ export interface VideoPreset {
   label: string;
   useCase: string;
   niche: string[];          // ngành nghề phù hợp
-  needsLipSync: boolean;    // → cost regen 8/13 (Std/Pro) thay vì 5/10
+  needsLipSync: boolean;    // -> cost regen 8/13 (Std/Pro) thay vì 5/10
   // smart defaults cho 9 brief dimensions
   defaults: {
     shotSize: ShotSize;
@@ -301,7 +301,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "aida_classic",
     label: "AIDA cổ điển",
-    desc: "Hook → Pain → Product → Proof → Price → CTA. Format chuẩn ads ecom.",
+    desc: "Hook -> Pain -> Product -> Proof -> Price -> CTA. Format chuẩn ads ecom.",
     vibe: "Trực tiếp, dễ hiểu, conversion cao",
     scenes: ["Hook", "Pain point", "Product intro", "Proof", "Price & promo", "CTA"],
     scriptHints: [
@@ -316,7 +316,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "storytelling",
     label: "Kể chuyện",
-    desc: "Setup → Conflict → Twist → Solution → Result → CTA. Hợp brand storytelling.",
+    desc: "Setup -> Conflict -> Twist -> Solution -> Result -> CTA. Hợp brand storytelling.",
     vibe: "Cảm xúc, có cốt truyện, branding mạnh",
     scenes: ["Setup", "Conflict", "Twist", "Solution", "Result", "CTA"],
     scriptHints: [
@@ -331,7 +331,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "drama_reveal",
     label: "Drama / Reveal",
-    desc: "Mystery → Tension → Reveal → Explain → Result → CTA. Hợp viral hook mạnh.",
+    desc: "Mystery -> Tension -> Reveal -> Explain -> Result -> CTA. Hợp viral hook mạnh.",
     vibe: "Bí ẩn, tò mò, retention cao",
     scenes: ["Mystery", "Tension", "Reveal", "Explain", "Result", "CTA"],
     scriptHints: [
@@ -346,7 +346,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "testimonial_heavy",
     label: "Testimonial nặng",
-    desc: "Hook → User 1 → Product → User 2 → User 3 → CTA. Trust-builder cho healthcare / sữa.",
+    desc: "Hook -> User 1 -> Product -> User 2 -> User 3 -> CTA. Trust-builder cho healthcare / sữa.",
     vibe: "Tin cậy, social proof mạnh",
     scenes: ["Hook", "Khách hàng 1", "Sản phẩm", "Khách hàng 2", "Khách hàng 3", "CTA"],
     scriptHints: [
@@ -361,7 +361,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "list_tips",
     label: "List / Tips",
-    desc: "Hook → Tip 1 → Tip 2 → Tip 3 → Sản phẩm → CTA. Hợp educational ads.",
+    desc: "Hook -> Tip 1 -> Tip 2 -> Tip 3 -> Sản phẩm -> CTA. Hợp educational ads.",
     vibe: "Hữu ích, lưu lại để xem sau, share cao",
     scenes: ["Hook", "Tip 1", "Tip 2", "Tip 3", "Sản phẩm hỗ trợ", "CTA"],
     scriptHints: [
@@ -376,7 +376,7 @@ export const VIDEO_FLOWS: VideoFlow[] = [
   {
     id: "compare",
     label: "So sánh",
-    desc: "Hook → Cách cũ → Vấn đề → Cách mới → Lợi ích → CTA. Hợp pitch khác biệt vs competitor.",
+    desc: "Hook -> Cách cũ -> Vấn đề -> Cách mới -> Lợi ích -> CTA. Hợp pitch khác biệt vs competitor.",
     vibe: "Rõ ràng đối lập, dễ chốt",
     scenes: ["Hook", "Cách cũ", "Vấn đề", "Cách mới", "Lợi ích", "CTA"],
     scriptHints: [

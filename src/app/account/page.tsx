@@ -22,7 +22,7 @@ export default async function AccountPage() {
   const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(" ").trim() || null;
   const email = user?.primaryEmailAddress?.emailAddress || user?.emailAddresses[0]?.emailAddress || null;
   const phone = user?.primaryPhoneNumber?.phoneNumber || user?.phoneNumbers?.[0]?.phoneNumber || null;
-  // Display priority: username  first name  email local-part
+  // Display priority: username -> first name -> email local-part
   const displayName = username || fullName || email?.split("@")[0] || "bạn";
 
   const cards = [

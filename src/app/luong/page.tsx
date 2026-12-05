@@ -88,7 +88,7 @@ export default function SalaryIndexPage() {
                           <div className="text-[0.95rem] font-bold" style={{ color: "#5fffaa" }}>{minSal}-{maxSal}tr</div>
                         </div>
                         <div className="text-[0.78rem] font-semibold" style={{ color: "#7da9ff" }}>
-                          Xem chi tiết →
+                          Xem chi tiết -&gt;
                         </div>
                       </div>
                     </Link>

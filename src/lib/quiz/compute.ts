@@ -227,7 +227,7 @@ export const QUIZ_CATEGORIES: QuizCategory[] = [
     slug: "huong-nghiep",
     label: "Test hướng nghiệp",
     shortDescription: "Career path - Marketing & Ecom archetype + role phù hợp",
-    longDescription: "Test hướng nghiệp dành cho người mới + chuyển ngành. Identify archetype career trong Marketing & Ecom - Creator, Analyst, Communicator, Builder, Operator. Có range lương VN + lộ trình junior → senior.",
+    longDescription: "Test hướng nghiệp dành cho người mới + chuyển ngành. Identify archetype career trong Marketing & Ecom - Creator, Analyst, Communicator, Builder, Operator. Có range lương VN + lộ trình junior -> senior.",
     seoTitle: "Test hướng nghiệp Marketing & Ecom - 5 archetype career VN",
     seoDescription: "Test hướng nghiệp ngành Marketing & Ecom 2026: 5 archetype Creator/Analyst/Communicator/Builder/Operator. Có lương VN + skills cần học + lộ trình.",
     color: "#5fffaa",

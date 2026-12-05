@@ -244,7 +244,7 @@ export default function KnowledgeQuizResult({
                           <span className="font-bold flex-shrink-0" style={{ color: isCorrectOpt ? "#5fffaa" : isPicked ? "#ff5a72" : "var(--st-50)" }}>
                             {String.fromCharCode(65 + oIdx)}.
                           </span>
-                          <span style={{ color: isCorrectOpt ? "white" : "var(--st-70)" }}>{opt}</span>
+                          <span style={{ color: isCorrectOpt ? "var(--ink)" : "var(--st-70)" }}>{opt}</span>
                           {isCorrectOpt && <Icon name="check" size={14} color="#5fffaa" strokeWidth={3} />}
                           {isPicked && !isCorrectOpt && <Icon name="x-circle" size={14} color="#ff5a72" />}
                         </div>

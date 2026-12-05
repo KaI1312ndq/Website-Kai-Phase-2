@@ -9,17 +9,17 @@ import Icon, { type IconName } from "@/components/icons/Icon";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
 
 export const metadata: Metadata = {
-  title: "Quiz tính cách & kiến thức Marketing - 10 test miễn phí tiếng Việt",
-  description: "Bộ 10 quiz tiếng Việt: MBTI, Big Five, Enneagram, EQ, DISC, Dark Triad, Lãnh đạo, Hướng nghiệp Marketing, ROAS knowledge, Content frameworks. Free + chi tiết.",
+  title: "Quiz tính cách & kiến thức Marketing - 11 test miễn phí tiếng Việt",
+  description: "Bộ 11 quiz tiếng Việt: MBTI, IQ, Big Five, Enneagram, EQ, DISC, Dark Triad, Lãnh đạo, Hướng nghiệp Marketing, ROAS knowledge, Content frameworks. Free + chi tiết.",
   alternates: { canonical: "/quiz" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   openGraph: {
     type: "website",
-    title: "Quiz tính cách & Marketing - 10 test miễn phí 2026",
-    description: "10 quiz tiếng Việt: tính cách (MBTI/Big Five/Enneagram/EQ/Dark Triad), leadership (DISC/Phong cách lãnh đạo), hướng nghiệp, kiến thức ads. Free 100%.",
+    title: "Quiz tính cách & Marketing - 11 test miễn phí 2026",
+    description: "11 quiz tiếng Việt: tính cách (MBTI/IQ/Big Five/Enneagram/EQ/Dark Triad), leadership (DISC/Phong cách lãnh đạo), hướng nghiệp, kiến thức ads. Free 100%.",
     url: `${SITE_URL}/quiz`,
   },
-  twitter: { card: "summary_large_image", title: "10 Quiz tiếng Việt - Tính cách + Marketing", description: "MBTI, Big Five, EQ, DISC, Enneagram, Dark Triad, hướng nghiệp - free 100%" },
+  twitter: { card: "summary_large_image", title: "11 Quiz tiếng Việt - Tính cách + Marketing", description: "MBTI, Big Five, EQ, DISC, Enneagram, Dark Triad, hướng nghiệp - free 100%" },
 };
 
 export default function QuizLandingPage() {
@@ -27,7 +27,7 @@ export default function QuizLandingPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Bộ quiz tính cách + Marketing tiếng Việt",
-    description: "10 quiz miễn phí: tính cách, leadership, hướng nghiệp, kiến thức Marketing.",
+    description: "11 quiz miễn phí: tính cách, leadership, hướng nghiệp, kiến thức Marketing.",
     url: `${SITE_URL}/quiz`,
     numberOfItems: QUIZZES.length,
     itemListElement: QUIZZES.map((q, i) => ({

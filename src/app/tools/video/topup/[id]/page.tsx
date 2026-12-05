@@ -7,6 +7,7 @@ import GradientBlobs from "@/components/GradientBlobs";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { generateVietQRUrl } from "@/lib/video/bank";
 import TopupStatusWatcher from "./TopupStatusWatcher";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Thanh toán - AI Video Studio",
@@ -68,7 +69,7 @@ export default async function TopupQRPage({ params }: Props) {
 
         {!hasVirtualAccount && (
           <div className="card-glass p-4 mb-6" style={{ background: "rgba(239, 68, 68, 0.1)" }}>
-            <div className="font-semibold text-red-400">⚠️ Giao dịch không có tài khoản nhận hợp lệ</div>
+            <div className="font-semibold text-red-400"><Icon name="alert-triangle" size={14} className="inline-block align-[-2px] mr-1 flex-shrink-0" />Giao dịch không có tài khoản nhận hợp lệ</div>
             <p className="text-sm mt-1" style={{ color: "var(--ink-soft)" }}>
               Có lỗi khi tạo thanh toán PayOS. Vui lòng quay lại trang nạp token và thử lại.
             </p>
@@ -82,7 +83,7 @@ export default async function TopupQRPage({ params }: Props) {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={qrUrl}
-                alt="VietQR"
+                alt="Mã QR chuyển khoản VietQR"
                 className="w-full max-w-[320px] mx-auto rounded bg-white p-2"
               />
             )}
@@ -93,7 +94,7 @@ export default async function TopupQRPage({ params }: Props) {
                 rel="noopener"
                 className="btn btn-primary mt-4 text-sm"
               >
-                Mở trang PayOS để thanh toán →
+                Mở trang PayOS để thanh toán <Icon name="external-link" size={14} />
               </a>
             )}
           </div>
@@ -102,7 +103,7 @@ export default async function TopupQRPage({ params }: Props) {
           <div className="card-glass p-5 space-y-3">
             <div className="rounded p-2 mb-2" style={{ background: "rgba(251, 191, 36, 0.1)" }}>
               <div className="text-xs font-semibold" style={{ color: "#fbbf24" }}>
-                ⚠️ TÀI KHOẢN ẢO PAYOS - chuyển ĐÚNG vào đây
+                <Icon name="alert-triangle" size={14} className="inline-block align-[-2px] mr-1 flex-shrink-0" />TÀI KHOẢN ẢO PAYOS - chuyển ĐÚNG vào đây
               </div>
               <div className="text-xs mt-1" style={{ color: "var(--ink-soft)" }}>
                 Không chuyển vào số tài khoản MB Bank cá nhân, hệ thống sẽ không tự nhận.
@@ -134,7 +135,7 @@ export default async function TopupQRPage({ params }: Props) {
                 {payment.bank_memo}
               </div>
               <div className="text-xs mt-2" style={{ color: "#fbbf24" }}>
-                ⚠️ Phải nhập đúng nội dung này, nếu không token sẽ không được cộng tự động.
+                <Icon name="alert-triangle" size={14} className="inline-block align-[-2px] mr-1 flex-shrink-0" />Phải nhập đúng nội dung này, nếu không token sẽ không được cộng tự động.
               </div>
             </div>
             <div className="pt-2 border-t" style={{ borderColor: "var(--st-15)" }}>

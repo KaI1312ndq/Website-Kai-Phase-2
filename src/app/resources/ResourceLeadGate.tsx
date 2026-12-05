@@ -144,7 +144,7 @@ export default function ResourceLeadGate({ resourceId, resourceTitle, buttonLabe
                   className="text-white font-bold text-[0.95rem] px-6 py-3 rounded-xl transition-all"
                   style={{ background: "var(--grad-primary)", boxShadow: "0 6px 18px rgba(20,110,245,0.35)", opacity: submitting ? 0.6 : 1 }}
                 >
-                  {submitting ? "Đang gửi..." : downloadUrl ? "Nhận tài liệu " : "Đăng ký nhận sớm "}
+                  {submitting ? "Đang gửi..." : downloadUrl ? "Nhận tài liệu" : "Đăng ký nhận sớm"}
                 </button>
               </form>
             )}

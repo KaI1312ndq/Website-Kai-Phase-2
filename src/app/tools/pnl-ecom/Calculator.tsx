@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { computePnL, computeNetRevenue, fmtVND, fmtVNDCompact, fmtPct, type PnLInput } from "@/lib/pnl/compute";
+import Icon from "@/components/icons/Icon";
 
 const PLATFORM_PRESETS = [
   { label: "TikTok Non-Mall", commission: 12.5, transaction: 6, processing: 3000, hint: "HH 12.5% · GD 6% · CSHT 3.000đ" },
@@ -162,7 +163,7 @@ function ToggledCost({
               className="px-2 py-0.5 rounded text-[0.68rem] font-bold transition-all"
               style={{
                 background: mode === m ? "rgba(20,110,245,0.5)" : "transparent",
-                color: mode === m ? "white" : "var(--st-50)",
+                color: mode === m ? "var(--ink)" : "var(--st-50)",
               }}
             >{m === "vnd" ? "₫" : "%"}</button>
           ))}
@@ -256,11 +257,11 @@ export default function PnLCalculator() {
                   style={{
                     background: active ? "rgba(20,110,245,0.18)" : "var(--st-03)",
                     border: `1px solid ${active ? "rgba(20,110,245,0.55)" : "var(--st-08)"}`,
-                    color: active ? "white" : "var(--st-70)",
+                    color: active ? "var(--ink)" : "var(--st-70)",
                   }}
                 >
                   <span>{sc.label}</span>
-                  {active && <span className="text-[0.68rem] font-bold" style={{ color: "#7da9ff" }}>✓ Đã chọn</span>}
+                  {active && <span className="text-[0.68rem] font-bold inline-flex items-center gap-1" style={{ color: "#7da9ff" }}><Icon name="check" size={12} />Đã chọn</span>}
                 </button>
               );
             })}
@@ -299,12 +300,12 @@ export default function PnLCalculator() {
                   style={{
                     background: active ? "rgba(20,110,245,0.18)" : "var(--st-04)",
                     border: `1px solid ${active ? "rgba(20,110,245,0.55)" : "var(--st-08)"}`,
-                    color: active ? "white" : "var(--st-65)",
+                    color: active ? "var(--ink)" : "var(--st-65)",
                   }}
                 >
                   <div className="flex items-center justify-between gap-1">
                     <span>{p.label}</span>
-                    {active && <span style={{ color: "#7da9ff" }}>✓</span>}
+                    {active && <Icon name="check" size={14} color="#7da9ff" />}
                   </div>
                   <div className="text-[0.66rem] font-normal mt-0.5" style={{ color: active ? "var(--st-60)" : "var(--st-35)" }}>{p.hint}</div>
                 </button>

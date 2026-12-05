@@ -284,7 +284,7 @@ const QUIZ_BENEFITS: Record<string, string[]> = {
   "huong-nghiep-marketing": [
     "Xác định 1 trong 5 archetype career: Creator / Analyst / Communicator / Builder / Operator",
     "Danh sách 5-7 role cụ thể phù hợp + range lương tham khảo VN",
-    "Skills cần học để vào nghề + lộ trình junior  senior",
+    "Skills cần học để vào nghề + lộ trình junior -> senior",
     "Lời khuyên cá nhân hoá từ kinh nghiệm 60+ project Ecom",
   ],
   "test-disc": [
@@ -484,7 +484,7 @@ function QuestionCard({
                   >
                     {opt.key}
                   </span>
-                  <span className="text-[0.92rem] md:text-[0.96rem] leading-[1.55] flex-1 pt-0.5" style={{ color: isSelected ? "white" : "var(--st-85)" }}>
+                  <span className="text-[0.92rem] md:text-[0.96rem] leading-[1.55] flex-1 pt-0.5" style={{ color: isSelected ? "var(--ink)" : "var(--st-85)" }}>
                     {opt.text}
                   </span>
                 </div>
@@ -500,7 +500,7 @@ function QuestionCard({
               className="text-[0.85rem] font-semibold transition-colors hover:text-white"
               style={{ color: "var(--ink-mute)" }}
             >
-              ← Câu trước
+              <Icon name="arrow-left" size={14} className="inline-block align-[-2px] mr-1" />Câu trước
             </button>
           </div>
         )}

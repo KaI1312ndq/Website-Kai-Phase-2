@@ -12,6 +12,7 @@ import {
   RefreshIcon,
   LightbulbIcon,
 } from "@/components/video/PresetIcon";
+import Icon from "@/components/icons/Icon";
 
 interface SceneRow {
   id: string;
@@ -260,7 +261,7 @@ export default function VideoDetailClient({ videoId, initialVideo, initialScenes
             onClick={handleCompose}
             className="btn btn-primary disabled:opacity-50"
           >
-            {composing ? "Đang ghép..." : "Compose final →"}
+            {composing ? "Đang ghép..." : <>Compose final <Icon name="arrow-right" size={16} /></>}
           </button>
         </section>
       )}
@@ -536,7 +537,7 @@ function SceneEditModal({ videoId, scene, tier, onClose, onUpdated }: {
             <div>
               {isScriptPhase ? (
                 <>
-                  Cảnh chưa render → <strong>mọi chỉnh sửa đều miễn phí</strong>.<br/>
+                  Cảnh chưa render -&gt; <strong>mọi chỉnh sửa đều miễn phí</strong>.<br/>
                   Sửa thoải mái rồi bấm &quot;Duyệt + Bắt đầu render&quot; ở banner trên khi sẵn sàng.
                 </>
               ) : (

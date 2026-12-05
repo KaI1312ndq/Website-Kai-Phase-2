@@ -179,7 +179,7 @@ export const DISC_ARCHETYPES: QuizArchetype[] = [
       "Burnout cao vì luôn ở chế độ 'on'",
     ],
     context: [
-      "Khởi nghiệp giai đoạn 0 → 1 (cần quyết định nhanh + risk-taking)",
+      "Khởi nghiệp giai đoạn 0 -> 1 (cần quyết định nhanh + risk-taking)",
       "Crisis management (cần leader đứng mũi)",
       "Sales / Business Development (target-driven)",
       "Turnaround company (cần thay đổi mạnh)",

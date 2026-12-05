@@ -31,7 +31,7 @@ const FAQ = [
   },
   {
     q: "Khác Canva/CapCut AI thế nào?",
-    a: "Canva/CapCut focus visual editing thủ công. Tool này: nhập prompt structure (sản phẩm + audience + CTA) → AI tự gen kịch bản + voiceover tiếng Việt + animate. Tập trung quảng cáo VN, không cần kéo thả.",
+    a: "Canva/CapCut focus visual editing thủ công. Tool này: nhập prompt structure (sản phẩm + audience + CTA) -> AI tự gen kịch bản + voiceover tiếng Việt + animate. Tập trung quảng cáo VN, không cần kéo thả.",
   },
   {
     q: "Voice tiếng Việt nghe có tự nhiên không?",
@@ -58,7 +58,7 @@ export default function VideoLanding() {
             Video ads dọc 9:16 cho Ecom <span className="grad-text">trong 5 phút</span>
           </h1>
           <p className="t-body-lg max-w-[680px] mx-auto mb-7" style={{ color: "var(--ink-soft)" }}>
-            Nhập sản phẩm + giá + khuyến mãi → AI tự viết kịch bản chuẩn hook-pain-product-CTA,
+            Nhập sản phẩm + giá + khuyến mãi -&gt; AI tự viết kịch bản chuẩn hook-pain-product-CTA,
             voice tiếng Việt, animate clip dọc 15-30s sẵn sàng đăng TikTok/Shopee/Reels.
             Tặng {WELCOME_BONUS_TOKENS} token miễn phí.
           </p>
@@ -134,7 +134,7 @@ export default function VideoLanding() {
           </div>
 
           <p className="text-sm mt-4 text-center" style={{ color: "var(--ink-soft)" }}>
-            Regen 1 clip: Standard 15 token · Pro 30 token. Video fail → refund 100%.
+            Regen 1 clip: Standard 15 token · Pro 30 token. Video fail -&gt; refund 100%.
           </p>
         </section>
 

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import JSZip from "jszip";
+import Icon from "@/components/icons/Icon";
 
 /* ─── Types ────────────────────────────────────────────────────────── */
 type BgMode = "transparent" | "white" | "color";
@@ -594,7 +595,7 @@ export default function RemoveBg() {
             </div>
             <div>
               <div className="text-[0.95rem] font-bold text-white">Đã tách xong {doneItems.length}/{items.length} ảnh</div>
-              <div className="text-[0.78rem]" style={{ color: "var(--st-55)" }}>Click ảnh để xem Before/After · Click nút ↻ trên ảnh nếu tách sai để tách lại</div>
+              <div className="text-[0.78rem]" style={{ color: "var(--st-55)" }}>Click ảnh để xem Before/After · Click nút tách lại trên ảnh nếu tách sai để tách lại</div>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
@@ -648,7 +649,7 @@ export default function RemoveBg() {
                 >
                   <img
                     src={isDone && !showOriginal ? item.resultUrl : item.originalUrl}
-                    alt=""
+                    alt={isDone && !showOriginal ? "Ảnh sau khi tách nền" : "Ảnh gốc trước khi tách nền"}
                     className="w-full h-full object-contain"
                     draggable={false}
                   />
@@ -726,11 +727,11 @@ export default function RemoveBg() {
                 <div className="text-[0.7rem]" style={{ color: "var(--st-50)" }}>1 lần · dùng mãi mãi</div>
               </div>
               <ul className="text-[0.86rem] space-y-1.5 mt-3" style={{ color: "var(--st-70)" }}>
-                <li>✓ Không giới hạn ảnh/ngày</li>
-                <li>✓ Batch 10 ảnh/lần không giới hạn</li>
-                <li>✓ Ưu tiên model chất lượng cao</li>
-                <li>✓ Hỗ trợ 1-1 qua Zalo khi gặp vấn đề</li>
-                <li>✓ Không phải trả thêm bao giờ</li>
+                <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Không giới hạn ảnh/ngày</span></li>
+                <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Batch 10 ảnh/lần không giới hạn</span></li>
+                <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Ưu tiên model chất lượng cao</span></li>
+                <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Hỗ trợ 1-1 qua Zalo khi gặp vấn đề</span></li>
+                <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Không phải trả thêm bao giờ</span></li>
               </ul>
             </div>
 

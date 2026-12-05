@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "CV Builder ATS-friendly miễn phí - Tạo CV chuẩn 5 phút",
@@ -56,10 +57,10 @@ export default function CVBuilderLanding() {
             <div className="text-[2rem] font-bold text-white mb-1">0đ</div>
             <div className="text-[0.85rem] mb-4" style={{ color: "var(--ink-mute)" }}>Đăng nhập 1 lần</div>
             <ul className="space-y-2 text-[0.9rem]" style={{ color: "var(--ink-soft)" }}>
-              <li>✓ 3 lần tải PDF không watermark</li>
-              <li>✓ 3 template (ATS / Visual / Hybrid)</li>
-              <li>✓ AI feedback 1 lần / CV</li>
-              <li>✓ Lưu draft auto</li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>3 lần tải PDF không watermark</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>3 template (ATS / Visual / Hybrid)</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>AI feedback 1 lần / CV</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Lưu draft auto</span></li>
             </ul>
           </div>
           <div className="rounded-2xl p-6 relative" style={{ background: "var(--grad-primary-soft)", border: "2px solid var(--wf-blue)" }}>
@@ -70,10 +71,10 @@ export default function CVBuilderLanding() {
             <div className="text-[2rem] font-bold text-white mb-1">49.000đ</div>
             <div className="text-[0.85rem] mb-4" style={{ color: "var(--ink-mute)" }}>1 lần - dùng mãi mãi</div>
             <ul className="space-y-2 text-[0.9rem]" style={{ color: "var(--ink-soft)" }}>
-              <li>✓ Unlimited download không watermark</li>
-              <li>✓ Tất cả template + update mới</li>
-              <li>✓ AI feedback 50 lần/tháng</li>
-              <li>✓ Priority support qua Zalo</li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Unlimited download không watermark</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Tất cả template + update mới</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>AI feedback 50 lần/tháng</span></li>
+              <li className="flex items-start gap-2"><Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" /><span>Priority support qua Zalo</span></li>
             </ul>
           </div>
         </section>
@@ -123,7 +124,7 @@ export default function CVBuilderLanding() {
                   <h3 className="text-[1.1rem] font-bold text-white mb-1.5">Template {t.name}</h3>
                   <p className="text-[0.85rem] mb-2.5" style={{ color: "var(--ink-mute)" }}>{t.desc}</p>
                   <div className="text-[0.74rem] flex items-start gap-1.5" style={{ color: "#7da9ff" }}>
-                    <span>→</span>
+                    <Icon name="arrow-right" size={13} className="flex-shrink-0 mt-0.5" />
                     <span>{t.best}</span>
                   </div>
                 </div>

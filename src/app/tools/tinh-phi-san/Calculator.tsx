@@ -7,8 +7,9 @@ import {
   TIKTOK_DEFAULT_STD, TIKTOK_DEFAULT_MALL,
   type ExtraCost, type PlatformKey, type TiktokMatch, type ShopeeMatch,
 } from "@/lib/fees/lookup";
+import Icon from "@/components/icons/Icon";
 
-// Shopee trái  TikTok phải (per Quảng's request)
+// Shopee trái -> TikTok phải (per Quảng's request)
 const PLATFORMS: PlatformKey[] = ["shopeeNonMall", "shopeeMall", "tiktokNonMall", "tiktokMall"];
 
 const DEFAULT_EXTRAS: ExtraCost[] = [
@@ -333,7 +334,7 @@ export default function Calculator() {
           </Field>
           <Field label="Giá vốn - COGS" hint="(VNĐ)">
             <NumberInput value={cogs} onChange={setCogs} suffix="đ" placeholder="200.000" />
-            {cogsWarn && <div className="text-[0.7rem] mt-1" style={{ color: "#ff5a72" }}>⚠ COGS ≥ giá bán</div>}
+            {cogsWarn && <div className="text-[0.7rem] mt-1" style={{ color: "#ff5a72" }}><Icon name="alert-triangle" size={12} className="inline-block align-[-2px] mr-1" />COGS ≥ giá bán</div>}
           </Field>
           <Field label="Voucher seller" hint="(% giá bán)">
             <PercentInput value={sellerVoucher} onChange={setSellerVoucher} />
@@ -356,7 +357,7 @@ export default function Calculator() {
             <div>
               <div className="flex items-start gap-2 mb-2.5 px-3 py-2 rounded-lg text-[0.78rem] leading-[1.5]"
                 style={{ background: "rgba(238,77,45,0.08)", border: "1px solid rgba(238,77,45,0.25)", color: "var(--st-70)" }}>
-                <span className="text-[0.9rem] flex-shrink-0 mt-0.5">⚠</span>
+                <Icon name="alert-triangle" size={15} className="flex-shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white">Chọn ngành hàng trước</strong> để tính phí chính xác.
                   Nếu để trống, tool dùng mức mặc định{" "}
@@ -449,7 +450,7 @@ export default function Calculator() {
             <div>
               <div className="flex items-start gap-2 mb-2.5 px-3 py-2 rounded-lg text-[0.78rem] leading-[1.5]"
                 style={{ background: "rgba(255,51,88,0.08)", border: "1px solid rgba(255,51,88,0.25)", color: "var(--st-70)" }}>
-                <span className="text-[0.9rem] flex-shrink-0 mt-0.5">⚠</span>
+                <Icon name="alert-triangle" size={15} className="flex-shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white">Chọn ngành hàng trước</strong> để phí hoa hồng chính xác.
                   Nếu để trống, tool dùng mặc định{" "}
@@ -646,7 +647,7 @@ export default function Calculator() {
                     <div className="mt-2.5 flex items-center gap-3 flex-wrap text-[0.85rem]">
                       <span style={{ color: "var(--st-55)" }}>Margin</span>
                       <span className="font-bold text-[1rem]" style={{ color: isProfitable ? "#5fffaa" : "#ff5a72" }}>{r.result.marginPct.toFixed(1)}%</span>
-                      {!isProfitable && <span className="text-[0.7rem] inline-block rounded-md px-2 py-0.5" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.25)", color: "#ffa3b1" }}>⚠ Đang lỗ</span>}
+                      {!isProfitable && <span className="text-[0.7rem] inline-block rounded-md px-2 py-0.5" style={{ background: "rgba(255,90,114,0.10)", border: "1px solid rgba(255,90,114,0.25)", color: "#ffa3b1" }}><Icon name="alert-triangle" size={11} className="inline-block align-[-1px] mr-1" />Đang lỗ</span>}
                       {isProfitable && r.result.marginPct < 10 && <span className="text-[0.7rem] inline-block rounded-md px-2 py-0.5" style={{ background: "rgba(255,174,19,0.10)", border: "1px solid rgba(255,174,19,0.25)", color: "#ffd479" }}>Margin thấp</span>}
                     </div>
                   </div>

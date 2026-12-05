@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /**
  * Centralized SVG icon system - Lucide-style stroke icons.
  * Use instead of emoji to keep visual professional.
@@ -9,6 +11,9 @@ type Props = {
   className?: string;
   color?: string;
   strokeWidth?: number;
+  /** Tô đặc (dùng cho star rating) */
+  filled?: boolean;
+  style?: CSSProperties;
 };
 
 export type IconName =
@@ -50,10 +55,28 @@ export type IconName =
   | "trash"
   | "plus"
   | "minus"
-  | "x";
+  | "x"
+  | "star"
+  | "check-circle"
+  | "search"
+  | "mail"
+  | "phone"
+  | "map-pin"
+  | "calendar"
+  | "play"
+  | "lock"
+  | "video"
+  | "external-link"
+  | "rotate-ccw"
+  | "arrow-up"
+  | "sparkle"
+  | "dot";
 
-export default function Icon({ name, size = 20, className, color, strokeWidth = 2 }: Props) {
+export default function Icon({ name, size = 20, className, color, strokeWidth = 2, filled = false, style }: Props) {
   const common = {
+    "aria-hidden": true as const,
+    focusable: "false" as const,
+    style,
     width: size,
     height: size,
     viewBox: "0 0 24 24",
@@ -364,6 +387,109 @@ export default function Icon({ name, size = 20, className, color, strokeWidth = 
         <svg {...common}>
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      );
+    case "star":
+      return (
+        <svg {...common} fill={filled ? color || "currentColor" : "none"}>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      );
+    case "check-circle":
+      return (
+        <svg {...common}>
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      );
+    case "mail":
+      return (
+        <svg {...common}>
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      );
+    case "phone":
+      return (
+        <svg {...common}>
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      );
+    case "map-pin":
+      return (
+        <svg {...common}>
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg {...common}>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg {...common}>
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
+      );
+    case "lock":
+      return (
+        <svg {...common}>
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      );
+    case "video":
+      return (
+        <svg {...common}>
+          <polygon points="23 7 16 12 23 17 23 7" />
+          <rect x="1" y="5" width="15" height="14" rx="2" />
+        </svg>
+      );
+    case "external-link":
+      return (
+        <svg {...common}>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      );
+    case "rotate-ccw":
+      return (
+        <svg {...common}>
+          <polyline points="1 4 1 10 7 10" />
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+        </svg>
+      );
+    case "arrow-up":
+      return (
+        <svg {...common}>
+          <line x1="12" y1="19" x2="12" y2="5" />
+          <polyline points="5 12 12 5 19 12" />
+        </svg>
+      );
+    case "sparkle":
+      return (
+        <svg {...common} fill={color || "currentColor"} stroke="none">
+          <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />
+        </svg>
+      );
+    case "dot":
+      return (
+        <svg {...common} fill={color || "currentColor"} stroke="none">
+          <circle cx="12" cy="12" r="4" />
         </svg>
       );
     default:

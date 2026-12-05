@@ -3,6 +3,7 @@ import { SignUp } from "@clerk/nextjs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Đăng ký",
@@ -34,15 +35,15 @@ export default function SignUpPage() {
                 </p>
                 <ul className="flex flex-col gap-2 text-[0.92rem] max-w-[420px] mx-auto lg:mx-0" style={{ color: "var(--ink-soft)" }}>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Hoàn toàn miễn phí - không cần thẻ tín dụng</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Tải lại mọi file đã mua, không hết hạn 30 ngày</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span style={{ color: "#5fffaa" }}>✓</span>
+                    <Icon name="check" size={16} color="#5fffaa" className="flex-shrink-0 mt-0.5" />
                     <span>Nhận newsletter Marketing/Ecom hàng tuần (có thể huỷ bất cứ lúc nào)</span>
                   </li>
                 </ul>

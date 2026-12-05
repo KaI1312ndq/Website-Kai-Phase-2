@@ -10,6 +10,7 @@ import VideoDetailClient from "./VideoDetailClient";
 import { TIER_LABELS } from "@/lib/video/pricing";
 import { VIDEO_PRESETS } from "@/lib/video/voices";
 import { PresetIcon } from "@/components/video/PresetIcon";
+import Icon from "@/components/icons/Icon";
 
 export const metadata: Metadata = {
   title: "Video chi tiết - AI Video Studio",
@@ -52,7 +53,7 @@ export default async function VideoDetailPage({ params }: Props) {
       <main className="relative max-w-[1200px] mx-auto px-4 md:px-8 pt-24 pb-12">
         <div className="mb-6">
           <Link href="/tools/video/dashboard" className="text-sm hover:underline" style={{ color: "var(--ink-soft)" }}>
-            ← Quay lại Dashboard
+            <Icon name="arrow-left" size={14} className="inline-block align-[-2px] mr-1" />Quay lại Dashboard
           </Link>
         </div>
 

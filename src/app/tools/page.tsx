@@ -7,7 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang
 
 export const metadata: Metadata = {
   title: "Công cụ miễn phí cho seller Ecommerce 2026 - Tính phí sàn, Thuế, ROAS, P&L",
-  description: "Bộ 4 công cụ miễn phí cho seller TikTok Shop & Shopee: tính phí sàn theo ngành hàng (cập nhật 29/05/2026), tính thuế TNCN 2026, ROAS calculator và P&L gian hàng. Không đăng ký.",
+  description: "Bộ 5 công cụ miễn phí cho seller TikTok Shop & Shopee: tính phí sàn theo ngành hàng (cập nhật 29/05/2026), tính thuế TNCN 2026, ROAS calculator, P&L gian hàng và tách nền ảnh. Không đăng ký.",
   keywords: [
     "công cụ ecommerce miễn phí", "tools seller tmđt", "tính phí sàn shopee tiktok",
     "tính thuế tncn 2026", "roas calculator", "p&l gian hàng",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     title: "Công cụ miễn phí cho seller Ecommerce 2026",
-    description: "Tính phí sàn TikTok & Shopee, thuế TNCN, ROAS, P&L - 4 tools miễn phí, không đăng ký.",
+    description: "Tính phí sàn TikTok & Shopee, thuế TNCN, ROAS, P&L, tách nền ảnh - 5 tools miễn phí, không đăng ký.",
   },
 };
 
@@ -80,7 +80,7 @@ const TOOLS = [
     href: "/tools/pnl-ecom",
     badge: "Mới · 2026",
     title: "Mẫu P&L Ecom - Báo cáo lãi lỗ",
-    desc: "Lập P&L gian hàng TMĐT 5 tầng (Net Revenue  Gross  Contribution  Marketing  EBITDA). Preset phí TikTok Shop & Shopee 2026, có chẩn đoán margin và in PDF.",
+    desc: "Lập P&L gian hàng TMĐT 5 tầng (Net Revenue -> Gross -> Contribution -> Marketing -> EBITDA). Preset phí TikTok Shop & Shopee 2026, có chẩn đoán margin và in PDF.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /><polyline points="2 20 22 20" />

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { EMPTY_CV } from "@/lib/cv/types";
 import type { CVData, CVTemplate, QuotaStatus, AIFeedback } from "@/lib/cv/types";
+import Icon from "@/components/icons/Icon";
 
 function uid() {
   return Math.random().toString(36).slice(2, 10);
@@ -90,7 +91,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
       if (wm) {
         setMsg({ ok: false, text: "Đã tải PDF có watermark - upgrade Pro 49k để bỏ watermark vĩnh viễn" });
       } else {
-        setMsg({ ok: true, text: `✓ Đã tải! Còn ${remaining} lượt free.` });
+        setMsg({ ok: true, text: `Đã tải! Còn ${remaining} lượt free.` });
       }
     } catch (e) {
       setMsg({ ok: false, text: e instanceof Error ? e.message : "Lỗi mạng" });
@@ -116,7 +117,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
       if (r.ok) {
         setFeedback(json.feedback);
         await refreshQuota();
-        setMsg({ ok: true, text: "✓ AI đã phân tích xong - xem ở tab Feedback" });
+        setMsg({ ok: true, text: "AI đã phân tích xong - xem ở tab Feedback" });
         setActiveSection("feedback");
       } else {
         setMsg({ ok: false, text: json.error || "Lỗi AI" });
@@ -139,7 +140,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
     { id: "education", label: "3. Học vấn" },
     { id: "skills", label: "4. Skills" },
     { id: "optional", label: "5. Mở rộng" },
-    { id: "feedback", label: "AI Feedback", badge: feedback ? "✓" : undefined },
+    { id: "feedback", label: "AI Feedback", badge: !!feedback },
   ];
 
   return (
@@ -148,7 +149,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
       <aside className="lg:sticky lg:top-24 lg:self-start space-y-4">
         <div>
           <Link href="/tools/cv-builder" className="text-[0.78rem] hover:underline" style={{ color: "#7da9ff" }}>
-            ← Về landing
+            <Icon name="arrow-left" size={14} className="inline-block align-[-2px] mr-1" />Về landing
           </Link>
           <h1 className="t-h3 text-white mt-2">CV Builder</h1>
         </div>
@@ -168,7 +169,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
               }}
             >
               <span>{s.label}</span>
-              {s.badge && <span className="text-[0.7rem]" style={{ color: "#5fffaa" }}>{s.badge}</span>}
+              {s.badge && <Icon name="check" size={14} color="#5fffaa" />}
             </button>
           ))}
         </nav>
@@ -207,7 +208,7 @@ export default function CVBuilderClient({ initialDraft, initialQuota }: Props) {
           </button>
           {quota.freeDownloadsRemaining <= 0 && !quota.isPro && (
             <Link href="/tools/cv-builder/upgrade" className="block text-center text-[0.78rem] font-semibold pt-1" style={{ color: "#ffd479" }}>
-              Hết lượt - Upgrade Pro 49k →
+              Hết lượt - Upgrade Pro 49k -&gt;
             </Link>
           )}
           <div className="text-[0.7rem] text-center" style={{ color: "var(--ink-faint)" }}>
@@ -554,7 +555,7 @@ function FeedbackSection({ feedback, onAnalyze, analyzing }: { feedback: AIFeedb
         <ul className="space-y-2">
           {feedback.strengths.map((s, i) => (
             <li key={i} className="flex items-start gap-3 text-[0.92rem]" style={{ color: "var(--ink-soft)" }}>
-              <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 text-[0.7rem] font-bold" style={{ background: "rgba(95,255,170,0.18)", color: "#5fffaa" }}>✓</span>
+              <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 text-[0.7rem] font-bold" style={{ background: "rgba(95,255,170,0.18)", color: "#5fffaa" }}><Icon name="check" size={12} strokeWidth={3} /></span>
               <span>{s}</span>
             </li>
           ))}

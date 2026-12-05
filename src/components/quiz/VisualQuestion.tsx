@@ -72,7 +72,7 @@ function SpatialDisplay({ source, transform, color }: { source: ShapeSpec; trans
         </div>
       </div>
       <div className="text-[0.88rem] font-medium px-3 py-1.5 rounded-md" style={{ background: "var(--st-04)", color: "var(--ink-soft)" }}>
-        {transform} →  ?
+        {transform} -&gt; ?
       </div>
     </div>
   );

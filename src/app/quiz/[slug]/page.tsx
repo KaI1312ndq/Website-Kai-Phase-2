@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { getQuiz, getQuizQuestions, getQuizArchetypes, getKnowledgeQuestions, QUIZZES } from "@/lib/quiz/compute";
 import QuizRunner from "@/components/quiz/QuizRunner";
 import KnowledgeQuizRunner from "@/components/quiz/KnowledgeQuizRunner";
+import Icon from "@/components/icons/Icon";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website";
 
@@ -87,7 +88,8 @@ export default async function QuizDetailPage({ params }: { params: Promise<{ slu
           <div className="relative max-w-[1100px] mx-auto px-6 md:px-10 pt-28 pb-10 md:pt-32 md:pb-14">
             <div className="mb-5">
               <Link href="/quiz" className="inline-flex items-center gap-1.5 text-[0.85rem] font-medium transition-colors hover:text-white" style={{ color: "var(--ink-mute)" }}>
-                ← Tất cả Quiz
+                <Icon name="arrow-left" size={14} />
+                Tất cả Quiz
               </Link>
             </div>
             <div className="section-tag">Quiz · Miễn phí</div>

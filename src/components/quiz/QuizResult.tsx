@@ -107,7 +107,7 @@ export default function QuizResult({ config, result, onRetake }: Props) {
             <div className="flex flex-wrap gap-2 mb-4">
               {secondary.strengths.slice(0, 4).map((s) => (
                 <span key={s} className="text-[0.8rem] px-2.5 py-1 rounded-md" style={{ background: `${secondary.color}15`, border: `1px solid ${secondary.color}33`, color: "var(--st-90)" }}>
-                  ✓ {s}
+                  <Icon name="check" size={12} className="inline-block align-[-1px] mr-1" />{s}
                 </span>
               ))}
             </div>
@@ -181,10 +181,10 @@ export default function QuizResult({ config, result, onRetake }: Props) {
               return (
                 <div key={d.a + d.b}>
                   <div className="flex items-center justify-between text-[0.85rem] mb-2">
-                    <span className={aSelected ? "font-bold text-white" : ""} style={{ color: aSelected ? "white" : "var(--st-50)" }}>
+                    <span className={aSelected ? "font-bold text-white" : ""} style={{ color: aSelected ? "var(--ink)" : "var(--st-50)" }}>
                       {d.a} · {DICH_LABELS[d.a]}
                     </span>
-                    <span className={!aSelected ? "font-bold text-white" : ""} style={{ color: !aSelected ? "white" : "var(--st-50)" }}>
+                    <span className={!aSelected ? "font-bold text-white" : ""} style={{ color: !aSelected ? "var(--ink)" : "var(--st-50)" }}>
                       {DICH_LABELS[d.b]} · {d.b}
                     </span>
                   </div>
@@ -229,7 +229,7 @@ export default function QuizResult({ config, result, onRetake }: Props) {
           <ul className="flex flex-col gap-2 list-none">
             {archetype.strengths.map((s) => (
               <li key={s} className="text-[0.9rem] flex items-start gap-2" style={{ color: "var(--st-90)" }}>
-                <span style={{ color: "#5fffaa" }}>•</span>
+                <Icon name="dot" size={14} color="#5fffaa" className="flex-shrink-0 mt-1" />
                 <span>{s}</span>
               </li>
             ))}
@@ -243,7 +243,7 @@ export default function QuizResult({ config, result, onRetake }: Props) {
           <ul className="flex flex-col gap-2 list-none">
             {archetype.weaknesses.map((s) => (
               <li key={s} className="text-[0.9rem] flex items-start gap-2" style={{ color: "var(--st-90)" }}>
-                <span style={{ color: "#ffd479" }}>•</span>
+                <Icon name="dot" size={14} color="#ffd479" className="flex-shrink-0 mt-1" />
                 <span>{s}</span>
               </li>
             ))}
@@ -351,7 +351,7 @@ export default function QuizResult({ config, result, onRetake }: Props) {
           className="text-[0.88rem] font-semibold transition-colors hover:text-white"
           style={{ color: "var(--ink-mute)" }}
         >
-          ↻ Làm lại bài test
+          <Icon name="rotate-ccw" size={14} className="inline-block align-[-2px] mr-1.5" />Làm lại bài test
         </button>
       </div>
     </div>

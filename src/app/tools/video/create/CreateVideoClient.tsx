@@ -25,6 +25,7 @@ import {
 import type { VideoTier, VideoDuration } from "@/lib/video/types";
 import { PresetIcon, CharacterPortrait, WardrobeIcon, PlayIcon } from "@/components/video/PresetIcon";
 import ProductImageUpload from "@/components/video/ProductImageUpload";
+import Icon from "@/components/icons/Icon";
 
 interface UploadedImage { url: string; path: string; name: string; }
 
@@ -353,7 +354,7 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
 
           <div className="flex justify-end">
             <button type="button" disabled={!canNext1} onClick={() => setStep(2)} className="btn btn-primary disabled:opacity-50">
-              Tiếp tục →
+              Tiếp tục <Icon name="arrow-right" size={16} />
             </button>
           </div>
         </div>
@@ -425,7 +426,7 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
                 {customAvatarUrl ? (
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={customAvatarUrl} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-2" style={{ borderColor: "rgba(168,85,247,0.4)" }} />
+                    <img src={customAvatarUrl} alt="Ảnh avatar tuỳ chỉnh" className="w-20 h-20 rounded-full object-cover border-2" style={{ borderColor: "rgba(168,85,247,0.4)" }} />
                     <div className="flex-1">
                       <div className="text-sm text-white">Avatar đã upload</div>
                       <button
@@ -702,7 +703,7 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
                   })}
                 </div>
                 <p className="text-[11px] mt-2" style={{ color: "var(--ink-mute)" }}>
-                  Nút ▶ nghe thử sẽ hoạt động khi Phase 4 tích hợp FPT.AI TTS thật.
+                  Nút <Icon name="play" size={12} className="inline-block align-[-1px]" /> nghe thử sẽ hoạt động khi Phase 4 tích hợp FPT.AI TTS thật.
                 </p>
               </div>
             </div>
@@ -725,9 +726,9 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
           </label>
 
           <div className="flex justify-between pt-2">
-            <button type="button" onClick={() => setStep(1)} className="btn btn-ghost">← Quay lại</button>
+            <button type="button" onClick={() => setStep(1)} className="btn btn-ghost"><Icon name="arrow-left" size={16} /> Quay lại</button>
             <button type="button" disabled={!canNext2} onClick={() => setStep(3)} className="btn btn-primary disabled:opacity-50">
-              Tiếp tục →
+              Tiếp tục <Icon name="arrow-right" size={16} />
             </button>
           </div>
         </div>
@@ -740,7 +741,7 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
             <Row label="Loại video" value={preset.label} />
             <Row label="Tier" value={`${TIER_LABELS[tier]} (${duration}s)`} />
             <Row label="Chi phí" value={`${tokenCost} token (6 cảnh)`} highlight />
-            <Row label="Flow" value={`${flow.label} - ${sceneLabels.join(" → ")}`} />
+            <Row label="Flow" value={`${flow.label} - ${sceneLabels.join(" -> ")}`} />
             <Row label="Ảnh sản phẩm" value={productImages.length > 0 ? `${productImages.length} ảnh đã upload` : "Không"} />
             <Row label="Sản phẩm" value={productName} />
             <Row label="USP" value={productDescription} />
@@ -766,7 +767,7 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
               <div className="font-semibold text-red-400">Không đủ token</div>
               <p className="text-sm mt-1" style={{ color: "var(--ink-soft)" }}>
                 Bạn cần {tokenCost} token nhưng đang có {tokenBalance}.{" "}
-                <Link href="/tools/video/topup" className="underline">Nạp thêm →</Link>
+                <Link href="/tools/video/topup" className="underline">Nạp thêm -&gt;</Link>
               </p>
             </div>
           )}
@@ -778,9 +779,9 @@ export default function CreateVideoClient({ tokenBalance }: Props) {
           )}
 
           <div className="flex justify-between">
-            <button type="button" onClick={() => setStep(2)} className="btn btn-ghost">← Quay lại</button>
+            <button type="button" onClick={() => setStep(2)} className="btn btn-ghost"><Icon name="arrow-left" size={16} /> Quay lại</button>
             <button type="button" disabled={!canSubmit || submitting} onClick={handleSubmit} className="btn btn-primary disabled:opacity-50">
-              {submitting ? "Đang tạo..." : `Trừ ${tokenCost} token + tạo 6 cảnh →`}
+              {submitting ? "Đang tạo..." : <>Trừ {tokenCost} token + tạo 6 cảnh <Icon name="arrow-right" size={16} /></>}
             </button>
           </div>
         </div>

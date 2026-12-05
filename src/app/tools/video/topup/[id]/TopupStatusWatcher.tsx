@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Icon from "@/components/icons/Icon";
 
 interface Props {
   paymentId: string;
@@ -65,7 +66,7 @@ export default function TopupStatusWatcher({ paymentId, initialStatus, tokensRec
   if (status === "completed") {
     return (
       <div className="card-glass p-5 mb-6 text-center" style={{ background: "rgba(16, 185, 129, 0.1)", borderColor: "rgba(16, 185, 129, 0.3)" }}>
-        <div className="text-2xl mb-2">✅</div>
+        <div className="flex justify-center mb-2"><Icon name="check-circle" size={32} color="#10b981" /></div>
         <div className="t-h4 text-white mb-1">Thanh toán thành công!</div>
         <p style={{ color: "var(--ink-soft)" }}>
           {tokensReceived.toLocaleString("vi-VN")} token đã được cộng vào tài khoản.

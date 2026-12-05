@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const POPULAR_LINKS = [
-  { href: "/tools", label: "Tools miễn phí", desc: "3 tools tính phí sàn, ROAS, P&L", icon: "tool" as const, color: "#4ad6ff" },
-  { href: "/quiz", label: "Test miễn phí", desc: "MBTI, Phong cách lãnh đạo, Hướng nghiệp", icon: "test-tube" as const, color: "#a78bff" },
-  { href: "/blog", label: "Blog & Insights", desc: "50+ bài về Ecom, Performance, Career", icon: "book-open" as const, color: "#5fffaa" },
+  { href: "/tools", label: "Tools miễn phí", desc: "Tính phí sàn, ROAS, P&L, thuế TNCN, tách nền ảnh", icon: "tool" as const, color: "#4ad6ff" },
+  { href: "/quiz", label: "Test miễn phí", desc: "MBTI, DISC, IQ, Phong cách lãnh đạo, Hướng nghiệp", icon: "test-tube" as const, color: "#a78bff" },
+  { href: "/blog", label: "Blog & Insights", desc: "Bài viết về Ecom, Performance, Career", icon: "book-open" as const, color: "#5fffaa" },
   { href: "/ecom-foundation", label: "Khoá Ecom Foundation", desc: "12 buổi build P&L thực chiến", icon: "graduation-cap" as const, color: "#7da9ff" },
 ];
 

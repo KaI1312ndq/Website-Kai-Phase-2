@@ -52,19 +52,19 @@ const stats = [
   },
   {
     icon: <IconCoin />,
-    num: 10,
-    suffix: "B+",
+    num: 8,
+    suffix: "-10 tỷ",
     label: "Ngân sách / tháng",
     sub: "Quản lý hiệu quả · ROAS >7x",
-    trend: "Tỷ VNĐ",
+    trend: "VNĐ",
     trendColor: "#7da9ff",
     color: "#7da9ff",
     chart: "M0 24 L20 20 L40 22 L60 16 L80 18 L100 12 L120 14 L140 8 L160 10 L180 4",
   },
   {
     icon: <IconUsers />,
-    num: 12,
-    suffix: "",
+    num: 10,
+    suffix: "+",
     label: "Thành viên team",
     sub: "Tuyển dụng · Đào tạo · Dẫn dắt",
     trend: "20+ Mentees",
@@ -89,16 +89,13 @@ const expertise = [
 
 const caseStudies = [
   { platform: "TikTok Shop · Fashion", metric: "11B", unit: "", label: "Doanh thu 3 ngày Super Brand Day", detail: "Top 1 TikTok Shop Fashion", role: "Lead Media + Content Strategy", award: "Best Commerce Campaign Gold - TikTok Awards 2024", tags: ["TikTok Shop", "Media", "KOC/KOL"] },
-  { platform: "Multi-platform · Health & Beauty", metric: "60", unit: "+", label: "Dự án triển khai đồng thời", detail: "TikTok · Shopee · Meta · Google", role: "Digital Marketing Manager", award: "Ngân sách 10B+/tháng, tăng trưởng 5-20%/tháng", tags: ["Performance", "Multi-platform", "ROAS"] },
+  { platform: "Multi-platform · Health & Beauty", metric: "60", unit: "+", label: "Dự án triển khai đồng thời", detail: "TikTok · Shopee · Meta · Google", role: "Digital Marketing Manager", award: "Ngân sách 8-10 tỷ/tháng, tăng trưởng 5-20%/tháng", tags: ["Performance", "Multi-platform", "ROAS"] },
   { platform: "Multi-platform · Health & Beauty 2", metric: "5-20", unit: "%", label: "Tăng trưởng tháng-on-tháng", detail: "Quản lý team Performance", role: "Team Lead", award: "", tags: ["Performance", "Growth"] },
-  { platform: "Sắp cập nhật", metric: "-", unit: "", label: "Case study thứ 4", detail: "", role: "", award: "", tags: [] as string[] },
-  { platform: "Sắp cập nhật", metric: "-", unit: "", label: "Case study thứ 5", detail: "", role: "", award: "", tags: [] as string[] },
-  { platform: "Sắp cập nhật", metric: "-", unit: "", label: "Case study thứ 6", detail: "", role: "", award: "", tags: [] as string[] },
 ];
 
 const timeline = [
-  { year: "2025 – Nay", title: "Digital Marketing Manager · UpBase", desc: "Xây dựng & phát triển đội ngũ 10 nhân sự trong 5 tháng. Quản lý ngân sách team 8-10 tỷ/tháng, cover doanh thu 50-70 tỷ/tháng. Quản lý 60+ dự án đa nền tảng TikTok, Shopee, Meta, Website, O2O. Mở rộng kênh sang Philippines từ con số 0.", current: true, logo: "UpBase" },
-  { year: "T1/2024 – 2025", title: "Ecommerce Executive · UpBase", desc: "Triển khai TikTok Ads cho 18 gian hàng, GMV ~7 tỷ/tháng. Lên plan IMC cho 3 thương hiệu ngân sách ~500M/campaign đạt ROI 6. Mentor 2 nhân sự, nhân viên xuất sắc 2024 & giải nhất dự án tối ưu hoá vận hành.", current: false, logo: "UpBase" },
+  { year: "2025 - Nay", title: "Digital Marketing Manager · UpBase", desc: "Xây dựng & phát triển đội ngũ 10 nhân sự trong 5 tháng. Quản lý ngân sách team 8-10 tỷ/tháng, cover doanh thu 50-70 tỷ/tháng. Quản lý 60+ dự án đa nền tảng TikTok, Shopee, Meta, Website, O2O. Mở rộng kênh sang Philippines từ con số 0.", current: true, logo: "UpBase" },
+  { year: "T1/2024 - 2025", title: "Ecommerce Executive · UpBase", desc: "Triển khai TikTok Ads cho 18 gian hàng, GMV ~7 tỷ/tháng. Lên plan IMC cho 3 thương hiệu ngân sách ~500M/campaign đạt ROI 6. Mentor 2 nhân sự, nhân viên xuất sắc 2024 & giải nhất dự án tối ưu hoá vận hành.", current: false, logo: "UpBase" },
   { year: "2023", title: "Ecommerce Executive · The Bad God", desc: "Vận hành TikTok Shop & Shopee cho thương hiệu thời trang. Booking KOC/KOL, content performance, media buying.", current: false, logo: "TheBadGod" },
   { year: "2022", title: "Ecommerce Junior · Bigmi / Xiaomi Vietnam", desc: "Vận hành sàn TMĐT, hỗ trợ triển khai campaigns cho ngành hàng gia dụng.", current: false, logo: "Xiaomi" },
   { year: "2021", title: "Bắt đầu hành trình Ecommerce", desc: "Sinh viên Greenwich BTEC FPT. Bắt đầu với Shopee & Facebook Ads từ năm 2 đại học.", current: false, logo: "" },
@@ -106,14 +103,14 @@ const timeline = [
 
 const faqs = [
   { q: "Khoá Foundation Ecommerce dành cho ai?", a: "Sinh viên muốn vào ngành TMĐT, người mới đi làm chuyển sang Ecom, marketer trẻ đang làm sàn nhưng muốn nâng tư duy. Không phù hợp nếu bạn đã hơn 3 năm Ecom expert - sẽ quá cơ bản." },
-  { q: "Lộ trình 12 buổi gồm những gì?", a: "5 module: Tư duy thị trường (2 buổi) · Chiến lược SP (1 buổi) · Vận hành sàn (2 buổi) · Performance Ads (4 buổi) · Data & Plan + Capstone (3 buổi). Mỗi buổi 2–3h, có quiz cuối buổi và bài thu hoạch Sheet. Chi tiết từng buổi xem ở trang Khoá học." },
+  { q: "Lộ trình 12 buổi gồm những gì?", a: "5 module: Tư duy thị trường (2 buổi) · Chiến lược SP (1 buổi) · Vận hành sàn (2 buổi) · Performance Ads (4 buổi) · Data & Plan + Capstone (3 buổi). Mỗi buổi 2-3h, có quiz cuối buổi và bài thu hoạch Sheet. Chi tiết từng buổi xem ở trang Khoá học." },
   { q: "Học phí bao nhiêu?", a: "Khoá 1 mở bán testing chỉ 999.000đ - giới hạn 7 học viên. Early-bird các khoá sau 2.999.000đ. Giá chuẩn 4.999.000đ. Đăng ký nhóm 2+ người giảm thêm 10%." },
   { q: "Sau khoá có hỗ trợ gì?", a: "3 tháng mentoring 1-1 (tối thiểu 2 tuần/buổi) - career advice, CV review, technical Q&A, apply công việc. Thêm slide + template + Zalo group hỗ trợ vĩnh viễn." },
   { q: "Apply thế nào?", a: "Vào trang Khoá học, điền application. Mình sẽ liên hệ trong 24h đặt lịch quick meet 15 phút để 2 bên cùng đánh giá phù hợp. Sau đó mới chuyển khoản - apply không phải nộp tiền là vào." },
 ];
 
 const mentorFeatures = [
-  { icon: <IconUsers />, label: "Lớp nhỏ", val: "1–7 người" },
+  { icon: <IconUsers />, label: "Lớp nhỏ", val: "1-7 người" },
   { icon: <IconCalendar />, label: "Thời gian", val: "12 buổi · 6 tuần" },
   { icon: <IconHeart />, label: "Mentoring 1-1", val: "3 tháng tiếp theo" },
   { icon: <IconPin />, label: "Hình thức", val: "100% Offline · Hà Nội" },
@@ -139,7 +136,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
   const tone = themeResolved === "light"
     ? { bgA: "2e", borderA: "60" }   // hex 0x2e = 46/255 ≈ 18%, 0x60 = 96/255 ≈ 38%
     : { bgA: "15", borderA: "25" };  // hex 0x15 = 21/255 ≈ 8%, 0x25 = 37/255 ≈ 15%
-  // Map Sanity  display shape, fall back to hardcoded if empty
+  // Map Sanity -> display shape, fall back to hardcoded if empty
   const caseStudyList = sanityCaseStudies && sanityCaseStudies.length
     ? sanityCaseStudies.map((c) => ({
         platform: [c.platforms?.join(" · "), c.brand].filter(Boolean).join(" · ") || c.title || "-",
@@ -153,6 +150,8 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
         slug: c.slug?.current,
       }))
     : caseStudies.map((c) => ({ ...c, slug: undefined as string | undefined }));
+  // Ẩn thẻ placeholder rỗng (không có số liệu lẫn mô tả) thay vì hiện thẻ trống
+  const visibleCaseStudies = caseStudyList.filter((c) => !(c.metric === "-" && !c.label) && !/sắp cập nhật/i.test(c.platform));
 
   const timelineList = sanityTimeline && sanityTimeline.length
     ? sanityTimeline.map((t) => ({
@@ -230,7 +229,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                   {[
                     { val: "5+", label: "Năm kinh nghiệm" },
                     { val: "60+", label: "Dự án Ecom" },
-                    { val: "10B+", label: "Ngân sách / tháng" },
+                    { val: "8-10 tỷ", label: "Ngân sách / tháng" },
                     { val: "20+", label: "Mentees" },
                   ].map((s) => (
                     <div key={s.label}>
@@ -383,7 +382,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                 >
                   {w}
                 </span>
-                <span className="text-[2rem] grad-text">✦</span>
+                <span className="inline-flex" aria-hidden="true" style={{ color: "#7da9ff" }}><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg></span>
               </span>
             ))}
           />
@@ -410,7 +409,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                   Hơn 5 năm kinh nghiệm trong lĩnh vực <strong className="text-white">Digital Marketing và Ecommerce</strong>. Tập trung vào hiệu quả thực tế, xây dựng hệ thống, đội nhóm và chiến lược tăng trưởng.
                 </p>
                 <p className="t-body mb-8 max-w-[480px]">
-                  Tại <strong className="text-white">UpBase</strong>, quản lý team 12 người phụ trách 60+ dự án trên TikTok Shop, Shopee, Meta, Google với ngân sách <strong className="text-white">10 tỷ VNĐ/tháng</strong>.
+                  Tại <strong className="text-white">UpBase</strong>, quản lý team hơn 10 người phụ trách 60+ dự án trên TikTok Shop, Shopee, Meta, Google với ngân sách <strong className="text-white">8-10 tỷ VNĐ/tháng</strong>.
                 </p>
                 <Link href="/ve-toi" className="btn btn-ghost">
                   Tìm hiểu thêm về tôi
@@ -475,7 +474,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
             <Reveal delay={0.08}><h2 className="t-h2 mb-3 text-white">Case <span className="grad-text">Studies.</span></h2></Reveal>
             <Reveal delay={0.14}><p className="t-caption mb-12 max-w-[480px]">Những con số thực tế từ các dự án đã triển khai.</p></Reveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-              {caseStudyList.map((cs, i) => {
+              {visibleCaseStudies.map((cs, i) => {
                 const inner = (
                   <motion.div whileHover={{ y: -6 }} transition={{ type: "spring", stiffness: 260, damping: 22 }}
                     className="glass-grad p-6 md:p-7 h-full group">
@@ -504,7 +503,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                     )}
                     {cs.slug && (
                       <div className="text-[0.78rem] font-semibold mt-3 pt-3 border-t grad-text group-hover:underline" style={{ borderColor: "var(--line)" }}>
-                        Đọc chi tiết 
+                        Đọc chi tiết -&gt;
                       </div>
                     )}
                   </motion.div>
@@ -616,6 +615,8 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
         </section>
 
         {/* ═══════════════ TESTIMONIALS ═══════════════ */}
+        {/* Chỉ hiện khi có nhận xét thật từ Sanity - không hiện thẻ placeholder */}
+        {testimonialList && testimonialList.length > 0 && (
         <section id="testimonials" className="relative">
           <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-28 md:py-40">
             <Reveal><div className="section-tag">Nhận xét</div></Reveal>
@@ -623,21 +624,21 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
               <h2 className="t-h2 mb-12 text-white">Người đã làm việc<br /><span className="grad-text">cùng tôi nói gì.</span></h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-              {(testimonialList ?? [0, 1, 2].map(() => null)).map((t, i) => (
+              {testimonialList.map((t, i) => (
                 <Reveal key={i} delay={i * 0.1}>
                   <motion.div whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 260, damping: 22 }}
                     className="glass p-7 md:p-8 h-full">
-                    <div className="flex gap-0.5 mb-4">
-                      {[...Array(t?.rating || 5)].map((_, j) => <IconStar key={j} />)}
+                    <div className="flex gap-0.5 mb-4" role="img" aria-label={`${t.rating || 5} trên 5 sao`}>
+                      {[...Array(t.rating || 5)].map((_, j) => <IconStar key={j} />)}
                     </div>
                     <p className="text-[0.95rem] leading-[1.75] italic mb-6" style={{ color: "var(--ink-soft)" }}>
-                      "{t?.content || "Sắp cập nhật - nhận xét từ client hoặc đồng nghiệp."}"
+                      "{t.content}"
                     </p>
                     <div className="flex items-center gap-3 pt-4 border-t" style={{ borderColor: "var(--line)" }}>
                       <div className="w-10 h-10 rounded-full flex-shrink-0" style={{ background: "var(--grad-primary)" }} />
                       <div>
-                        <div className="text-[0.9rem] font-semibold tracking-tight text-white">{t?.name ? `${t.name}${t.role ? ` · ${t.role}` : ""}` : "Tên · Chức vụ"}</div>
-                        <div className="text-[0.78rem]" style={{ color: "var(--ink-mute)" }}>{t?.company || "Công ty"}</div>
+                        <div className="text-[0.9rem] font-semibold tracking-tight text-white">{`${t.name}${t.role ? ` · ${t.role}` : ""}`}</div>
+                        <div className="text-[0.78rem]" style={{ color: "var(--ink-mute)" }}>{t.company}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -646,6 +647,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
             </div>
           </div>
         </section>
+        )}
 
         {/* ═══════════════ MENTORING ═══════════════ */}
         <section id="mentoring" className="relative overflow-hidden">
@@ -682,7 +684,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                     { num: "M2", title: "Chiến lược sản phẩm", count: "1 buổi", items: ["Phân tích đối thủ", "Định vị USP & SWOT", "Customer journey"], color: "#7da9ff" },
                     { num: "M3", title: "Vận hành sàn", count: "2 buổi", items: ["Setup gian hàng AZ", "Tư duy giá & phí sàn", "Tồn kho · Điểm gian hàng (Mall vs non-Mall)"], color: "#a78bff" },
                     { num: "M4", title: "Performance Marketing", count: "4 buổi", items: ["Traffic & thuật toán", "Bộ chỉ số Marketing", "TikTok · Shopee · Facebook Ads · KOC"], color: "#ed52cb" },
-                    { num: "M5", title: "Data & Plan + Capstone", count: "3 buổi", items: ["Plan tháng/quý + IMC", "Plan 1 năm + P&L", "Phân tích data  giải pháp"], color: "#ffae13" },
+                    { num: "M5", title: "Data & Plan + Capstone", count: "3 buổi", items: ["Plan tháng/quý + IMC", "Plan 1 năm + P&L", "Phân tích data -> giải pháp"], color: "#ffae13" },
                   ].map((m, i) => (
                     <motion.div key={i}
                       initial={{ opacity: 0, x: -20 }}
@@ -764,7 +766,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
                     <div className="space-y-2 mb-6 pb-6 border-b" style={{ borderColor: "var(--st-08)" }}>
                       {[
                         "2 tháng học chính + 3 tháng mentoring",
-                        "Lớp nhỏ 1–5 người",
+                        "Lớp nhỏ 1-5 người",
                         "100% Offline tại Hà Nội",
                       ].map((b) => (
                         <div key={b} className="flex items-start gap-2 text-[0.82rem]" style={{ color: "var(--st-78)" }}>

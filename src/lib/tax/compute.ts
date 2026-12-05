@@ -74,7 +74,7 @@ export type TaxBracketDetail = {
   amount: number;
   /** Thuế tính ở bậc */
   tax: number;
-  /** "0–10M" hoặc "Trên 100M" - UI label */
+  /** "0-10M" hoặc "Trên 100M" - UI label */
   rangeLabel: string;
 };
 
@@ -134,7 +134,7 @@ export function computeTax(params: {
       ? `Trên ${formatInt(lastUpTo)}`
       : lastUpTo === 0
         ? `Đến ${formatInt(b.upTo)}`
-        : `${formatInt(lastUpTo)} – ${formatInt(b.upTo)}`;
+        : `${formatInt(lastUpTo)} - ${formatInt(b.upTo)}`;
     brackets.push({ rate: b.rate, amount, tax, rangeLabel });
     totalTax += tax;
     remaining -= amount;
