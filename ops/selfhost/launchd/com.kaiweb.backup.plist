@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.kaiweb.backup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/Kaiii/kai-web/app/current/ops/selfhost/run-with-env.sh</string>
+    <string>/bin/bash</string>
+    <string>/Users/Kaiii/kai-web/app/current/ops/selfhost/db.sh</string>
+    <string>backup</string>
+  </array>
+  <!-- 02:40 hằng ngày, lệch 02:00 của Media Omni -->
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>40</integer></dict>
+  <key>StandardOutPath</key><string>/Users/Kaiii/kai-web/logs/backup.log</string>
+  <key>StandardErrorPath</key><string>/Users/Kaiii/kai-web/logs/backup.err.log</string>
+</dict>
+</plist>

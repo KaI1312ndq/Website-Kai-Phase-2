@@ -1,0 +1,14 @@
+# Bản chạy: ~/.cloudflared/kai-web.yml trên M1. Tunnel riêng `kai-web`, tách khỏi `omni-mac` của Media Omni.
+tunnel: d2bc237a-b334-4c0d-ad7b-440b68a7e12a
+credentials-file: /Users/Kaiii/.cloudflared/d2bc237a-b334-4c0d-ad7b-440b68a7e12a.json
+originRequest:
+  connectTimeout: 10s
+  keepAliveTimeout: 90s
+ingress:
+  - hostname: www.nguyenducquang.website
+    service: http://127.0.0.1:3100
+  - hostname: nguyenducquang.website      # next.config.js tự 301 sang www
+    service: http://127.0.0.1:3100
+  - hostname: sb.nguyenducquang.website   # chỉ ảnh public của Storage
+    service: http://127.0.0.1:8201
+  - service: http_status:404

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { getSupabaseAdmin, toPublicSupabaseUrl } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     .getPublicUrl(path);
 
   return NextResponse.json({
-    url: publicUrl.publicUrl,
+    url: toPublicSupabaseUrl(publicUrl.publicUrl),
     path,
     size: file.size,
     name: file.name,

@@ -18,12 +18,13 @@ export const runtime = "nodejs";
  * header which Vercel adds on its cron invocations.
  */
 export async function GET(req: NextRequest) {
-  const isVercelCron = req.headers.get("x-vercel-cron") === "1";
+  // Chỉ tin header x-vercel-cron khi đang chạy trên Vercel; tự host (M1) bắt buộc Bearer CRON_SECRET.
+  const isVercelCron = process.env.VERCEL === "1" && req.headers.get("x-vercel-cron") === "1";
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = req.headers.get("authorization") ?? "";
   const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
 
-  if (!isVercelCron && cronSecret && bearer !== cronSecret) {
+  if (!isVercelCron && (!cronSecret || bearer !== cronSecret)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

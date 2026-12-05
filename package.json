@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "sanity": "sanity dev",
-    "migrate:sanity-supabase": "node --env-file=.env.local --import tsx scripts/migrate-sanity-to-supabase.ts"
+    "migrate:sanity-supabase": "node --env-file=.env.local --import tsx scripts/migrate-sanity-to-supabase.ts",
+    "deploy:m1": "bash scripts/deploy-m1.sh",
+    "m1:status": "bash scripts/m1-status.sh"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.3.3",

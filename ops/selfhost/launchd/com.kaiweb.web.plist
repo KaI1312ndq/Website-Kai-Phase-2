@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.kaiweb.web</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/Kaiii/kai-web/app/current/ops/selfhost/run-with-env.sh</string>
+    <string>node</string>
+    <string>node_modules/next/dist/bin/next</string>
+    <string>start</string>
+    <string>-p</string><string>3100</string>
+    <string>-H</string><string>127.0.0.1</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/Kaiii/kai-web/app/current</string>
+  <key>EnvironmentVariables</key><dict><key>NODE_OPTIONS</key><string>--max-old-space-size=1024</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Users/Kaiii/kai-web/logs/web.log</string>
+  <key>StandardErrorPath</key><string>/Users/Kaiii/kai-web/logs/web.err.log</string>
+</dict>
+</plist>

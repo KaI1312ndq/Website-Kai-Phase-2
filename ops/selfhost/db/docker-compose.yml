@@ -1,0 +1,126 @@
+# DB website tự host trên M1 (05/12/2026) — chép khuôn «DB THỬ» của Media Omni.
+# 4 dịch vụ: Postgres · PostgREST · Storage · nginx (thay Kong). Website không dùng Supabase Auth/Realtime.
+# Mọi cổng chỉ nghe 127.0.0.1. Chạy bằng ops/selfhost/db.sh (project `kai-db`, env ở ~/kai-web/db/.env), không `docker compose` tay.
+name: kai-db
+
+services:
+  db:
+    container_name: kai-db
+    image: supabase/postgres:17.6.1.136 # cùng bản với Media Omni (đã có sẵn trên M1, không tải thêm)
+    restart: unless-stopped
+    mem_limit: 768m
+    memswap_limit: 768m
+    shm_size: 256m
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - ${KAI_DB_HOME}/init/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
+      - ${KAI_DB_HOME}/init/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql:ro
+      - ${KAI_DB_HOME}/init/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - ${KAI_DB_HOME}/init/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:ro
+      - ${KAI_DB_HOME}/init/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
+      - ${KAI_DB_HOME}/init/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
+      - ${KAI_DB_HOME}/init/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
+      - ${KAI_DB_HOME}/data:/var/lib/postgresql/data
+      - kai-db-config:/etc/postgresql-custom
+      - ${KAI_HOME}/backups/db:/backups
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      PGPORT: 5432
+      POSTGRES_PORT: 5432
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: postgres
+      POSTGRES_DB: postgres
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP: 3600
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+      - -c
+      - log_min_messages=fatal
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=384MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - max_connections=40
+      - -c
+      - max_worker_processes=6
+      - -c
+      - max_parallel_workers=2
+      - -c
+      - jit=off
+
+  rest:
+    container_name: kai-db-rest
+    image: postgrest/postgrest:v14.18
+    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,graphql_public
+      PGRST_DB_MAX_ROWS: 1000
+      PGRST_DB_EXTRA_SEARCH_PATH: public,extensions
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_DB_POOL: 10
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+      PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET}
+      PGRST_APP_SETTINGS_JWT_EXP: 3600
+
+  storage:
+    container_name: kai-db-storage
+    image: supabase/storage-api:v1.98.7
+    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ANON_KEY: ${ANON_KEY}
+      SERVICE_KEY: ${SERVICE_ROLE_KEY}
+      AUTH_JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${POSTGRES_PASSWORD}@db:5432/postgres
+      STORAGE_PUBLIC_URL: ${PUBLIC_URL}
+      REQUEST_ALLOW_X_FORWARDED_PATH: "true"
+      FILE_SIZE_LIMIT: "52428800"
+      UPLOAD_SIGNED_URL_EXPIRATION_TIME: 7200
+      STORAGE_BACKEND: file
+      GLOBAL_S3_BUCKET: stub
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: stub
+      REGION: stub
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+    volumes:
+      - ${KAI_DB_HOME}/storage:/var/lib/storage
+
+  gw:
+    container_name: kai-db-gw
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    mem_limit: 48m
+    memswap_limit: 48m
+    depends_on:
+      - rest
+      - storage
+    ports:
+      - "127.0.0.1:8200:8200" # nội bộ: server Next gọi (SUPABASE_INTERNAL_URL)
+      - "127.0.0.1:8201:8201" # công khai qua Tunnel sb.nguyenducquang.website: chỉ ảnh public
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  kai-db-config:
