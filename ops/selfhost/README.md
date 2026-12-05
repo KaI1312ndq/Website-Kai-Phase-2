@@ -66,6 +66,12 @@ Lùi tay: `ls -t ~/kai-web/app/releases`, rồi `ln -sfn releases/<sha-cũ> ~/ka
 
 Vercel không build nữa (`vercel.json` `ignoreCommand`; đặt env `VERCEL_BUILD_ON_DEPLOY=1` trên Vercel nếu muốn bật lại).
 
+## Env
+
+- Sửa env: `ssh Kaiii@100.68.124.11` rồi sửa `~/kai-web/app/shared/.env.production`, hoặc từ máy dev: `echo 'KEY=giá trị' | ssh Kaiii@100.68.124.11 'bash ~/kai-web/app/current/ops/selfhost/setenv.sh'` (tự backup `.env.production.bak.<ts>`). Khoá server: `launchctl kickstart -k gui/$(id -u)/com.kaiweb.web`; khoá `NEXT_PUBLIC_*`: phải `npm run deploy:m1`.
+- Đừng để nano/editor mở file env lâu rồi lưu: nó ghi đè bằng nội dung cũ (đã từng xoá mất khoá Clerk).
+- Lấy lại khoá Sensitive từ Vercel (khi team Vercel hết bị chặn): `npm run envgrab`. Build preview tạm mã hoá env bằng khoá RSA của M1 (`~/kai-web/tmp/envgrab.key`), giải mã trên M1, chỉ điền khoá đang trống. Xong thì `npx vercel rm <preview> --yes` và `npm run deploy:m1`.
+
 ## Migration DB
 
 File SQL mới đặt ở `supabase/migrations/`, áp tay sau khi deploy:

@@ -86,7 +86,9 @@ cmd_backup() {
   out="$KAI_HOME/backups/db/kai-db-$ts.dump"
   docker exec kai-db pg_dump -U supabase_admin -d postgres -Fc -f "/backups/kai-db-$ts.dump"
   [ -s "$out" ] || die "dump rỗng: $out"
-  tar -C "$KAI_DB_HOME" -czf "$KAI_HOME/backups/storage/storage-$ts.tgz" storage
+  ( umask 077; tar -C "$KAI_DB_HOME" -czf "$KAI_HOME/backups/storage/storage-$ts.tgz" storage )
+  chmod 700 "$KAI_HOME/backups" "$KAI_HOME/backups/db" "$KAI_HOME/backups/storage"
+  chmod 600 "$out" "$KAI_HOME/backups/storage/storage-$ts.tgz"
   find "$KAI_HOME/backups/db" -name 'kai-db-*.dump' -mtime +14 -delete
   find "$KAI_HOME/backups/storage" -name 'storage-*.tgz' -mtime +14 -delete
   log "backup xong: $(du -h "$out" | cut -f1) DB + $(du -h "$KAI_HOME/backups/storage/storage-$ts.tgz" | cut -f1) Storage"
