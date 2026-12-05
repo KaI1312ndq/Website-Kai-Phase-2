@@ -17,6 +17,7 @@ export const PERSON_SAME_AS = [
   "https://www.facebook.com/quang.uc.571243",
   "https://www.instagram.com/ndq.kai/",
   "https://www.threads.com/@ndq.kai",
+  "https://www.wikidata.org/wiki/Q142386275",
 ];
 
 export const UPBASE = { "@type": "Organization", name: "UpBase Vietnam", url: "https://upbase.vn" };
@@ -43,7 +44,7 @@ export const personLd = {
     "Team Building", "Live Commerce", "P&L gian hàng", "Digital Marketing Vietnam",
   ],
   knowsLanguage: ["vi", "en"],
-  award: ["TikTok Awards 2024 - Best Commerce Campaign Gold"],
+  award: ["TikTok Ad Awards 2024 - Best Commerce Campaign Gold (Super Brand Day, The Bad God)"],
   hasOccupation: {
     "@type": "Occupation",
     name: "Digital Marketing Manager",

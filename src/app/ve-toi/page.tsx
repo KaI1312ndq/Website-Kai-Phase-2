@@ -34,7 +34,7 @@ const INFOBOX: [string, React.ReactNode][] = [
   ["Tổ chức", <a key="u" href="https://upbase.vn" target="_blank" rel="noopener" className="underline underline-offset-2">UpBase Vietnam</a>],
   ["Lĩnh vực", "Thương mại điện tử, Performance Marketing, TikTok Shop, Shopee"],
   ["Năm hoạt động", "2018 - nay"],
-  ["Giải thưởng", "TikTok Awards 2024, Best Commerce Campaign (Gold)"],
+  ["Giải thưởng", "TikTok Ad Awards 2024, Best Commerce Campaign (Gold)"],
   ["Website", "nguyenducquang.website"],
 ];
 
@@ -159,7 +159,7 @@ export default function AboutPage() {
                 <h2 className="t-h3 text-white mb-4">Thành tựu</h2>
                 <ul className="flex flex-col gap-3 t-body">
                   {[
-                    "TikTok Awards 2024: Best Commerce Campaign, giải Vàng (thành viên đội triển khai).",
+                    "TikTok Ad Awards 2024: giải Vàng Best Commerce Campaign cho chiến dịch Super Brand Day của The Bad God (thành viên đội triển khai phía thương hiệu).",
                     "Top 1 TikTok Shop ngành thời trang trong 3 ngày Super Brand Day.",
                     "Nhân viên xuất sắc UpBase 2024 và giải nhất dự án tối ưu hoá vận hành.",
                     "Xây dựng đội performance hơn 10 người trong 5 tháng, quản lý ngân sách 8-10 tỷ đồng/tháng.",
@@ -202,6 +202,18 @@ export default function AboutPage() {
                     </details>
                   ))}
                 </div>
+              </section>
+
+              <section>
+                <h2 className="t-h3 text-white mb-4">Nguồn tham khảo</h2>
+                <ul className="flex flex-col gap-2 t-body">
+                  <li>
+                    <a href="https://theinfluencer.vn/dem-trao-giai-tiktok-ad-awards-2024-vinh-danh-nhung-chien-dich-quang-cao-xuat-sac-cua-nam" target="_blank" rel="noopener" className="underline underline-offset-2">
+                      Đêm trao giải TikTok Ad Awards 2024: vinh danh những chiến dịch quảng cáo xuất sắc của năm
+                    </a>{" "}
+                    <span style={{ color: "var(--st-55)" }}>- The Influencer, 05/2024 (chiến dịch Super Brand Day của The Bad God, giải Vàng Best Commerce Campaign)</span>
+                  </li>
+                </ul>
               </section>
 
               <section>

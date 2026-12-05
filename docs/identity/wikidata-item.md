@@ -1,4 +1,8 @@
-# Bản nháp mục Wikidata: Nguyễn Đức Quảng
+# Mục Wikidata: Nguyễn Đức Quảng
+
+**Đã tạo 05/12/2026: [Q142386275](https://www.wikidata.org/wiki/Q142386275)** (tài khoản Quang1312). Đã có: P31 con người, P21, P27 Việt Nam, P106 digital marketer, P937 Hà Nội, P856 website, P6634 LinkedIn, P973 /ve-toi. Còn thiếu: P1559 tên gốc (vi), tham chiếu (P854) cho từng tuyên bố, P108 khi có mục UpBase. Nguồn độc lập dùng được: bài The Influencer / Advertising Vietnam về TikTok Ad Awards 2024 (Super Brand Day - The Bad God).
+
+## Bản nháp gốc
 
 Tạo tại https://www.wikidata.org/wiki/Special:NewItem (cần tài khoản Wikidata/Wikipedia, dùng chung).
 

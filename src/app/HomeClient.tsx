@@ -89,7 +89,7 @@ const expertise = [
 ];
 
 const caseStudies = [
-  { platform: "TikTok Shop · Fashion", metric: "11B", unit: "", label: "Doanh thu 3 ngày Super Brand Day", detail: "Top 1 TikTok Shop Fashion", role: "Lead Media + Content Strategy", award: "Best Commerce Campaign Gold - TikTok Awards 2024", tags: ["TikTok Shop", "Media", "KOC/KOL"] },
+  { platform: "TikTok Shop · Fashion", metric: "11B", unit: "", label: "Doanh thu 3 ngày Super Brand Day", detail: "Top 1 TikTok Shop Fashion", role: "Lead Media + Content Strategy", award: "Best Commerce Campaign Gold - TikTok Ad Awards 2024", tags: ["TikTok Shop", "Media", "KOC/KOL"] },
   { platform: "Multi-platform · Health & Beauty", metric: "60", unit: "+", label: "Dự án triển khai đồng thời", detail: "TikTok · Shopee · Meta · Google", role: "Digital Marketing Manager", award: "Ngân sách 8-10 tỷ/tháng, tăng trưởng 5-20%/tháng", tags: ["Performance", "Multi-platform", "ROAS"] },
   { platform: "Multi-platform · Health & Beauty", metric: "5-20", unit: "%", label: "Tăng trưởng tháng-on-tháng", detail: "Quản lý team Performance", role: "Team Lead", award: "", tags: ["Performance", "Growth"] },
 ];
