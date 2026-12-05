@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
-  const [sanityCaseStudies, sanityTestimonials, sanityTimeline, sanityBrands] = await Promise.all([
+  const [cmsCaseStudies, cmsTestimonials, cmsTimeline, cmsBrands] = await Promise.all([
     getCaseStudies().catch(() => []),
     getTestimonials().catch(() => []),
     getTimeline().catch(() => []),
@@ -19,10 +19,10 @@ export default async function Page() {
 
   return (
     <HomeClient
-      sanityCaseStudies={sanityCaseStudies}
-      sanityTestimonials={sanityTestimonials}
-      sanityTimeline={sanityTimeline}
-      sanityBrands={sanityBrands}
+      cmsCaseStudies={cmsCaseStudies}
+      cmsTestimonials={cmsTestimonials}
+      cmsTimeline={cmsTimeline}
+      cmsBrands={cmsBrands}
     />
   );
 }

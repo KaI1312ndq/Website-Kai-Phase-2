@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Heading } from "@/lib/blog/headings";
-import { urlFor } from "../../../sanity/lib/image";
 import { buildCoverUrl } from "@/lib/blog/cover-url";
 import BlogTOC from "./BlogTOC";
 import Icon, { type IconName } from "@/components/icons/Icon";
@@ -12,7 +11,7 @@ type RelatedPost = {
   slug: { current: string };
   category?: string;
   readTime?: number;
-  coverImage?: any;
+  coverUrl?: string | null;
 };
 
 type MostReadPost = {
@@ -181,8 +180,8 @@ export default function BlogSidebar({
           </div>
           <div className="flex flex-col gap-3">
             {relatedPosts.slice(0, 4).map((p) => {
-              const sanityImg = p.coverImage ? urlFor(p.coverImage).width(120).height(80).url() : undefined;
-              const img = buildCoverUrl({ sanityUrl: sanityImg, title: p.title, category: p.category, width: 128, height: 88 });
+              const coverImg = p.coverUrl || undefined;
+              const img = buildCoverUrl({ imageUrl: coverImg, title: p.title, category: p.category, width: 128, height: 88 });
               return (
                 <Link key={p._id} href={`/blog/${p.slug.current}`} className="flex gap-3 items-start group">
                   <div className="w-[64px] h-[44px] flex-shrink-0 rounded-md overflow-hidden flex items-center justify-center" style={{ background: "var(--grad-primary-soft)" }}>

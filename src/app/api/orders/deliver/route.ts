@@ -1,31 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendDeliveryEmail } from "@/lib/email/send-delivery";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { isAdmin } from "@/lib/admin";
 
 /**
- * Confirm payment + send file delivery email.
- * Quảng trigger qua /account/admin hoặc curl với ?secret.
+ * Xác nhận thanh toán + gửi email giao file. Chỉ admin (Clerk, isAdmin) gọi được,
+ * từ /account/admin/orders.
  *
- * POST /api/orders/deliver?secret=<SEED_SECRET>
- *   body: { orderId: string }  (Supabase uuid của orders.id)
+ * POST /api/orders/deliver
+ *   body: { orderId: string }  (uuid của orders.id)
  */
-
-function checkAuth(req: NextRequest): boolean {
-  const url = new URL(req.url);
-  const secret = url.searchParams.get("secret");
-  if (process.env.SEED_SECRET && secret === process.env.SEED_SECRET) return true;
-
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nguyenducquang.website").replace(/\/$/, "");
-  const origin = req.headers.get("origin")?.replace(/\/$/, "");
-  const referer = req.headers.get("referer") || "";
-  if (origin === siteUrl) return true;
-  if (referer.startsWith(siteUrl)) return true;
-  return false;
-}
 
 export async function POST(req: NextRequest) {
   try {
-    if (!checkAuth(req)) {
+    if (!(await isAdmin())) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

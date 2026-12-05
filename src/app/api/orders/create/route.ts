@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@sanity/client";
 import { auth } from "@clerk/nextjs/server";
 import { calculatePrice, generateOrderNumber, generateDownloadToken } from "@/lib/payment/config";
-import { getVoucherByCode } from "@/lib/queries";
+import { getVoucherByCode, getProductsByIds } from "@/lib/queries";
 import { normalizeCode, validateVoucher } from "@/lib/voucher";
 import { sendDeliveryEmail } from "@/lib/email/send-delivery";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 
 /**
- * Create new order with selected products.
- * Products vẫn ở Sanity (editorial). Order ghi vào Supabase.
+ * Tạo đơn với các sản phẩm đã chọn. Sản phẩm + voucher + đơn đều nằm trong Postgres.
+ * productIds nhận uuid mới hoặc _id Sanity cũ (giỏ hàng lưu từ trước khi chuyển).
  */
 
 const RATE_LIMIT = new Map<string, { count: number; resetAt: number }>();
@@ -54,25 +53,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "SĐT không hợp lệ" }, { status: 400 });
     }
 
-    // Fetch products từ Sanity (vẫn ở Sanity vì là editorial content)
-    const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-    if (!projectId || projectId === "placeholder") {
-      return NextResponse.json({ error: "Sanity not configured" }, { status: 500 });
+    const rows = await getProductsByIds(productIds.map(String), { activeOnly: true });
+    // Giữ thứ tự + loại trùng theo id thật
+    const products: Array<{ _id: string; title: string; price: number }> = [];
+    for (const raw of productIds.map(String)) {
+      const r = rows.find((x) => x.id === raw || x.sanity_id === raw);
+      if (r && !products.some((p) => p._id === r.id)) products.push({ _id: r.id, title: r.title, price: Number(r.price) });
     }
-    const sanity = createClient({
-      projectId,
-      dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-      apiVersion: "2024-01-01",
-      token: process.env.SANITY_API_WRITE_TOKEN,
-      useCdn: false,
-    });
 
-    const products = (await sanity.fetch(
-      `*[_type == "product" && active == true && _id in $ids] { _id, title, price }`,
-      { ids: productIds },
-    )) as Array<{ _id: string; title: string; price: number }>;
-
-    if (products.length !== productIds.length) {
+    const allFound = productIds.every((raw: unknown) => rows.some((x) => x.id === String(raw) || x.sanity_id === String(raw)));
+    if (products.length === 0 || !allFound) {
       return NextResponse.json({ error: "Một số sản phẩm không tồn tại hoặc đã hết bán" }, { status: 400 });
     }
 
@@ -80,7 +70,6 @@ export async function POST(req: NextRequest) {
     let total = bundle.total;
     let voucherDiscount = 0;
     let appliedCode: string | null = null;
-    let voucherDocId: string | null = null;
 
     if (voucherCode && typeof voucherCode === "string" && voucherCode.trim()) {
       const code = normalizeCode(voucherCode);
@@ -92,7 +81,6 @@ export async function POST(req: NextRequest) {
       voucherDiscount = check.discount;
       total = check.finalTotal;
       appliedCode = check.voucher.code;
-      voucherDocId = check.voucher._id;
     }
 
     let clerkUserId: string | null = null;
@@ -162,8 +150,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: itemsErr.message }, { status: 500 });
     }
 
-    // Log voucher usage + bump usedCount in Sanity
-    if (voucherDocId && appliedCode) {
+    // Giữ lượt voucher nguyên tử (consume_voucher kiểm tra còn lượt/còn hạn) + ghi lịch sử
+    if (appliedCode) {
+      const { data: consumed, error: vErr } = await sb.rpc("consume_voucher", { p_code: appliedCode });
+      if (vErr || consumed !== true) {
+        await sb.from("orders").delete().eq("id", created.id);
+        return NextResponse.json({ error: "Voucher: Mã đã hết lượt sử dụng hoặc hết hạn" }, { status: 400 });
+      }
       try {
         await sb.from("voucher_usage").insert({
           voucher_code: appliedCode,
@@ -171,7 +164,6 @@ export async function POST(req: NextRequest) {
           order_id: created.id,
           discount_amount: voucherDiscount,
         });
-        await sanity.patch(voucherDocId).inc({ usedCount: 1 }).commit();
       } catch (e) {
         console.warn("[orders/create] voucher_usage log failed:", e);
       }

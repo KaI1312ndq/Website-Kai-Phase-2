@@ -2,8 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { getCaseStudy, getCaseStudies } from "@/lib/queries";
-import { urlFor } from "../../../../sanity/lib/image";
-import { PortableText } from "@portabletext/react";
+import RichContent from "@/components/content/RichContent";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -37,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       type: "article",
       title,
       description,
-      images: cs.coverImage ? [{ url: urlFor(cs.coverImage).width(1200).height(630).url() }] : undefined,
+      images: cs.coverUrl ? [{ url: cs.coverUrl }] : undefined,
     },
   };
 }
@@ -61,7 +60,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
     related = (all || []).filter((x: any) => x.slug?.current !== slug && x.category === cs.category).slice(0, 3);
   } catch {}
 
-  const cover = cs.coverImage ? urlFor(cs.coverImage).width(1600).height(900).url() : null;
+  const cover = cs.coverUrl || null;
   const platforms: string[] = cs.platforms || [];
   const tags: string[] = cs.tags || [];
 
@@ -153,8 +152,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <section className="relative">
           <div className="max-w-[760px] mx-auto px-6 md:px-10 py-8 md:py-12">
             <div className="prose-ndq">
-              {cs.body ? (
-                <PortableText value={cs.body} />
+              {cs.contentHtml ? (
+                <RichContent html={cs.contentHtml} />
               ) : (
                 <p style={{ color: "var(--ink-mute)" }}>
                   Nội dung chi tiết đang được cập nhật. Trong lúc đó, xem thêm các case studies khác bên dưới.

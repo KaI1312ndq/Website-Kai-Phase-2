@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import GradientBlobs from "@/components/GradientBlobs";
 import Link from "next/link";
 import { getPaginatedPosts, getFeaturedPosts, getPopularTags } from "@/lib/queries";
-import { urlFor } from "../../../sanity/lib/image";
 import { buildCoverUrl } from "@/lib/blog/cover-url";
 import BlogFilterBar from "@/components/blog/BlogFilterBar";
 import TagCloud from "@/components/blog/TagCloud";
@@ -244,7 +243,7 @@ function FeaturedPostsGrid({ posts }: { posts: any[] }) {
           <div className="aspect-[16/9] overflow-hidden flex items-center justify-center" style={{ background: "var(--grad-primary-soft)" }}>
             <img
               src={buildCoverUrl({
-                sanityUrl: p.coverImage ? urlFor(p.coverImage).width(600).height(338).url() : undefined,
+                imageUrl: p.coverUrl || undefined,
                 title: p.title,
                 category: p.category,
               })}
@@ -290,7 +289,7 @@ function PostCard({ post }: { post: any }) {
       <div className="aspect-[16/9] flex items-center justify-center overflow-hidden" style={{ background: "var(--grad-primary-soft)" }}>
         <img
           src={buildCoverUrl({
-            sanityUrl: post.coverImage ? urlFor(post.coverImage).width(600).height(338).url() : undefined,
+            imageUrl: post.coverUrl || undefined,
             title: post.title,
             category: post.category,
             width: 600,

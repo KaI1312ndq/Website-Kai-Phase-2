@@ -1,19 +1,27 @@
-import { cookies } from "next/headers";
-import Link from "next/link";
+"use client";
 
-const ADMIN_SECRET = process.env.SEED_SECRET || "kai-seed-2026";
+import { useUser } from "@clerk/nextjs";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ADMIN_EMAILS = new Set<string>([
+  "qforwork13@gmail.com",
+  "quangkenno13122003@gmail.com",
+]);
 
 /**
- * Floating admin button - only renders when admin_session cookie is present.
- * Server component reads cookie -> client never sees this for non-admins.
+ * Nút nổi vào trang quản trị bài viết - chỉ hiện với tài khoản admin (Clerk).
+ * Chỉ là lối tắt giao diện; quyền thật được kiểm tra ở layout /account/admin và API.
  */
-export default async function AdminFAB() {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session")?.value;
-  if (session !== ADMIN_SECRET) return null;
+export default function AdminFAB() {
+  const { user, isLoaded } = useUser();
+  const pathname = usePathname() || "";
+  if (!isLoaded || !user || pathname.startsWith("/account/admin")) return null;
+  const emails = (user.emailAddresses || []).map((e) => e.emailAddress.toLowerCase());
+  if (!emails.some((e) => ADMIN_EMAILS.has(e))) return null;
 
   return (
-    <Link href="/admin/posts" title="Blog Admin" aria-label="Blog Admin"
+    <Link href="/account/admin/posts" title="Quản lý bài viết" aria-label="Quản lý bài viết"
       style={{
         position: "fixed", bottom: 24, right: 24, zIndex: 9999,
         width: 52, height: 52, borderRadius: 14,

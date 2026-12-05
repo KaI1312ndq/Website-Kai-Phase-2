@@ -4,12 +4,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getPost, getPosts, getRelatedPosts, getCommentsForPost, getMostReadPosts } from "@/lib/queries";
 import { getRelevantLinks } from "@/lib/blog/internal-links";
-import { urlFor } from "../../../../sanity/lib/image";
 import { buildCoverUrl } from "@/lib/blog/cover-url";
 import { extractHeadings } from "@/lib/blog/headings";
 import { extractFAQs, buildFAQPageSchema } from "@/lib/blog/faq-extractor";
 import BlogSidebar from "@/components/blog/BlogSidebar";
-import PortableTextWithIds from "@/components/blog/PortableTextWithIds";
+import RichContent from "@/components/content/RichContent";
 import CommentSection from "@/components/blog/CommentSection";
 import ReadingProgress from "@/components/blog/ReadingProgress";
 import ShareButtons from "@/components/blog/ShareButtons";
@@ -36,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const post = await getPost(slug);
     if (!post) return { title: "Bài viết" };
     const title = post.seoTitle || post.title;
-    const description = post.seoDescription || post.excerpt;
-    const image = post.coverImage ? urlFor(post.coverImage).width(1200).height(630).url() : undefined;
+    const description = post.seoDescription || post.excerpt || undefined;
+    const image = post.coverUrl || undefined;
     return {
       title,
       description,
@@ -50,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         url: `${SITE_URL}/blog/${slug}`,
         images: image ? [{ url: image, width: 1200, height: 630 }] : undefined,
         authors: ["Nguyễn Đức Quảng"],
-        publishedTime: post.publishedAt,
+        publishedTime: post.publishedAt || undefined,
       },
       twitter: { card: "summary_large_image", title, description },
     };
@@ -75,15 +74,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   } catch {}
 
   const image = buildCoverUrl({
-    sanityUrl: post.coverImage ? urlFor(post.coverImage).width(1600).height(900).url() : undefined,
+    imageUrl: post.coverUrl || undefined,
     title: post.title || "",
     category: post.category,
     width: 1600,
     height: 900,
   });
-  const headings = extractHeadings(post.body || []);
+  const headings = extractHeadings(post.contentJson);
   const relevantLinks = getRelevantLinks(post.category, post.tags || [], post.title || "");
-  const faqs = extractFAQs(post.body || []);
+  const faqs = extractFAQs(post.contentJson);
   const faqSchema = buildFAQPageSchema(faqs);
 
   const articleLd = {
@@ -93,7 +92,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     description: post.excerpt || post.seoDescription,
     image: image ? [image] : undefined,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
     author: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", url: SITE_URL },
     publisher: { "@type": "Person", "@id": "https://www.nguyenducquang.website/#person", name: "Nguyễn Đức Quảng", logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${slug}` },
@@ -200,7 +199,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           {image && (
             <div className="relative max-w-[1300px] mx-auto px-6 md:px-10 pb-12 md:pb-16">
               <div className="relative aspect-[16/9] rounded-2xl overflow-hidden" style={{ border: "1px solid var(--line)" }}>
-                <img src={image} alt={post.title} className="w-full h-full object-cover" />
+                <img src={image} alt={post.coverAlt || post.title} className="w-full h-full object-cover" />
               </div>
             </div>
           )}
@@ -213,8 +212,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               {/* Article content + post-content blocks */}
               <div className="min-w-0 flex flex-col">
                 <article className="prose-ndq">
-                  {post.body ? (
-                    <PortableTextWithIds value={post.body} />
+                  {post.contentHtml ? (
+                    <RichContent html={post.contentHtml} />
                   ) : (
                     <p style={{ color: "var(--ink-mute)" }}>Nội dung đang được cập nhật...</p>
                   )}
@@ -313,7 +312,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                     <div className="aspect-[16/9] flex items-center justify-center overflow-hidden" style={{ background: "var(--grad-primary-soft)" }}>
                       <img
                         src={buildCoverUrl({
-                          sanityUrl: p.coverImage ? urlFor(p.coverImage).width(600).height(338).url() : undefined,
+                          imageUrl: p.coverUrl || undefined,
                           title: p.title,
                           category: p.category,
                           width: 600,

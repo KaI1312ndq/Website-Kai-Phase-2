@@ -7,8 +7,7 @@ import GradientBlobs from "@/components/GradientBlobs";
 import Icon from "@/components/icons/Icon";
 import StarRating from "@/components/StarRating";
 import { getProductBySlug, getAllProductSlugs } from "@/lib/queries";
-import { urlFor } from "../../../../sanity/lib/image";
-import { PortableText } from "@portabletext/react";
+import RichContent from "@/components/content/RichContent";
 import ProductDetailClient from "./ProductDetailClient";
 import PublicVouchers from "@/components/voucher/PublicVouchers";
 
@@ -28,16 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = await getProductBySlug(slug).catch(() => null);
   if (!product) return { title: "Sản phẩm" };
 
-  const image = product.coverImage ? urlFor(product.coverImage).width(1200).height(630).url() : undefined;
+  const image = product.coverUrl || undefined;
 
   return {
     title: `${product.title} - ${product.price.toLocaleString("vi-VN")}đ`,
-    description: product.shortDescription,
+    description: product.shortDescription || undefined,
     alternates: { canonical: `/shop/${slug}` },
     openGraph: {
       type: "website",
       title: `${product.title} - ${product.price.toLocaleString("vi-VN")}đ`,
-      description: product.shortDescription,
+      description: product.shortDescription || undefined,
       url: `${SITE_URL}/shop/${slug}`,
       images: image ? [{ url: image, width: 1200, height: 630 }] : undefined,
     },
@@ -51,7 +50,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const product = await getProductBySlug(slug).catch(() => null);
   if (!product) notFound();
 
-  const image = product.coverImage ? urlFor(product.coverImage).width(1200).height(630).url() : undefined;
+  const image = product.coverUrl || undefined;
   const reviews = product.reviews || [];
   const relatedProducts = product.relatedProducts || [];
   const avgRating =
@@ -63,8 +62,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    description: product.shortDescription,
-    image: product.coverImage ? urlFor(product.coverImage).width(1200).url() : undefined,
+    description: product.shortDescription || undefined,
+    image: product.coverUrl || undefined,
     offers: {
       "@type": "Offer",
       price: product.price,
@@ -122,16 +121,16 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-10 items-start">
               {/* Gallery */}
               <div className="flex flex-col gap-3">
-                {product.coverImage && (
+                {product.coverUrl && (
                   <div className="rounded-2xl overflow-hidden aspect-[4/3]" style={{ background: "var(--grad-primary-soft)" }}>
-                    <img src={urlFor(product.coverImage).width(1200).url()} alt={product.title} className="w-full h-full object-cover" />
+                    <img src={product.coverUrl} alt={product.title} className="w-full h-full object-cover" />
                   </div>
                 )}
-                {Array.isArray(product.mockupImages) && product.mockupImages.length > 0 && (
+                {product.mockupUrls.length > 0 && (
                   <div className="grid grid-cols-4 gap-2">
-                    {product.mockupImages.slice(0, 4).map((img: any, i: number) => (
+                    {product.mockupUrls.slice(0, 4).map((img: string, i: number) => (
                       <div key={i} className="rounded-lg overflow-hidden aspect-square" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
-                        <img src={urlFor(img).width(300).url()} alt={`${product.title} mockup ${i + 1}`} className="w-full h-full object-cover" />
+                        <img src={img} alt={`${product.title} mockup ${i + 1}`} className="w-full h-full object-cover" />
                       </div>
                     ))}
                   </div>
@@ -252,13 +251,13 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         </section>
 
         {/* Long description */}
-        {product.longDescription && (
+        {product.contentHtml && (
           <section className="relative border-b" style={{ borderColor: "var(--line)" }}>
             <div className="max-w-[820px] mx-auto px-6 md:px-10 py-14 md:py-20">
               <div className="section-tag">Mô tả chi tiết</div>
               <h2 className="t-h2 mb-8 text-white">Tất cả những gì <span className="grad-text">bạn cần biết.</span></h2>
               <article className="prose-ndq">
-                <PortableText value={product.longDescription} />
+                <RichContent html={product.contentHtml} />
               </article>
             </div>
           </section>
@@ -283,7 +282,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-white" style={{ background: "var(--grad-primary)" }}>
                         {r.reviewerAvatar ? (
-                          <img src={urlFor(r.reviewerAvatar).width(80).height(80).url()} alt={r.reviewerName} className="w-full h-full object-cover rounded-full" />
+                          <img src={r.reviewerAvatar} alt={r.reviewerName} className="w-full h-full object-cover rounded-full" />
                         ) : (
                           r.reviewerName.split(" ").map((s: string) => s[0]).slice(-2).join("").toUpperCase()
                         )}
@@ -324,8 +323,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 {relatedProducts.map((p: any) => (
                   <Link key={p._id} href={`/shop/${p.slug.current}`} className="rounded-2xl overflow-hidden flex flex-col group" style={{ background: "var(--st-03)", border: "1px solid var(--line)" }}>
                     <div className="aspect-[4/3] overflow-hidden" style={{ background: "var(--grad-primary-soft)" }}>
-                      {p.coverImage ? (
-                        <img src={urlFor(p.coverImage).width(600).url()} alt={p.title} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                      {p.coverUrl ? (
+                        <img src={p.coverUrl} alt={p.title} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-[0.78rem] uppercase tracking-[0.2em] grad-text font-semibold">{p.category}</div>
                       )}

@@ -1,19 +1,17 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { DEFAULT_BRANDS, distributeToRows, type BrandEntry } from "@/lib/brand-data";
-import { urlFor } from "../../sanity/lib/image";
 
-export type SanityBrand = {
+export type CmsBrand = {
   _id: string;
   name: string;
-  logo?: any;
-  url?: string;
-  order?: number;
+  logoUrl?: string | null;
+  url?: string | null;
 };
 
 type DisplayBrand = {
   name: string;
-  /** ready-to-use src (data URL or Sanity CDN URL) */
+  /** src dùng ngay (data URL hoặc URL storage) */
   img?: string;
   url?: string;
 };
@@ -69,18 +67,18 @@ function fallbackToDisplay(b: BrandEntry): DisplayBrand {
   return { name: b.name, img: b.logoBase64 };
 }
 
-function sanityToDisplay(b: SanityBrand): DisplayBrand {
-  let img: string | undefined;
-  if (b.logo) {
-    try { img = urlFor(b.logo).width(200).height(80).url(); } catch {}
-  }
-  return { name: b.name, img, url: b.url };
+const FALLBACK_LOGOS = new Map(DEFAULT_BRANDS.filter((b) => b.logoBase64).map((b) => [b.name.toLowerCase(), b.logoBase64!]));
+
+function cmsToDisplay(b: CmsBrand): DisplayBrand {
+  // Brand chưa upload logo thì dùng logo mặc định (nếu có) theo tên
+  const img = b.logoUrl || FALLBACK_LOGOS.get(b.name.toLowerCase());
+  return { name: b.name, img, url: b.url || undefined };
 }
 
-export default function BrandsCarousel({ brands }: { brands?: SanityBrand[] } = {}) {
+export default function BrandsCarousel({ brands }: { brands?: CmsBrand[] } = {}) {
   const items: DisplayBrand[] =
     brands && brands.length > 0
-      ? brands.map(sanityToDisplay)
+      ? brands.map(cmsToDisplay)
       : DEFAULT_BRANDS.map(fallbackToDisplay);
 
   const rows = distributeToRows(items, 5);

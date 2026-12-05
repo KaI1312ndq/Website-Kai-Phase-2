@@ -1,11 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
-
-const ADMIN_SECRET = process.env.SEED_SECRET || "kai-seed-2026";
-
-function isAuthed(req: NextRequest) {
-  return req.cookies.get("admin_session")?.value === ADMIN_SECRET;
-}
+import { isAdmin } from "@/lib/admin";
 
 /**
  * Return view counts per blog post slug.
@@ -14,7 +9,7 @@ function isAuthed(req: NextRequest) {
  * Returns: { [slug: string]: { views: number, week: number, today: number } }
  */
 export async function GET(req: NextRequest) {
-  if (!isAuthed(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await isAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const sb = getSupabaseAdmin();

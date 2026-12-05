@@ -119,26 +119,26 @@ const mentorFeatures = [
 const marqueeWords = ["Ecommerce", "TikTok Shop", "Shopee", "Performance Marketing", "Team Builder", "Growth Strategy", "Data-Driven", "Multi-Platform"];
 
 /* ─────────────── PAGE ─────────────── */
-type SanityCaseStudy = { _id: string; title?: string; brand?: string; platforms?: string[]; category?: string; role?: string; headline?: string; headlineLabel?: string; description?: string; award?: string; tags?: string[]; coverImage?: any; slug?: { current: string } };
-type SanityTestimonial = { _id: string; name: string; role?: string; company?: string; avatar?: any; content: string; rating?: number };
-type SanityTimeline = { _id: string; year: string; title: string; description?: string; current?: boolean };
-type SanityBrand = { _id: string; name: string; logo?: any; url?: string; order?: number };
+type CmsCaseStudy = { _id: string; title?: string; brand?: string | null; platforms?: string[]; category?: string | null; role?: string | null; headline?: string | null; headlineLabel?: string | null; description?: string | null; award?: string | null; tags?: string[]; coverUrl?: string | null; slug?: { current: string } };
+type CmsTestimonial = { _id: string; name: string; role?: string; company?: string; avatarUrl?: string | null; content: string; rating?: number };
+type CmsTimeline = { _id: string; year: string; title: string; description?: string; current?: boolean };
+type CmsBrand = { _id: string; name: string; logoUrl?: string | null; url?: string | null };
 
 type Props = {
-  sanityCaseStudies?: SanityCaseStudy[];
-  sanityTestimonials?: SanityTestimonial[];
-  sanityTimeline?: SanityTimeline[];
-  sanityBrands?: SanityBrand[];
+  cmsCaseStudies?: CmsCaseStudy[];
+  cmsTestimonials?: CmsTestimonial[];
+  cmsTimeline?: CmsTimeline[];
+  cmsBrands?: CmsBrand[];
 };
 
-export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sanityTimeline, sanityBrands }: Props = {}) {
+export default function HomeClient({ cmsCaseStudies, cmsTestimonials, cmsTimeline, cmsBrands }: Props = {}) {
   const { resolved: themeResolved } = useTheme();
   const tone = themeResolved === "light"
     ? { bgA: "2e", borderA: "60" }   // hex 0x2e = 46/255 ≈ 18%, 0x60 = 96/255 ≈ 38%
     : { bgA: "15", borderA: "25" };  // hex 0x15 = 21/255 ≈ 8%, 0x25 = 37/255 ≈ 15%
-  // Map Sanity -> display shape, fall back to hardcoded if empty
-  const caseStudyList = sanityCaseStudies && sanityCaseStudies.length
-    ? sanityCaseStudies.map((c) => ({
+  // Dữ liệu CMS (Postgres) -> dạng hiển thị; rỗng thì dùng dữ liệu mặc định
+  const caseStudyList = cmsCaseStudies && cmsCaseStudies.length
+    ? cmsCaseStudies.map((c) => ({
         platform: [c.platforms?.join(" · "), c.brand].filter(Boolean).join(" · ") || c.title || "-",
         metric: c.headline || "-",
         unit: c.headlineLabel || "",
@@ -153,8 +153,8 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
   // Ẩn thẻ placeholder rỗng (không có số liệu lẫn mô tả) thay vì hiện thẻ trống
   const visibleCaseStudies = caseStudyList.filter((c) => !(c.metric === "-" && !c.label) && !/sắp cập nhật/i.test(c.platform));
 
-  const timelineList = sanityTimeline && sanityTimeline.length
-    ? sanityTimeline.map((t) => ({
+  const timelineList = cmsTimeline && cmsTimeline.length
+    ? cmsTimeline.map((t) => ({
         year: t.year,
         title: t.title,
         desc: t.description || "",
@@ -163,8 +163,8 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
       }))
     : timeline;
 
-  const testimonialList = sanityTestimonials && sanityTestimonials.length
-    ? sanityTestimonials.map((t) => ({
+  const testimonialList = cmsTestimonials && cmsTestimonials.length
+    ? cmsTestimonials.map((t) => ({
         name: t.name,
         role: t.role || "",
         company: t.company || "",
@@ -389,7 +389,7 @@ export default function HomeClient({ sanityCaseStudies, sanityTestimonials, sani
         </section>
 
         {/* ═══════════════ BRANDS ═══════════════ */}
-        <BrandsCarousel brands={sanityBrands} />
+        <BrandsCarousel brands={cmsBrands} />
 
         {/* ═══════════════ ABOUT ═══════════════ */}
         <section id="about" className="relative overflow-hidden">
