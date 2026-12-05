@@ -338,7 +338,7 @@ export const PILLAR_BLOG_IDS = new Set<string>([
   "blog-T1-tncn-2026-huong-dan",
 ]);
 
-/** Slug -> ID lookup cho sitemap (Sanity post.slug.current -> blog-XYZ ID) */
+/** Slug -> ID lookup cho sitemap (posts.slug -> blog-XYZ ID) */
 export function findMetaBySlug(slug: string): BlogMeta | undefined {
   for (const [id, meta] of Object.entries(BLOG_METADATA)) {
     if (id.includes(slug)) return meta;

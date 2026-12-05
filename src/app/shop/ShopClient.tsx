@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { urlFor } from "../../../sanity/lib/image";
 import Icon from "@/components/icons/Icon";
 import { useCart } from "@/components/cart/CartContext";
 
@@ -12,8 +11,8 @@ type Product = {
   bullets?: string[];
   price: number;
   category?: string;
-  coverImage?: any;
-  mockupImages?: any[];
+  coverUrl?: string | null;
+  mockupUrls?: string[];
   previewFileUrl?: string;
 };
 
@@ -26,7 +25,7 @@ export default function ShopClient({ products }: { products: Product[] }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
         {products.map((p) => {
           const isSelected = has(p._id);
-          const coverUrl = p.coverImage ? urlFor(p.coverImage).width(800).height(600).url() : undefined;
+          const coverUrl = p.coverUrl || undefined;
           return (
             <div
               key={p._id}

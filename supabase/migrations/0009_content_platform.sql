@@ -241,7 +241,7 @@ create table if not exists public.vouchers (
   description      text,
   type             text not null default 'percent' check (type in ('percent','fixed')),
   value            numeric(12,2) not null default 0,
-  visibility       text not null default 'private' check (visibility in ('public','private')),
+  visibility       text not null default 'hidden' check (visibility in ('public','hidden')),
   active           boolean not null default true,
   expires_at       timestamptz,
   max_uses         int,

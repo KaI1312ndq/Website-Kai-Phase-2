@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@sanity/client";
+import { requireAdmin, jsonError } from "@/lib/cms/guard";
+import { uploadMedia } from "@/lib/cms/media";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { isUuid } from "@/lib/queries";
+import { revalidateResource } from "@/lib/cms/revalidate";
 
-const ADMIN_SECRET = process.env.SEED_SECRET || "kai-seed-2026";
-
-function isAuthed(req: NextRequest) {
-  return req.cookies.get("admin_session")?.value === ADMIN_SECRET;
-}
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+export const maxDuration = 120;
 
 const CATEGORY_VISUALS: Record<string, string> = {
   "unit-economics": "stacked golden coin towers of varying heights, abstract upward trending shapes, geometric pie slice fragments, scale balancing two glowing orbs, no readable elements",
@@ -50,59 +52,64 @@ ABSOLUTE STRICT CONSTRAINTS:
 Avoid: photorealistic, painted, hand-drawn sketch, cluttered composition, generic stock imagery, 3D render.`;
 }
 
+/**
+ * POST /api/admin/generate-cover
+ *   { postId?: uuid, category?: string, customVisual?: string, quality?: "low"|"medium"|"high" }
+ * Sinh ảnh bìa bằng OpenAI gpt-image-1, lưu vào bucket media. Có postId thì gán luôn posts.cover_url.
+ */
 export async function POST(req: NextRequest) {
-  if (!isAuthed(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const guard = await requireAdmin();
+  if (guard.res) return guard.res;
 
   const OPENAI_KEY = process.env.OPENAI_API_KEY;
-  if (!OPENAI_KEY) return NextResponse.json({ error: "OPENAI_API_KEY not set in Vercel env" }, { status: 500 });
+  if (!OPENAI_KEY) return jsonError("Chưa cấu hình OPENAI_API_KEY", 500);
 
-  const body = await req.json();
-  const { postId, customVisual, quality = "medium" } = body;
-  if (!postId) return NextResponse.json({ error: "postId required" }, { status: 400 });
+  const body = await req.json().catch(() => ({}));
+  const { postId, customVisual } = body as { postId?: string; customVisual?: string };
+  const quality = ["low", "medium", "high"].includes(body?.quality) ? body.quality : "medium";
+  let category = typeof body?.category === "string" ? body.category : "";
+  let slug = "cover";
 
-  const sanity = createClient({
-    projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-    dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-    token: process.env.SANITY_API_WRITE_TOKEN,
-    apiVersion: "2024-01-01",
-    useCdn: false,
-  });
-
-  const post = await sanity.fetch(`*[_id == $id][0]{ title, category }`, { id: postId });
-  if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 });
+  const sb = getSupabaseAdmin();
+  if (postId) {
+    if (!isUuid(postId)) return jsonError("postId không hợp lệ");
+    const { data: post } = await sb.from("posts").select("slug, category").eq("id", postId).maybeSingle();
+    if (!post) return jsonError("Không tìm thấy bài viết", 404);
+    category = category || post.category || "";
+    slug = post.slug || slug;
+  }
 
   try {
-    // Generate image
-    const prompt = buildPrompt(post.category, customVisual);
+    const prompt = buildPrompt(category, typeof customVisual === "string" ? customVisual.slice(0, 1000) : undefined);
     const genRes = await fetch("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: { Authorization: `Bearer ${OPENAI_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: "gpt-image-1", prompt: prompt.slice(0, 4000), size: "1024x1024", quality, n: 1 }),
+      body: JSON.stringify({ model: "gpt-image-1", prompt: prompt.slice(0, 4000), size: "1536x1024", quality, n: 1 }),
     });
     if (!genRes.ok) throw new Error(`OpenAI: ${(await genRes.text()).slice(0, 300)}`);
     const data = await genRes.json();
-    const item = data.data[0];
+    const item = data?.data?.[0];
 
     let buffer: Buffer;
-    if (item.b64_json) buffer = Buffer.from(item.b64_json, "base64");
-    else if (item.url) {
-      const imgRes = await fetch(item.url);
-      buffer = Buffer.from(await imgRes.arrayBuffer());
-    } else throw new Error("No image data");
+    if (item?.b64_json) buffer = Buffer.from(item.b64_json, "base64");
+    else if (item?.url) buffer = Buffer.from(await (await fetch(item.url)).arrayBuffer());
+    else throw new Error("OpenAI không trả ảnh");
 
-    // Upload to Sanity assets
-    const asset = await sanity.assets.upload("image", buffer, {
-      filename: `${postId}.png`,
-      contentType: "image/png",
+    const media = await uploadMedia({
+      buffer,
+      filename: `${slug}-ai.png`,
+      mime: "image/png",
+      folder: "covers",
+      createdBy: guard.userId,
     });
 
-    // Patch post coverImage
-    await sanity.patch(postId).set({
-      coverImage: { _type: "image", asset: { _type: "reference", _ref: asset._id } },
-    }).commit();
-
-    return NextResponse.json({ ok: true, url: asset.url, assetId: asset._id });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    if (postId) {
+      const { error } = await sb.from("posts").update({ cover_url: media.url }).eq("id", postId);
+      if (error) throw new Error(error.message);
+      revalidateResource("posts", { slug });
+    }
+    return NextResponse.json({ ok: true, url: media.url, mediaId: media.id });
+  } catch (err) {
+    return jsonError(err instanceof Error ? err.message : "Lỗi tạo ảnh", 500);
   }
 }

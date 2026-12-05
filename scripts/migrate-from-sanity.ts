@@ -749,7 +749,7 @@ async function migrateSimple() {
     description: nonEmpty(d.description),
     type: d.type === "fixed" ? "fixed" : "percent",
     value: Number(d.value) || 0,
-    visibility: d.visibility === "public" ? "public" : "private",
+    visibility: d.visibility === "public" ? "public" : "hidden",
     active: d.active !== false,
     expires_at: d.expiresAt || null,
     max_uses: typeof d.maxUses === "number" ? d.maxUses : null,

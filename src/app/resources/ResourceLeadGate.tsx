@@ -36,7 +36,7 @@ export default function ResourceLeadGate({ resourceId, resourceTitle, buttonLabe
     setSubmitting(true);
     setError(null);
     try {
-      // Reuse quiz-leads endpoint with resource-<id> slug - Quảng filter trong Sanity Studio
+      // Reuse quiz-leads endpoint with resource-<id> slug - Quảng lọc trong /account/admin/leads
       const res = await fetch("/api/quiz-leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

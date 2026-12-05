@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sanity": "sanity dev",
-    "migrate:sanity-supabase": "node --env-file=.env.local --import tsx scripts/migrate-sanity-to-supabase.ts",
+    "migrate:content": "tsx scripts/migrate-from-sanity.ts",
     "deploy:m1": "bash scripts/deploy-m1.sh",
     "envgrab": "bash scripts/vercel-envgrab.sh",
     "m1:status": "bash scripts/m1-status.sh"

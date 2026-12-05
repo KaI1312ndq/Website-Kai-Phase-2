@@ -72,7 +72,7 @@ export default async function AdminDashboardPage() {
     { label: "Course applications", value: counts.course_applications, href: "/account/admin/leads?tab=courses" },
     { label: "Newsletter", value: counts.newsletter_subscribers, href: "/account/admin/leads?tab=newsletter" },
     { label: "Comments", value: counts.comments, href: "/account/admin/comments" },
-    { label: "Voucher usage", value: counts.voucher_usage, href: "/studio/desk/voucher" },
+    { label: "Voucher usage", value: counts.voucher_usage, href: "/account/admin/vouchers" },
   ];
 
   return (

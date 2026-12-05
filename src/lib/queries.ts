@@ -7,6 +7,7 @@
  */
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { ContentJSON } from "@/lib/content/render";
+import type { Voucher } from "@/lib/voucher";
 
 type Row = Record<string, any>;
 
@@ -506,42 +507,29 @@ export async function getCommentsForPost(postId: string) {
 }
 
 // ── Vouchers ──
-export type VoucherRow = {
-  _id: string;
-  code: string;
-  displayName: string | null;
-  description: string | null;
-  type: "percent" | "fixed";
-  value: number;
-  visibility: "public" | "private";
-  active: boolean;
-  expiresAt: string | null;
-  maxUses: number | null;
-  usedCount: number;
-  minOrderValue: number | null;
-};
+export type VoucherRow = Voucher & { _id: string };
 
 function toVoucher(r: Row): VoucherRow {
   return {
     _id: r.id,
     code: r.code,
-    displayName: r.display_name,
-    description: r.description,
-    type: r.type,
+    displayName: r.display_name ?? undefined,
+    description: r.description ?? undefined,
+    type: r.type === "fixed" ? "fixed" : "percent",
     value: Number(r.value) || 0,
-    visibility: r.visibility,
+    visibility: r.visibility === "public" ? "public" : "hidden",
     active: !!r.active,
-    expiresAt: r.expires_at,
-    maxUses: r.max_uses,
+    expiresAt: r.expires_at ?? undefined,
+    maxUses: r.max_uses ?? undefined,
     usedCount: r.used_count || 0,
-    minOrderValue: r.min_order_value == null ? null : Number(r.min_order_value),
+    minOrderValue: r.min_order_value == null ? undefined : Number(r.min_order_value),
   };
 }
 
 export async function getVoucherByCode(code: string): Promise<VoucherRow | null> {
   const clean = code.trim().toUpperCase();
   if (!/^[A-Z0-9_-]{1,40}$/.test(clean)) return null;
-  const r = check(await db().from("vouchers").select("*").ilike("code", clean).maybeSingle()) as Row | null;
+  const r = check(await db().from("vouchers").select("*").eq("code", clean).maybeSingle()) as Row | null;
   return r ? toVoucher(r) : null;
 }
 

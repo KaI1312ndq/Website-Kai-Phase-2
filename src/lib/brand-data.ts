@@ -3,14 +3,14 @@ import { BAD_GOD, XIAOMI, ECOVACS, TEFAL } from "./brand-logos";
 export type BrandEntry = {
   name: string;
   logoBase64?: string;
-  /** Stable id used as Sanity _id when seeding */
+  /** Id ổn định (giữ từ đợt seed cũ) */
   seedId: string;
 };
 
 /**
  * Default brand list. Used as:
- * - Fallback for BrandsCarousel when Sanity is empty.
- * - Source for /api/seed-sanity to upload logos + create brand docs.
+ * - Fallback cho BrandsCarousel khi bảng brands rỗng.
+ * - Logo mặc định cho brand trong DB chưa có logo.
  *
  * Để giữ idempotent với batch seed cũ, các seedId của 24 brand đầu tiên
  * (4 logos + 20 text-only ban đầu) phải khớp đúng với đợt seed trước.

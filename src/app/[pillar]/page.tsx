@@ -7,7 +7,6 @@ import GradientBlobs from "@/components/GradientBlobs";
 import Icon, { type IconName } from "@/components/icons/Icon";
 import { PILLARS, getPillar } from "@/lib/pillars/config";
 import { getPostsByCategories } from "@/lib/queries";
-import { urlFor } from "../../../sanity/lib/image";
 import { buildCoverUrl } from "@/lib/blog/cover-url";
 import { QUIZZES } from "@/lib/quiz/compute";
 
@@ -223,7 +222,7 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
                           <div className="aspect-[16/9] flex items-center justify-center overflow-hidden" style={{ background: "var(--grad-primary-soft)" }}>
                             <img
                               src={buildCoverUrl({
-                                sanityUrl: post.coverImage ? urlFor(post.coverImage).width(600).height(338).url() : undefined,
+                                imageUrl: post.coverUrl || undefined,
                                 title: post.title,
                                 category: post.category,
                                 width: 600,
@@ -343,7 +342,7 @@ export default async function PillarPage({ params }: { params: Promise<{ pillar:
                     <div className="aspect-[16/9] flex items-center justify-center overflow-hidden" style={{ background: "var(--grad-primary-soft)" }}>
                       <img
                         src={buildCoverUrl({
-                          sanityUrl: p.coverImage ? urlFor(p.coverImage).width(600).height(338).url() : undefined,
+                          imageUrl: p.coverUrl || undefined,
                           title: p.title,
                           category: p.category,
                           width: 600,

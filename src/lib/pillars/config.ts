@@ -11,7 +11,7 @@ export type Pillar = {
   shortTitle: string;
   tagline: string;
   intro: string[]; // 2-3 paragraphs
-  /** Categories trong Sanity post schema để pull bài về */
+  /** Categories (cột posts.category) để pull bài về */
   categories: string[];
   iconName: IconName;
   color: string;

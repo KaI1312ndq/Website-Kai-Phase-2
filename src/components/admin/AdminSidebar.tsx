@@ -19,7 +19,7 @@ const NAV: NavSection[] = [
     items: [
       { label: "Đơn hàng", href: "/account/admin/orders" },
       { label: "CV Pro purchases", href: "/account/admin/cv-purchases" },
-      { label: "Vouchers", href: "/account/admin/content/voucher" },
+      { label: "Vouchers", href: "/account/admin/vouchers" },
     ],
   },
   {
@@ -38,16 +38,17 @@ const NAV: NavSection[] = [
     ],
   },
   {
-    title: "Content (Sanity)",
+    title: "Nội dung",
     items: [
-      { label: "Tất cả content", href: "/account/admin/content", matchExact: true },
-      { label: "Blog posts", href: "/account/admin/content/post" },
-      { label: "Case studies", href: "/account/admin/content/caseStudy" },
-      { label: "Products", href: "/account/admin/content/product" },
-      { label: "Testimonials", href: "/account/admin/content/testimonial" },
-      { label: "Brands", href: "/account/admin/content/brand" },
-      { label: "Timeline", href: "/account/admin/content/timeline" },
-      { label: "Site settings", href: "/account/admin/content/settings" },
+      { label: "Bài viết", href: "/account/admin/posts" },
+      { label: "Case study", href: "/account/admin/case-studies" },
+      { label: "Sản phẩm", href: "/account/admin/products" },
+      { label: "Đánh giá sản phẩm", href: "/account/admin/product-testimonials" },
+      { label: "Testimonials", href: "/account/admin/testimonials" },
+      { label: "Thương hiệu", href: "/account/admin/brands" },
+      { label: "Timeline", href: "/account/admin/timeline" },
+      { label: "Thư viện media", href: "/account/admin/media" },
+      { label: "Cài đặt site", href: "/account/admin/settings" },
     ],
   },
 ];

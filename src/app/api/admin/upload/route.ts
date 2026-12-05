@@ -1,48 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@sanity/client";
+import { requireAdmin, jsonError } from "@/lib/cms/guard";
+import { uploadMedia, MEDIA_BUCKET, PRIVATE_BUCKET, IMAGE_MIME } from "@/lib/cms/media";
 
-const ADMIN_SECRET = process.env.SEED_SECRET || "kai-seed-2026";
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
-function isAuthed(req: NextRequest) {
-  return req.cookies.get("admin_session")?.value === ADMIN_SECRET;
-}
-
+/**
+ * POST /api/admin/upload (multipart)
+ *   file: File
+ *   bucket?: "media" (mặc định, công khai) | "private-files" (file bán, tải bằng signed URL)
+ *   folder?: thư mục con, vd "posts", "products"
+ *   kind?: "image" -> chỉ nhận ảnh
+ *   alt?: mô tả ảnh
+ */
 export async function POST(req: NextRequest) {
-  if (!isAuthed(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const guard = await requireAdmin();
+  if (guard.res) return guard.res;
 
-  const form = await req.formData();
-  const file = form.get("file") as File | null;
-  const postId = form.get("postId") as string | null;
+  const form = await req.formData().catch(() => null);
+  if (!form) return jsonError("Dữ liệu không hợp lệ");
+  const file = form.get("file");
+  if (!(file instanceof File)) return jsonError("Chưa chọn file");
 
-  if (!file) return NextResponse.json({ error: "No file" }, { status: 400 });
-
-  const client = createClient({
-    projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-    dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-    token: process.env.SANITY_API_WRITE_TOKEN,
-    apiVersion: "2024-01-01",
-    useCdn: false,
-  });
+  const bucket = form.get("bucket") === PRIVATE_BUCKET ? PRIVATE_BUCKET : MEDIA_BUCKET;
+  const folder = String(form.get("folder") || "uploads");
+  const kind = String(form.get("kind") || "");
+  const alt = form.get("alt") ? String(form.get("alt")) : null;
+  const mime = file.type || "application/octet-stream";
+  if (kind === "image" && !IMAGE_MIME.includes(mime)) return jsonError("Chỉ nhận file ảnh (png, jpg, webp, gif, avif, svg)");
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const asset = await client.assets.upload("image", buffer, {
-      filename: file.name,
-      contentType: file.type,
-    });
-
-    if (postId) {
-      await client.patch(postId).set({
-        coverImage: { _type: "image", asset: { _type: "reference", _ref: asset._id } },
-      }).commit();
-    }
-
-    return NextResponse.json({
-      ok: true,
-      assetId: asset._id,
-      url: asset.url,
-    });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    const media = await uploadMedia({ buffer, filename: file.name || "file", mime, bucket, folder, createdBy: guard.userId, alt });
+    return NextResponse.json({ ok: true, ...media });
+  } catch (e) {
+    return jsonError(e instanceof Error ? e.message : "Upload lỗi", 500);
   }
 }

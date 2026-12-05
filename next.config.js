@@ -15,7 +15,12 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn.sanity.io',
+        hostname: 'sb.nguyenducquang.website',
+        pathname: '/storage/v1/object/public/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
       },
     ],
     formats: ['image/avif', 'image/webp'],
@@ -28,6 +33,10 @@ const nextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true,
+  },
+  // Upload file qua /api/admin/upload đi qua middleware (Clerk); mặc định Next chỉ giữ 10MB body.
+  experimental: {
+    middlewareClientMaxBodySize: '100mb',
   },
   // Compression + perf
   compress: true,

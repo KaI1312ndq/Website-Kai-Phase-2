@@ -1,82 +1,61 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@sanity/client";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { isUuid } from "@/lib/queries";
 
 /**
  * Blog engagement API:
  *   POST /api/blog-engagement
- *     { postId: string, action: 'view' | 'like' | 'unlike' }
+ *     { postId: string (posts.id), action: 'view' | 'like' | 'unlike' }
  *
- * View tracking:
- *   - Per-IP debounced (10 phút) - không double-count cùng người reload
- *
- * Like tracking:
- *   - Increment / decrement counter
- *   - Client-side dùng localStorage để biết user đã like chưa
+ * View: chống đếm trùng theo IP (10 phút). Like: client nhớ trạng thái bằng localStorage.
+ * Đếm nguyên tử qua hàm SQL increment_post_counter (migration 0009).
  */
 
-const VIEW_DEBOUNCE_MS = 10 * 60 * 1000; // 10 phút
-const VIEW_BUCKET = new Map<string, number>(); // key = `${ip}:${postId}`, value = expiresAt
+const VIEW_DEBOUNCE_MS = 10 * 60 * 1000;
+const LIKE_DEBOUNCE_MS = 5 * 1000;
+const BUCKET = new Map<string, number>(); // key -> expiresAt
 
-function checkViewDebounce(ip: string, postId: string): boolean {
-  const key = `${ip}:${postId}`;
+function debounce(key: string, ms: number): boolean {
   const now = Date.now();
-  const expiresAt = VIEW_BUCKET.get(key);
+  const expiresAt = BUCKET.get(key);
   if (expiresAt && expiresAt > now) return false;
-  VIEW_BUCKET.set(key, now + VIEW_DEBOUNCE_MS);
-  // Cleanup periodically
-  if (VIEW_BUCKET.size > 5000) {
-    for (const [k, v] of VIEW_BUCKET) {
-      if (v < now) VIEW_BUCKET.delete(k);
-    }
+  BUCKET.set(key, now + ms);
+  if (BUCKET.size > 5000) {
+    for (const [k, v] of BUCKET) if (v < now) BUCKET.delete(k);
   }
   return true;
 }
 
-function getSanityClient() {
-  const token = process.env.SANITY_API_WRITE_TOKEN;
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-  if (!token || !projectId || projectId === "placeholder") return null;
-  return createClient({
-    projectId,
-    dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-    apiVersion: "2024-01-01",
-    token,
-    useCdn: false,
-  });
-}
-
 export async function POST(req: NextRequest) {
   try {
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown";
-    const body = await req.json();
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const body = await req.json().catch(() => null);
     const { postId, action } = body || {};
 
-    if (typeof postId !== "string" || !postId) {
-      return NextResponse.json({ error: "Missing postId" }, { status: 400 });
+    if (!isUuid(postId)) {
+      return NextResponse.json({ error: "postId không hợp lệ" }, { status: 400 });
     }
 
-    const client = getSanityClient();
-    if (!client) return NextResponse.json({ error: "Sanity not configured" }, { status: 500 });
-
+    let field: "view" | "like";
+    let delta = 1;
     if (action === "view") {
-      if (!checkViewDebounce(ip, postId)) {
-        return NextResponse.json({ ok: true, deduped: true });
-      }
-      await client.patch(postId).setIfMissing({ viewCount: 0 }).inc({ viewCount: 1 }).commit({ autoGenerateArrayKeys: true });
-      return NextResponse.json({ ok: true });
+      if (!debounce(`v:${ip}:${postId}`, VIEW_DEBOUNCE_MS)) return NextResponse.json({ ok: true, deduped: true });
+      field = "view";
+    } else if (action === "like" || action === "unlike") {
+      if (!debounce(`l:${ip}:${postId}`, LIKE_DEBOUNCE_MS)) return NextResponse.json({ ok: true, deduped: true });
+      field = "like";
+      delta = action === "like" ? 1 : -1;
+    } else {
+      return NextResponse.json({ error: "Unknown action" }, { status: 400 });
     }
 
-    if (action === "like") {
-      await client.patch(postId).setIfMissing({ likeCount: 0 }).inc({ likeCount: 1 }).commit();
-      return NextResponse.json({ ok: true });
-    }
-
-    if (action === "unlike") {
-      await client.patch(postId).setIfMissing({ likeCount: 0 }).dec({ likeCount: 1 }).commit();
-      return NextResponse.json({ ok: true });
-    }
-
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    const { data, error } = await getSupabaseAdmin().rpc("increment_post_counter", {
+      p_post_id: postId,
+      p_field: field,
+      p_delta: delta,
+    });
+    if (error) throw new Error(error.message);
+    return NextResponse.json({ ok: true, count: data });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 });
   }
