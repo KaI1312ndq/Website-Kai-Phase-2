@@ -93,4 +93,5 @@ ssh Kaiii@100.68.124.11 'bash ~/kai-web/app/current/ops/selfhost/db.sh psql' < s
 - `npm ci` lỗi ở postinstall của `sharp` ("Please add node-addon-api") dù binary darwin-arm64 có sẵn ⇒ `--ignore-scripts` + `npm rebuild esbuild`; sharp vẫn chạy.
 - Khoá "Sensitive" trên Vercel là chỉ ghi: `vercel env pull` trả rỗng (Clerk, Resend, Sanity write token, PayOS...) ⇒ phải lấy lại từ dashboard từng dịch vụ.
 - Header `x-vercel-cron` ai cũng giả được khi không ở Vercel ⇒ route cron chỉ tin header này khi `VERCEL=1`; tự host bắt buộc Bearer `CRON_SECRET`.
+- `next start -H 127.0.0.1` + `clerkMiddleware()` => vòng proxy vô hạn (`Failed to proxy http://localhost:3100` ECONNREFUSED/EADDRNOTAVAIL): Clerk rewrite về `req.url` (host `localhost`), Next coi khác origin nên tự proxy. Phải chạy `-H localhost` + `NODE_OPTIONS=--dns-result-order=ipv4first` (vẫn chỉ nghe 127.0.0.1).
 - `docker compose` ưu tiên biến môi trường hơn `--env-file` ⇒ `db.sh` chạy compose với `env -i`.

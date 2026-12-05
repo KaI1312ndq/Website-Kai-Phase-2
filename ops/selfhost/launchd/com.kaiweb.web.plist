@@ -11,10 +11,10 @@
     <string>node_modules/next/dist/bin/next</string>
     <string>start</string>
     <string>-p</string><string>3100</string>
-    <string>-H</string><string>127.0.0.1</string>
+    <string>-H</string><string>localhost</string>
   </array>
   <key>WorkingDirectory</key><string>/Users/Kaiii/kai-web/app/current</string>
-  <key>EnvironmentVariables</key><dict><key>NODE_OPTIONS</key><string>--max-old-space-size=1024</string></dict>
+  <key>EnvironmentVariables</key><dict><key>NODE_OPTIONS</key><string>--max-old-space-size=1024 --dns-result-order=ipv4first</string></dict>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
   <key>ThrottleInterval</key><integer>10</integer>
