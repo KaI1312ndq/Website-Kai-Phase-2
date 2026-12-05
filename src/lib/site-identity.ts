@@ -14,6 +14,9 @@ export const PERSON_PHONE = "+84868464658";
 // Hồ sơ ngoài site cùng một người (Google dùng để nối Knowledge Graph). Thêm link mới vào đây.
 export const PERSON_SAME_AS = [
   "https://www.linkedin.com/in/duc-quang-nguyen-b7495223a/",
+  "https://www.facebook.com/quang.uc.571243",
+  "https://www.instagram.com/ndq.kai/",
+  "https://www.threads.com/@ndq.kai",
 ];
 
 export const UPBASE = { "@type": "Organization", name: "UpBase Vietnam", url: "https://upbase.vn" };
