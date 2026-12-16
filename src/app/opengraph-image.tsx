@@ -8,9 +8,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /* Thẻ chia sẻ link trang chủ (Zalo, Messenger, LinkedIn).
-   - Chân dung THẬT (assets/og/kai-portrait.png, đã tách nền) đặt trong vầng sáng của nền nghệ thuật (kai-bg.jpg, Codex vẽ, không chữ).
+   - Nền nghệ thuật 3D (assets/og/kai-hero.jpg, Codex vẽ, không chữ, không người): nửa trái tối để đặt chữ.
+     KHÔNG dùng ảnh chân dung (Kai bỏ 16/12/2026).
    - Font Be Vietnam Pro (SIL OFL 1.1) đọc từ assets/og: Satori không có font hệ thống, thiếu font thì dấu tiếng Việt lệch.
-   - Ảnh nhỏ trên chat chỉ còn ~200px: mặt người + tiêu đề lớn là thứ còn đọc được. */
+   - Ảnh nhỏ trên chat chỉ còn ~200px: tiêu đề lớn + hình 3D tương phản là thứ còn đọc được. */
 const dir = join(process.cwd(), "assets", "og");
 const file = (n: string) => readFileSync(join(dir, n));
 const dataUrl = (n: string, mime: string) => `data:${mime};base64,${file(n).toString("base64")}`;
@@ -27,11 +28,8 @@ export default async function OG() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#050a1f", color: "white", fontFamily: "Be Vietnam Pro" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={dataUrl("kai-bg.jpg", "image/jpeg")} width={1200} height={630} alt="" style={{ position: "absolute", top: 0, left: 0 }} />
+        <img src={dataUrl("kai-hero.jpg", "image/jpeg")} width={1200} height={630} alt="" style={{ position: "absolute", top: 0, left: 0 }} />
         <div style={{ position: "absolute", top: 0, left: 0, width: 1200, height: 630, display: "flex", background: "linear-gradient(90deg, rgba(5,10,31,0.95) 0%, rgba(5,10,31,0.8) 45%, rgba(5,10,31,0) 70%)" }} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={dataUrl("kai-portrait.png", "image/png")} height={600} width={480} alt="" style={{ position: "absolute", right: 36, bottom: 0 }} />
-        <div style={{ position: "absolute", right: 0, bottom: 0, width: 600, height: 120, display: "flex", background: "linear-gradient(180deg, rgba(5,10,31,0) 0%, rgba(5,10,31,0.85) 100%)" }} />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "56px 64px", width: 760, height: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
